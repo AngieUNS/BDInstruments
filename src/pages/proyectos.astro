@@ -9,6 +9,7 @@ const projects = (await getCollection('proyectos')).sort((a, b) => a.data.order 
 
 <MainLayout
   title="Proyectos"
+  breadcrumbs={[{ name: 'Proyectos', href: '/proyectos' }]}
   description="Cámaras de atmósfera controlada, maduración y estabilidad, diseño de laboratorios y automatización: proyectos desarrollados por BD Instruments."
 >
   <header class="page-hero">

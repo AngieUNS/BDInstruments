@@ -1,45 +1,170 @@
 ---
 import ContactForm from '../components/ContactForm.astro';
-import { site, whatsappHref } from '../data/site';
+import { mapsHref, site, whatsappHref } from '../data/site';
 import MainLayout from '../layouts/MainLayout.astro';
+
+const mapQuery = encodeURIComponent(`BD Instruments, ${site.address}, ${site.city}`);
+const mapEmbed = `https://www.google.com/maps?q=${mapQuery}&output=embed`;
+const mapLink = mapsHref;
+
+const channels = [
+  {
+    label: 'WhatsApp',
+    value: site.whatsappDisplay,
+    href: whatsappHref(),
+    external: true,
+    icon: 'M4 20l1.3-3.9A8 8 0 1 1 8.2 19L4 20Z',
+  },
+  {
+    label: 'Teléfono',
+    value: site.phoneDisplay,
+    href: `tel:${site.phoneTel}`,
+    icon: 'M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z',
+  },
+  {
+    label: 'Ventas',
+    value: site.email,
+    href: `mailto:${site.email}`,
+    icon: 'M4 6h16v12H4zM4 7l8 6 8-6',
+  },
+  {
+    label: 'Información',
+    value: site.infoEmail,
+    href: `mailto:${site.infoEmail}`,
+    icon: 'M4 6h16v12H4zM4 7l8 6 8-6',
+  },
+];
+
+const faqs = [
+  {
+    question: '¿Necesita más información de algún producto?',
+    answer:
+      'Escríbanos con su consulta sobre el equipo o la industria de su interés y uno de nuestros asesores especializados le contactará a la brevedad.',
+  },
+  {
+    question: '¿Requiere asesoría sobre algún proyecto?',
+    answer:
+      'Brindamos asesoría para los proyectos en los que esté trabajando su empresa: diseño de laboratorios, automatización, cámaras de conservación y más. Escríbanos para empezar.',
+  },
+  {
+    question: '¿Le hace falta capacitación sobre sus equipos?',
+    answer:
+      'Como parte de nuestro servicio postventa ofrecemos capacitaciones y actualizaciones sobre los equipos de nuestro catálogo.',
+  },
+  {
+    question: '¿Está considerando adquirir un equipo?',
+    answer:
+      'Contáctenos para resolver sus dudas y confirmar si el equipo se adapta a los requerimientos de su laboratorio. También puede descargar nuestros catálogos en Recursos.',
+  },
+];
 ---
 
 <MainLayout
   title="Contacto"
-  description="Solicite una cotización o una visita técnica para instrumentos de laboratorio."
+  breadcrumbs={[{ name: 'Contacto', href: '/contacto' }]}
+  description="Comuníquese con BD Instruments: cotizaciones, asesoría técnica, capacitaciones y soporte para instrumentos y equipos de laboratorio en Lima, Perú."
 >
   <header class="page-hero">
     <div class="wrap">
       <p class="kicker">Contacto</p>
-      <h1>Cuéntenos el método y el equipo que tiene en mente.</h1>
+      <h1>Comuníquese con nosotros</h1>
       <p class="lead">
-        Responderemos con opciones de suministro, instalación o soporte. El formulario arma el mensaje
-        para enviarlo por WhatsApp o por correo.
+        Conozca nuestros productos, servicios y proyectos, o solicite una cotización. Nuestro equipo le acompaña en todo el
+        proceso de consulta.
       </p>
     </div>
   </header>
 
-  <div class="wrap contact-layout">
-    <div class="form-card">
-      <h2>Escriba su consulta</h2>
-      <ContactForm />
+  <section class="contact-section">
+    <div class="wrap contact-grid">
+      <div class="contact-form-card">
+        <h2>Escríbanos su consulta</h2>
+        <p class="contact-form-hint">
+          Indique el equipo o parámetro que le interesa, el tipo de muestra y el rango esperado. Con esos datos le responderemos
+          más rápido.
+        </p>
+        <ContactForm />
+      </div>
+
+      <aside class="contact-side" aria-label="Datos de contacto">
+        <a class="contact-whatsapp" href={whatsappHref()} target="_blank" rel="noopener noreferrer">
+          <span>
+            <strong>¿Prefiere hablar ahora?</strong>
+            Escríbanos por WhatsApp
+          </span>
+          <span class="contact-whatsapp-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <ul class="contact-channels">
+          {
+            channels.map((channel) => (
+              <li>
+                <span class="channel-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d={channel.icon} />
+                  </svg>
+                </span>
+                <span class="channel-text">
+                  <span class="channel-label">{channel.label}</span>
+                  <a href={channel.href} {...(channel.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                    {channel.value}
+                  </a>
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="contact-office">
+          <h3>Oficina</h3>
+          <p>
+            {site.address}
+            <br />
+            {site.city}
+          </p>
+          <p class="contact-hours">{site.hours}</p>
+        </div>
+      </aside>
     </div>
-    <aside class="contact-aside">
-      <article class="info-card">
-        <h2>Datos directos</h2>
-        <p>{site.address}, {site.city}</p>
-        <p><a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a></p>
-        <p><a href={whatsappHref()} target="_blank" rel="noopener noreferrer">WhatsApp {site.whatsappDisplay}</a></p>
-        <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
-        <p><a href={`mailto:${site.infoEmail}`}>{site.infoEmail}</a></p>
-        <p>{site.hours}</p>
-      </article>
-      <article class="info-card">
-        <h2>Qué incluir</h2>
-        <p>Método o parámetro, matriz de la muestra, rango esperado y si el equipo es nuevo o ya está instalado.</p>
-      </article>
-    </aside>
-  </div>
+  </section>
+
+  <section class="contact-map" aria-label="Ubicación de la oficina">
+    <div class="wrap">
+      <div class="map-frame">
+        <iframe
+          src={mapEmbed}
+          title={`Mapa: ${site.address}, ${site.city}`}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+        <a class="map-link" href={mapLink} target="_blank" rel="noopener noreferrer">
+          Cómo llegar <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact-faq">
+    <div class="wrap faq-grid">
+      <div>
+        <p class="kicker">Preguntas frecuentes</p>
+        <h2>¿En qué podemos ayudarle?</h2>
+      </div>
+      <div class="faq-list">
+        {
+          faqs.map((faq) => (
+            <details>
+              <summary>
+                {faq.question}
+                <span class="faq-toggle" aria-hidden="true" />
+              </summary>
+              <p>{faq.answer}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
 </MainLayout>
 
 <script>
@@ -57,3 +182,293 @@ import MainLayout from '../layouts/MainLayout.astro';
     select.value = interes;
   }
 </script>
+
+<style>
+  .contact-section {
+    padding: 1rem 0 3rem;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+    align-items: start;
+    gap: clamp(24px, 4vw, 48px);
+  }
+
+  .contact-form-card {
+    padding: clamp(24px, 3.5vw, 40px);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--surface);
+  }
+
+  .contact-form-card h2 {
+    margin: 0 0 8px;
+    font-size: 1.6rem;
+  }
+
+  .contact-form-hint {
+    margin: 0 0 24px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .contact-side {
+    display: grid;
+    gap: 20px;
+  }
+
+  /* Acceso directo a WhatsApp */
+  .contact-whatsapp {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 22px;
+    border-radius: 16px;
+    background: #1f9d55;
+    color: #fff;
+    text-decoration: none;
+    transition: background 0.2s ease;
+  }
+
+  .contact-whatsapp:hover {
+    background: #18834a;
+  }
+
+  .contact-whatsapp span:first-child {
+    display: grid;
+    gap: 2px;
+    font-size: 0.95rem;
+  }
+
+  .contact-whatsapp strong {
+    font-size: 1.1rem;
+  }
+
+  .contact-whatsapp-arrow {
+    font-size: 1.4rem;
+    transition: transform 0.2s ease;
+  }
+
+  .contact-whatsapp:hover .contact-whatsapp-arrow {
+    transform: translateX(4px);
+  }
+
+  /* Canales directos */
+  .contact-channels {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface);
+  }
+
+  .contact-channels li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+  }
+
+  .contact-channels li + li {
+    border-top: 1px solid var(--line);
+  }
+
+  .channel-icon {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 10px;
+    background: var(--tint);
+  }
+
+  .channel-icon svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: var(--brand);
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .channel-text {
+    display: grid;
+    min-width: 0;
+  }
+
+  .channel-label {
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+
+  .channel-text a {
+    overflow-wrap: anywhere;
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .channel-text a:hover {
+    color: var(--brand);
+  }
+
+  /* Oficina */
+  .contact-office {
+    padding: 20px 22px;
+    border-radius: 16px;
+    background: var(--tint);
+  }
+
+  .contact-office h3 {
+    margin: 0 0 6px;
+    font-size: 1.05rem;
+  }
+
+  .contact-office p {
+    margin: 0;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  .contact-office .contact-hours {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  /* Mapa */
+  .contact-map {
+    padding-bottom: 1rem;
+  }
+
+  .map-frame {
+    position: relative;
+    height: 380px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--tint);
+  }
+
+  .map-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .map-link {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    padding: 0.6rem 1rem;
+    border-radius: 10px;
+    background: var(--surface);
+    box-shadow: 0 6px 18px rgb(12 27 51 / 18%);
+    color: var(--brand);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  /* Preguntas frecuentes */
+  .faq-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(24px, 5vw, 72px);
+  }
+
+  .faq-grid h2 {
+    margin: 0;
+    font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  }
+
+  .faq-list {
+    border-top: 1px solid var(--line);
+  }
+
+  .faq-list details {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .faq-list summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 0;
+    color: var(--ink);
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .faq-list summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-list summary:hover {
+    color: var(--brand);
+  }
+
+  /* Ícono + / − */
+  .faq-toggle {
+    position: relative;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  .faq-toggle::before,
+  .faq-toggle::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--brand);
+    transition: transform 0.2s ease;
+  }
+
+  .faq-toggle::after {
+    transform: rotate(90deg);
+  }
+
+  .faq-list details[open] .faq-toggle::after {
+    transform: rotate(0deg);
+  }
+
+  .faq-list details p {
+    margin: 0 0 20px;
+    padding-right: 34px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  @media (max-width: 900px) {
+    .contact-grid,
+    .faq-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .map-frame {
+      height: 300px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .contact-whatsapp,
+    .contact-whatsapp-arrow,
+    .faq-toggle::before,
+    .faq-toggle::after {
+      transition: none;
+    }
+  }
+</style>

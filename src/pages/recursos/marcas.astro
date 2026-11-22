@@ -1,0 +1,131 @@
+---
+import { marcas } from '../../data/recursos';
+import MainLayout from '../../layouts/MainLayout.astro';
+
+/** "https://www.skalar.com/" → "skalar.com" (para mostrar el sitio de cada marca). */
+const domain = (url: string) => {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return '';
+  }
+};
+---
+
+<MainLayout
+  title="Nuestras marcas"
+  breadcrumbs={[{ name: 'Recursos', href: '/recursos' }, { name: 'Nuestras marcas', href: '/recursos/marcas' }]}
+  description={`Conozca las ${marcas.length} marcas internacionales de instrumentación y equipos de laboratorio que representa BD Instruments.`}
+>
+  <header class="page-hero">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Ruta">
+        <a href="/recursos">Recursos</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Nuestras marcas</span>
+      </nav>
+      <h1>Nuestras marcas</h1>
+      <p class="lead">
+        Representamos {marcas.length} fabricantes internacionales de instrumentación analítica, equipos y materiales de
+        laboratorio.
+      </p>
+    </div>
+  </header>
+
+  <section class="section section-follow">
+    <div class="wrap">
+      <ul class="brand-grid">
+        {
+          marcas.map((marca) => (
+            <li class="brand-card">
+              <div class="brand-logo">
+                <img src={marca.logo} alt={marca.name} loading="lazy" decoding="async" />
+              </div>
+              <div class="brand-body">
+                <h2>{marca.name}</h2>
+                {marca.description && <p>{marca.description}</p>}
+                {marca.url && (
+                  <a href={marca.url} target="_blank" rel="noopener noreferrer">
+                    {domain(marca.url) || 'Sitio web'} <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .brand-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .brand-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface);
+  }
+
+  .brand-logo {
+    display: flex;
+    height: 120px;
+    align-items: center;
+    justify-content: center;
+    padding: 22px 28px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .brand-logo img {
+    max-width: 100%;
+    max-height: 64px;
+    object-fit: contain;
+  }
+
+  .brand-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 18px 20px 20px;
+  }
+
+  .brand-body h2 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 1.05rem;
+  }
+
+  .brand-body p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .brand-body a {
+    margin-top: auto;
+    padding-top: 8px;
+    color: var(--brand);
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-decoration: none;
+    word-break: break-word;
+  }
+
+  .brand-body a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

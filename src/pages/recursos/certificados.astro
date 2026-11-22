@@ -1,0 +1,54 @@
+---
+import DocumentCard from '../../components/DocumentCard.astro';
+import { certificados } from '../../data/recursos';
+import MainLayout from '../../layouts/MainLayout.astro';
+---
+
+<MainLayout
+  title="Certificados"
+  description="Certificados y respaldos institucionales de BD Instruments S.A.C., empresa de instrumentación y equipos de laboratorio en Lima, Perú."
+  breadcrumbs={[{ name: 'Recursos', href: '/recursos' }, { name: 'Certificados', href: '/recursos/certificados' }]}
+>
+  <header class="page-hero">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Ruta">
+        <a href="/recursos">Recursos</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Certificados</span>
+      </nav>
+      <h1>Certificados</h1>
+      <p class="lead">Respaldos institucionales que acreditan nuestra trayectoria y formalidad como empresa.</p>
+    </div>
+  </header>
+
+  <section class="section section-follow">
+    <div class="wrap">
+      <ul class="doc-grid">
+        {
+          certificados.map((certificado) => (
+            <li>
+              <DocumentCard document={certificado} action="Ver certificado" fit="contain" />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .doc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 360px));
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (max-width: 560px) {
+    .doc-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

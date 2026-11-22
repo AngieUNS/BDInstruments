@@ -1,70 +1,404 @@
 ---
+import { getCollection } from 'astro:content';
+import ProductImage from '../components/ProductImage.astro';
+import { industries } from '../data/industrias';
+import { products } from '../data/products';
+import { marcas } from '../data/recursos';
+import { site } from '../data/site';
 import MainLayout from '../layouts/MainLayout.astro';
 
-const values = [
-  {
-    title: 'El dato manda',
-    text: 'La recomendación sale del método, del rango y de las condiciones del laboratorio.',
-  },
-  {
-    title: 'El equipo tiene que quedar operando',
-    text: 'La entrega incluye instalación, verificación inicial y una persona que sepa usarlo.',
-  },
-  {
-    title: 'El soporte tiene nombre',
-    text: 'Mantenimiento, repuestos y dudas vuelven al mismo canal, con el modelo identificado.',
-  },
+const UPLOADS = 'https://bdinstruments.com/wp-content/uploads/';
+const services = await getCollection('servicios');
+
+// Cifras reales, calculadas a partir del contenido del sitio
+const stats = [
+  { value: marcas.length, label: 'marcas internacionales representadas' },
+  { value: products.length, label: 'equipos e instrumentos en catálogo' },
+  { value: industries.length, label: 'industrias atendidas' },
+  { value: services.length, label: 'servicios de acompañamiento' },
 ];
 
 const steps = [
-  'Escuchamos el método, la matriz, la frecuencia y el espacio disponible.',
-  'Proponemos el instrumento, los accesorios y el alcance de instalación.',
-  'Instalamos, verificamos el arranque y entrenamos a quien opera.',
-  'Dejamos programado el mantenimiento y el contacto para repuestos.',
+  { title: 'Escuchamos', text: 'El método, la matriz, la frecuencia de análisis y el espacio disponible.' },
+  { title: 'Proponemos', text: 'El instrumento, sus accesorios y el alcance de instalación.' },
+  { title: 'Instalamos', text: 'Verificamos el arranque y capacitamos a quien va a operar el equipo.' },
+  { title: 'Acompañamos', text: 'Mantenimiento programado, repuestos y soporte técnico postventa.' },
 ];
 ---
 
 <MainLayout
   title="Nosotros"
-  description="BD Instruments suministra, instala y da soporte a instrumentos de laboratorio."
+  breadcrumbs={[{ name: 'Nosotros', href: '/nosotros' }]}
+  description="BD Instruments brinda soluciones para laboratorios e industria: instrumentación analítica, equipos de laboratorio, ingeniería y proyectos, con soporte técnico en Lima, Perú."
 >
-  <header class="page-hero">
-    <div class="wrap">
-      <p class="kicker">Nosotros</p>
-      <h1>Instrumentos, instalación y alguien que responde después.</h1>
-      <p class="lead">
-        BD Instruments comercializa instrumentación analítica y equipos de laboratorio, y acompaña
-        la instalación y el soporte. La oficina está en Av. Marginal 601, Ate – Salamanca, Lima.
-      </p>
+  <!-- Presentación -->
+  <section class="about-hero">
+    <div class="wrap about-hero-grid">
+      <div class="about-hero-copy">
+        <p class="kicker">Nosotros</p>
+        <h1>Soluciones para laboratorios e industria</h1>
+        <p class="lead">
+          Somos una empresa orientada a brindar soluciones para laboratorios e industria en general, así como a implementar
+          soluciones de ingeniería y proyectos.
+        </p>
+        <p>
+          Trabajamos bajo sólidos principios de calidad, seguridad y cuidado del medio ambiente, en un contexto de mejora
+          continua que nos acerca a la excelencia como proveedores de productos y servicios.
+        </p>
+      </div>
+      <div class="about-hero-media">
+        <ProductImage
+          src={`${UPLOADS}2023/04/SLIDER-1-1024x576.jpg`}
+          alt="Equipo de BD Instruments"
+          widths={[480, 720, 1024]}
+          sizes="(max-width: 900px) 92vw, 520px"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
     </div>
-  </header>
+  </section>
 
-  <section class="section section-follow">
+  <!-- Lema -->
+  <section class="about-quote" aria-label="Nuestro compromiso">
     <div class="wrap">
-      <div class="value-grid">
+      <blockquote>
+        <p>«Calidad en todos nuestros productos y equipos de laboratorio.»</p>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- Misión y visión -->
+  <section class="section about-mv">
+    <div class="wrap">
+      <article class="mv-row">
+        <div class="mv-media">
+          <ProductImage src={`${UPLOADS}2023/04/129-1.jpg`} alt="" widths={[480, 720]} sizes="(max-width: 900px) 92vw, 460px" loading="lazy" />
+        </div>
+        <div class="mv-copy">
+          <p class="mv-label">Misión</p>
+          <h2>Soluciones que cuidan sus activos</h2>
+          <p>
+            Brindar las mejores soluciones a nuestros clientes para la gestión adecuada de sus activos, minimizando los
+            riesgos. Proveer soluciones tecnológicas y soporte de calidad, construyendo relaciones comerciales de beneficio
+            mutuo, respaldados por el conocimiento y la experiencia de nuestro equipo humano.
+          </p>
+        </div>
+      </article>
+
+      <article class="mv-row is-reversed">
+        <div class="mv-media">
+          <ProductImage src={`${UPLOADS}2023/04/231.jpg`} alt="" widths={[480, 720]} sizes="(max-width: 900px) 92vw, 460px" loading="lazy" />
+        </div>
+        <div class="mv-copy">
+          <p class="mv-label">Visión</p>
+          <h2>Líderes en equipos para el control de procesos</h2>
+          <p>
+            Ser la empresa líder en la fabricación y distribución de equipos y material para la estandarización y el control
+            de procesos, con presencia en el mercado nacional e internacional, buscando siempre la calidad total y
+            practicando valores y principios éticos y sociales.
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Cifras -->
+  <section class="about-stats" aria-label="BD Instruments en cifras">
+    <div class="wrap">
+      <dl class="stats-grid">
         {
-          values.map((value) => (
-            <article class="value-card">
-              <h2>{value.title}</h2>
-              <p>{value.text}</p>
-            </article>
+          stats.map((stat) => (
+            <div class="stat">
+              <dt>{stat.label}</dt>
+              <dd>{stat.value}</dd>
+            </div>
           ))
         }
+      </dl>
+    </div>
+  </section>
+
+  <!-- Video y forma de trabajo -->
+  <section class="section about-work">
+    <div class="wrap about-work-grid">
+      <div class="about-video">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/ofqk_oof92k"
+          title="Video institucional de BD Instruments"
+          loading="lazy"
+          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
       </div>
-      <h2 style="margin-top: 2.5rem">Cómo empieza un encargo</h2>
-      <ol class="steps">
-        {steps.map((step) => <li>{step}</li>)}
-      </ol>
+      <div class="about-steps">
+        <p class="kicker">Cómo trabajamos</p>
+        <h2>Del primer contacto al soporte postventa</h2>
+        <ol>
+          {
+            steps.map((step, index) => (
+              <li>
+                <span class="step-number" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <div>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
     </div>
   </section>
 
   <div class="cta-band">
     <div class="wrap cta-band-inner">
       <div>
-        <h2>Cuéntenos qué necesita medir.</h2>
-        <p>Con eso preparamos opciones de equipo y el alcance de puesta en marcha.</p>
+        <h2>Visítenos o escríbanos</h2>
+        <p>{site.address}, {site.city} · {site.hours}</p>
       </div>
       <a class="button button-light" href="/contacto">Ir a contacto</a>
     </div>
   </div>
 </MainLayout>
+
+<style>
+  /* Presentación */
+  .about-hero {
+    padding: 3.5rem 0 3rem;
+  }
+
+  .about-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(32px, 5vw, 72px);
+  }
+
+  .about-hero-copy h1 {
+    margin: 0 0 18px;
+  }
+
+  .about-hero-copy p + p {
+    margin-top: 16px;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
+  .about-hero-media {
+    aspect-ratio: 16 / 11;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--tint);
+  }
+
+  .about-hero-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Lema */
+  .about-quote {
+    padding: 3rem 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .about-quote blockquote {
+    margin: 0;
+    padding-left: 24px;
+    border-left: 4px solid var(--brand);
+  }
+
+  .about-quote p {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: clamp(1.5rem, 3vw, 2.3rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  /* Misión y visión: foto y texto alternados */
+  .about-mv .wrap {
+    display: grid;
+    gap: clamp(40px, 6vw, 80px);
+  }
+
+  .mv-row {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: clamp(28px, 5vw, 64px);
+  }
+
+  .mv-row.is-reversed .mv-media {
+    order: 2;
+  }
+
+  .mv-media {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--tint);
+  }
+
+  .mv-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .mv-label {
+    margin: 0 0 10px;
+    color: var(--brand-2);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .mv-copy h2 {
+    margin: 0 0 16px;
+    font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  }
+
+  .mv-copy p:last-child {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.8;
+  }
+
+  /* Cifras */
+  .about-stats {
+    padding: 3.5rem 0;
+    background: var(--tint);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 6px;
+    padding: 0 24px;
+    border-left: 1px solid #c9d6ee;
+  }
+
+  .stat:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .stat dd {
+    margin: 0;
+    color: var(--brand);
+    font-family: var(--serif);
+    font-size: clamp(2.2rem, 4vw, 3rem);
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .stat dt {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+
+  /* Video y forma de trabajo */
+  .about-work-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: center;
+    gap: clamp(32px, 5vw, 64px);
+  }
+
+  .about-video {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--ink);
+  }
+
+  .about-video iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .about-steps h2 {
+    margin: 0 0 24px;
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+  }
+
+  .about-steps ol {
+    display: grid;
+    gap: 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .about-steps li {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+
+  .step-number {
+    color: var(--brand-2);
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+
+  .about-steps h3 {
+    margin: 0 0 4px;
+    font-size: 1.1rem;
+  }
+
+  .about-steps p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 900px) {
+    .about-hero-grid,
+    .mv-row,
+    .about-work-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .mv-row.is-reversed .mv-media {
+      order: 0;
+    }
+
+    .stats-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 28px;
+    }
+
+    .stat:nth-child(3) {
+      padding-left: 0;
+      border-left: 0;
+    }
+  }
+</style>

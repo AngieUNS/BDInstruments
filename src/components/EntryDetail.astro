@@ -34,7 +34,15 @@ const toc = [
 ];
 ---
 
-<MainLayout title={title} description={summary}>
+<MainLayout
+  title={title}
+  description={summary}
+  image={image}
+  breadcrumbs={[
+    { name: texts.label, href: texts.base },
+    { name: title, href: `${texts.base}/${entry.id}` },
+  ]}
+>
   <div class="product-page">
     <div class="wrap">
       <nav class="crumb product-crumb" aria-label="Ruta">

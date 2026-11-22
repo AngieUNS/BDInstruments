@@ -1,0 +1,111 @@
+---
+/** Tarjeta de un documento descargable (manual, catálogo o certificado): portada, título y enlace. */
+import type { Document } from '../data/recursos';
+import ProductImage from './ProductImage.astro';
+
+interface Props {
+  document: Document;
+  /** Texto del enlace, p. ej. "Descargar PDF". */
+  action: string;
+  /** "cover": la portada llena el recuadro; "contain": se ve completa (logos, certificados). */
+  fit?: 'cover' | 'contain';
+}
+
+const { document, action, fit = 'cover' } = Astro.props;
+---
+
+<article class="doc-card">
+  <a href={document.url} target="_blank" rel="noopener noreferrer">
+    <div class:list={['doc-card-media', `is-${fit}`]}>
+      <ProductImage src={document.image} alt="" widths={[320, 480, 640]} sizes="(max-width: 640px) 90vw, 360px" loading="lazy" />
+    </div>
+    <div class="doc-card-body">
+      <h3>{document.title}</h3>
+      <span class="doc-card-action">
+        {action} <span aria-hidden="true">↗</span>
+      </span>
+    </div>
+  </a>
+</article>
+
+<style>
+  .doc-card {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface);
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .doc-card:hover {
+    transform: translateY(-3px);
+    border-color: #b6c9e8;
+    box-shadow: 0 12px 28px rgb(12 27 51 / 9%);
+  }
+
+  .doc-card a {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .doc-card-media {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--tint);
+  }
+
+  .doc-card-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .doc-card-media.is-cover img {
+    object-fit: cover;
+  }
+
+  .doc-card-media.is-contain {
+    display: grid;
+    place-items: center;
+    padding: 24px;
+  }
+
+  .doc-card-media.is-contain img {
+    object-fit: contain;
+  }
+
+  .doc-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px 22px 22px;
+  }
+
+  .doc-card-body h3 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 1.1rem;
+    line-height: 1.35;
+  }
+
+  .doc-card-action {
+    margin-top: auto;
+    color: var(--brand);
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .doc-card {
+      transition: none;
+    }
+  }
+</style>

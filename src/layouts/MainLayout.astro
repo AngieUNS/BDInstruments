@@ -1,18 +1,89 @@
 ---
+import { getImage } from 'astro:assets';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
+import { organizationSchema } from '../data/seo';
 import { site } from '../data/site';
 import '../styles/global.css';
 
-interface Props {
-  title: string;
-  description?: string;
+interface Breadcrumb {
+  name: string;
+  href: string;
 }
 
-const { title, description = site.description } = Astro.props;
-const fullTitle = `${title} · ${site.name}`;
+interface Props {
+  /** Título de la página; se le agrega " · BD Instruments". */
+  title: string;
+  /** Título completo, sin el sufijo (para la portada). */
+  fullTitle?: string;
+  description?: string;
+  /** Imagen para compartir en redes (URL absoluta o ruta de /public). */
+  image?: string;
+  /** "product" en las fichas de producto; "website" en el resto. */
+  type?: 'website' | 'product';
+  /** No indexar en buscadores (p. ej. la página 404). */
+  noindex?: boolean;
+  /** Ruta de migas de pan (sin "Inicio"): genera los datos estructurados BreadcrumbList. */
+  breadcrumbs?: Breadcrumb[];
+  /** Datos estructurados adicionales de la página (schema.org). */
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  fullTitle: fullTitleProp,
+  description = site.description,
+  image,
+  type = 'website',
+  noindex = false,
+  breadcrumbs = [],
+  schema = [],
+} = Astro.props;
+
+const fullTitle = fullTitleProp ?? `${title} · ${site.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+
+/** Descripción limpia y de largo adecuado para Google (~160 caracteres). */
+const cleanDescription = (() => {
+  const text = description.replace(/\s+/g, ' ').trim();
+  if (text.length <= 160) return text;
+  const cut = text.slice(0, 157);
+  return `${cut.slice(0, cut.lastIndexOf(' '))}…`;
+})();
+
+/**
+ * Imagen para compartir. Las imágenes del WordPress se optimizan al compilar (1200 px, JPG)
+ * para que la vista previa no dependa del sitio antiguo; en desarrollo se usa la original.
+ */
+const DEFAULT_IMAGE = '/images/og-bd-instruments.jpg';
+let shareImage = new URL(image ?? DEFAULT_IMAGE, Astro.site).href;
+if (image && /^https?:/.test(image) && !import.meta.env.DEV) {
+  try {
+    const optimized = await getImage({ src: image, inferSize: true, width: 1200, format: 'jpg' });
+    shareImage = new URL(optimized.src, Astro.site).href;
+  } catch {
+    shareImage = new URL(DEFAULT_IMAGE, Astro.site).href;
+  }
+}
+
+const breadcrumbSchema =
+  breadcrumbs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [{ name: 'Inicio', href: '/' }, ...breadcrumbs].map((crumb, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: crumb.name,
+          item: new URL(crumb.href, Astro.site).href,
+        })),
+      }
+    : null;
+
+const structuredData = [organizationSchema, breadcrumbSchema, ...(Array.isArray(schema) ? schema : [schema])].filter(
+  Boolean,
+);
 ---
 
 <!doctype html>
@@ -21,15 +92,30 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={cleanDescription} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <meta name="theme-color" content="#0a3fa0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- Vista previa al compartir (Facebook, WhatsApp, LinkedIn, X) -->
+    <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="es" />
+    <meta property="og:description" content={cleanDescription} />
+    <meta property="og:type" content={type === 'product' ? 'product' : 'website'} />
+    <meta property="og:locale" content="es_PE" />
     <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={cleanDescription} />
+    <meta name="twitter:image" content={shareImage} />
+
+    <!-- Datos estructurados (schema.org) para Google -->
+    {structuredData.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

@@ -1,0 +1,112 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+
+// Texto de https://bdinstruments.com/politica-de-sistema-integrado-de-gestion/ (con erratas corregidas)
+const commitments = [
+  'Satisfacer los requerimientos de nuestros clientes de manera competitiva, mediante la aplicación de principios de calidad.',
+  'Prevenir accidentes, incidentes y enfermedades ocupacionales en todas las actividades de nuestra organización, implementando las condiciones necesarias para proteger la salud y la seguridad de nuestros colaboradores y partes interesadas, y garantizando, de acuerdo con la ley, la participación y consulta activa de los trabajadores y sus representantes, con el compromiso de reducir los riesgos y eliminar los peligros para la seguridad y la salud en el trabajo.',
+  'Educar, capacitar, concientizar y sensibilizar a todos los colaboradores en el entendimiento de esta política y en el cumplimiento de las normas, objetivos y metas establecidos por la empresa en materia de seguridad, salud, ambiente y calidad.',
+  'Cumplir con los requisitos legales aplicables y otros asumidos por la organización en materia de calidad, ambiente, seguridad y salud ocupacional.',
+  'Mejorar continuamente la eficacia del Sistema Integrado de Gestión, contribuir al desarrollo sostenible del entorno social en nuestro ámbito de influencia y crear valor para nuestros accionistas.',
+];
+---
+
+<MainLayout
+  title="Política del Sistema Integrado de Gestión"
+  breadcrumbs={[{ name: 'Política del Sistema Integrado de Gestión', href: '/politica-de-gestion' }]}
+  description="Política del Sistema Integrado de Gestión de la Calidad, Seguridad y Salud Ocupacional y Medio Ambiente de BD Instruments S.A.C."
+>
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="kicker">Políticas</p>
+      <h1>Política del Sistema Integrado de Gestión</h1>
+      <p class="lead">Calidad, seguridad y salud ocupacional, y medio ambiente.</p>
+    </div>
+  </header>
+
+  <section class="section section-follow">
+    <div class="wrap">
+      <article class="policy">
+        <p>
+          <strong>BD Instruments S.A.C.</strong> es una empresa peruana que ofrece productos y servicios para laboratorios de
+          todo tipo de industria en el país.
+        </p>
+        <p>
+          Somos conscientes de que el éxito depende de la mejora continua de nuestros procesos, realizados con seguridad y
+          cuidado del medio ambiente, a través de la participación y el compromiso de nuestros colaboradores, liderados por la
+          alta dirección. Para ello, nos comprometemos a:
+        </p>
+
+        <ol class="policy-list">
+          {commitments.map((item) => <li>{item}</li>)}
+        </ol>
+
+        <p>
+          Creemos en la cooperación de todos los colaboradores, subcontratistas, proveedores y demás partes interesadas para
+          mejorar continuamente, y para que los resultados de la organización en calidad, seguridad y salud ocupacional,
+          seguridad patrimonial, ambiente y responsabilidad social merezcan la confianza de nuestros clientes, vecinos y la
+          comunidad en general.
+        </p>
+        <p>Esta política deberá difundirse e implementarse en toda la organización.</p>
+
+        <p class="policy-date">Lima, 2 de enero de 2021.</p>
+      </article>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .policy {
+    max-width: 760px;
+    padding: clamp(28px, 4vw, 48px);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--surface);
+  }
+
+  .policy p {
+    margin: 0 0 18px;
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.8;
+  }
+
+  .policy strong {
+    color: var(--ink);
+  }
+
+  .policy-list {
+    display: grid;
+    gap: 16px;
+    margin: 6px 0 28px;
+    padding: 0;
+    list-style: none;
+    counter-reset: compromiso;
+  }
+
+  .policy-list li {
+    position: relative;
+    padding-left: 48px;
+    color: var(--ink);
+    line-height: 1.75;
+    counter-increment: compromiso;
+  }
+
+  .policy-list li::before {
+    content: counter(compromiso, decimal-leading-zero);
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: var(--brand-2);
+    font-family: var(--serif);
+    font-weight: 800;
+  }
+
+  .policy .policy-date {
+    margin: 28px 0 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    color: var(--ink);
+    font-weight: 600;
+  }
+</style>

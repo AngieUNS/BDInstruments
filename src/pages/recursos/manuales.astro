@@ -1,0 +1,60 @@
+---
+import DocumentCard from '../../components/DocumentCard.astro';
+import { manuales } from '../../data/recursos';
+import MainLayout from '../../layouts/MainLayout.astro';
+---
+
+<MainLayout
+  title="Manuales y catálogos"
+  description="Descargue en PDF los portafolios y catálogos de instrumental analítico, equipos de laboratorio, balanzas y más de BD Instruments."
+  breadcrumbs={[{ name: 'Recursos', href: '/recursos' }, { name: 'Manuales y catálogos', href: '/recursos/manuales' }]}
+>
+  <header class="page-hero">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Ruta">
+        <a href="/recursos">Recursos</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Manuales</span>
+      </nav>
+      <h1>Manuales y catálogos</h1>
+      <p class="lead">Portafolios y catálogos de nuestras líneas de equipos. Se abren en PDF para verlos o descargarlos.</p>
+    </div>
+  </header>
+
+  <section class="section section-follow">
+    <div class="wrap">
+      <ul class="doc-grid">
+        {
+          manuales.map((manual) => (
+            <li>
+              <DocumentCard document={manual} action="Descargar PDF" />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .doc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (max-width: 860px) {
+    .doc-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .doc-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

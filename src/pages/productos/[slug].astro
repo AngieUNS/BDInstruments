@@ -1,4 +1,5 @@
 ---
+import { getImage } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import ProductCard from '../../components/ProductCard.astro';
 import ProductImage from '../../components/ProductImage.astro';
@@ -51,9 +52,70 @@ const toc = [
   ...(extra?.youtubeId ? [{ slug: 'video', text: 'Video' }] : []),
   ...(specs?.length ? [{ slug: 'especificaciones', text: 'Especificaciones' }] : []),
 ];
+
+// --- SEO ---
+/** Primer párrafo de texto de una ficha, sin formato Markdown. */
+const firstParagraphOf = (body?: string) =>
+  body
+    ?.split(/\n\s*\n/)
+    .map((block) => block.trim())
+    .find((block) => block.length > 60 && !/^(#|-|\d+\.|!\[|\||\*)/.test(block))
+    ?.replace(/\*\*|__/g, '')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+
+// En la web antigua algunas fichas copiaron el texto de otra: ese párrafo no sirve como descripción propia
+const firstParagraph = firstParagraphOf(entry?.body);
+const paragraphIsShared =
+  firstParagraph !== undefined &&
+  (await getCollection('productos')).some(
+    (other) => other.id !== product.slug && firstParagraphOf(other.body) === firstParagraph,
+  );
+
+/** Descripción para Google: el resumen si es descriptivo; si no, el primer párrafo propio o una frase armada. */
+const seoDescription =
+  summary && summary.length >= 70
+    ? summary
+    : (!paragraphIsShared && firstParagraph) ||
+      `${product.name} de ${product.brand}${summary ? ` (${summary})` : ''}. ${category?.name ?? 'Equipos de laboratorio'} con instalación, capacitación y soporte técnico de BD Instruments en Lima, Perú.`;
+
+/** Título: "Producto — Marca"; si queda muy largo para Google (se corta a ~60 caracteres), solo el producto. */
+const seoTitle = `${product.name} — ${product.brand}`.length <= 50 ? `${product.name} — ${product.brand}` : product.name;
+
+// Imagen absoluta para los datos estructurados (al compilar, la versión optimizada y alojada en el sitio)
+let schemaImage = product.image;
+if (!import.meta.env.DEV) {
+  try {
+    const optimized = await getImage({ src: product.image, inferSize: true, width: 1200, format: 'jpg' });
+    schemaImage = new URL(optimized.src, Astro.site).href;
+  } catch {
+    // si falla la optimización se usa la URL original
+  }
+}
+
+const productSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: product.name,
+  description: seoDescription,
+  image: [schemaImage],
+  brand: { '@type': 'Brand', name: product.brand },
+  category: category?.name,
+  url: new URL(`/productos/${product.slug}`, Astro.site).href,
+};
 ---
 
-<MainLayout title={product.name} description={summary}>
+<MainLayout
+  title={seoTitle}
+  description={seoDescription}
+  image={product.image}
+  type="product"
+  breadcrumbs={[
+    { name: 'Productos', href: '/productos' },
+    ...(category ? [{ name: category.name, href: `/productos?categoria=${category.slug}` }] : []),
+    { name: product.name, href: `/productos/${product.slug}` },
+  ]}
+  schema={productSchema}
+>
   <div class="product-page">
     <div class="wrap">
       <nav class="crumb product-crumb" aria-label="Ruta">

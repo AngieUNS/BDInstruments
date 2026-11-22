@@ -1,43 +1,67 @@
 ---
 import { categories } from '../data/categories';
-import { site } from '../data/site';
+import { mapsHref, site, whatsappHref } from '../data/site';
 
 const year = new Date().getFullYear();
+
+const links = [
+  { href: '/productos', label: 'Productos' },
+  { href: '/servicios', label: 'Servicios' },
+  { href: '/proyectos', label: 'Proyectos' },
+  { href: '/industrias', label: 'Industrias' },
+  { href: '/recursos', label: 'Recursos' },
+  { href: '/nosotros', label: 'Nosotros' },
+  { href: '/contacto', label: 'Contacto' },
+];
+
+/** Íconos de redes sociales (trazos simples de 24×24). */
+const socialIcons: Record<string, string> = {
+  Facebook: 'M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v6h4v-6h3l1-4h-4V8.5c0-.3.2-.5.5-.5Z',
+  Instagram:
+    'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Zm5 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm5.2-1.6a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z',
+  LinkedIn:
+    'M5 9h3v11H5zM6.5 4a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6ZM10 9h3v1.6c.5-1 1.7-1.9 3.4-1.9 3 0 3.6 2 3.6 4.6V20h-3v-5.8c0-1.4 0-3.1-1.9-3.1s-2.1 1.5-2.1 3V20h-3Z',
+  'X (Twitter)': 'M4 4h4.5l4 5.5L17.5 4H20l-6.3 7.3L20.5 20H16l-4.4-6L6.5 20H4l6.4-7.4Z',
+};
 ---
 
 <footer class="footer">
-  <div class="wrap footer-cta">
-    <h2>Cuéntanos qué necesitas medir y te enviamos una cotización</h2>
-    <div class="footer-cta-actions">
-      <a class="footer-btn footer-btn-light" href="/contacto">Solicitar cotización</a>
-      <a class="footer-btn footer-btn-wa" href={`https://wa.me/${site.whatsapp}`}>WhatsApp</a>
-    </div>
-  </div>
   <div class="wrap footer-grid">
-    <div>
+    <div class="footer-brand">
       <a class="footer-logo" href="/" aria-label="BD Instruments - Inicio">
-        <img
-            class="logo-img"
-            src="https://bdinstruments.com/wp-content/uploads/2024/08/BD-instruments-logotipo-1.png"
-            alt="BD Instruments - Precisión que transforma"
-            height="48"
-        />
+        <img class="logo-img" src="/images/logo-bd-instruments.png" alt="BD Instruments" width="143" height="44" />
       </a>
       <p class="footer-desc">{site.description}</p>
-    </div>
-    <div>
-      <h3>Mapa</h3>
-      <ul>
-        <li><a href="/productos">Productos</a></li>
-        <li><a href="/servicios">Servicios</a></li>
-        <li><a href="/proyectos">Proyectos</a></li>
-        <li><a href="/industrias">Industrias</a></li>
-        <li><a href="/nosotros">Nosotros</a></li>
-        <li><a href="/contacto">Contacto</a></li>
+      <ul class="footer-social" aria-label="Redes sociales">
+        {
+          site.social.map((network) => (
+            <li>
+              <a href={network.href} target="_blank" rel="noopener noreferrer" aria-label={network.name}>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d={socialIcons[network.name]} />
+                </svg>
+              </a>
+            </li>
+          ))
+        }
       </ul>
     </div>
+
+    <nav aria-label="Navegación del pie de página">
+      <h3>Navegación</h3>
+      <ul>
+        {
+          links.map((link) => (
+            <li>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
     <div>
-      <h3>Categorías</h3>
+      <h3>Productos</h3>
       <ul>
         {
           categories.map((category) => (
@@ -48,20 +72,31 @@ const year = new Date().getFullYear();
         }
       </ul>
     </div>
+
     <div>
       <h3>Contacto</h3>
-      <ul>
-        <li>{site.address}</li>
-        <li>{site.city}</li>
+      <ul class="footer-contact">
+        <li>
+          <a href={mapsHref} target="_blank" rel="noopener noreferrer">
+            {site.address}
+            <br />
+            {site.city}
+          </a>
+        </li>
         <li><a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a></li>
-        <li><a href={`https://wa.me/${site.whatsapp}`}>{site.whatsappDisplay}</a></li>
+        <li>
+          <a href={whatsappHref()} target="_blank" rel="noopener noreferrer">WhatsApp {site.whatsappDisplay}</a>
+        </li>
         <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-        <li>{site.hours}</li>
+        <li><a href={`mailto:${site.infoEmail}`}>{site.infoEmail}</a></li>
+        <li class="footer-hours">{site.hours}</li>
       </ul>
     </div>
   </div>
+
   <div class="wrap footer-base">
     <p>© {year} {site.name}. Todos los derechos reservados.</p>
+    <a href="/politica-de-gestion">Política del Sistema Integrado de Gestión</a>
   </div>
 </footer>
 
@@ -73,71 +108,23 @@ const year = new Date().getFullYear();
     color: #c7d3f2;
   }
 
+  .footer a {
+    color: #c7d3f2;
+    text-decoration: none;
+  }
+
   .footer a:hover {
     color: #fff;
   }
 
-  .footer-cta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 40px;
-    padding-block: 64px 52px;
-    border-bottom: 1px solid rgb(255 255 255 / 16%);
-  }
-
-  .footer-cta h2 {
-    max-width: 22ch;
-    margin: 0;
-    color: #fff;
-    font-size: clamp(1.75rem, 3.2vw, 2.6rem);
-    line-height: 1.15;
-  }
-
-  .footer-cta-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  .footer .footer-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px 26px;
-    border-radius: 12px;
-    font-weight: 600;
-    text-decoration: none;
-    white-space: nowrap;
-  }
-
-  .footer .footer-btn-light {
-    background: #fff;
-    color: #0b3d9c;
-  }
-
-  .footer .footer-btn-light:hover {
-    background: #e6eeff;
-    color: #0b3d9c;
-  }
-
-  .footer .footer-btn-wa {
-    background: #1fa855;
-    color: #fff;
-  }
-
-  .footer .footer-btn-wa:hover {
-    background: #188f48;
-  }
-
   .footer-grid {
-    padding-block: 52px 44px;
+    padding-block: 64px 48px;
   }
 
   .footer-logo {
     display: inline-block;
-    margin-bottom: 16px;
-    padding: 8px 14px;
+    margin-bottom: 18px;
+    padding: 10px 16px;
     border-radius: 10px;
     background: #fff;
   }
@@ -151,34 +138,100 @@ const year = new Date().getFullYear();
   .footer-desc {
     max-width: 34ch;
     margin: 0;
+    line-height: 1.65;
+  }
+
+  /* Redes sociales (".footer" delante para ganarle a la regla general de las listas del footer) */
+  .footer .footer-social {
+    display: flex;
+    gap: 10px;
+    margin: 22px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .footer-social a {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    border: 1px solid rgb(255 255 255 / 22%);
+    border-radius: 50%;
+    transition:
+      background 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .footer-social a:hover {
+    border-color: #fff;
+    background: rgb(255 255 255 / 10%);
+  }
+
+  .footer-social svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
   }
 
   .footer h3 {
-    margin: 0 0 14px;
+    margin: 0 0 16px;
     color: #fff;
     font-size: 0.95rem;
   }
 
   .footer ul {
+    display: grid;
     margin: 0;
-    gap: 0.55rem;
+    padding: 0;
+    gap: 0.6rem;
+    list-style: none;
+  }
+
+  .footer-contact a {
+    overflow-wrap: anywhere;
+  }
+
+  .footer-hours {
+    color: #9fb2e2;
   }
 
   .footer-base {
-    margin-top: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
     padding-block: 20px 28px;
     border-top: 1px solid rgb(255 255 255 / 16%);
     color: #9fb2e2;
+    font-size: 0.9rem;
   }
 
   .footer-base p {
     margin: 0;
   }
 
-  @media (max-width: 720px) {
-    .footer-cta {
-      flex-direction: column;
-      align-items: flex-start;
+  .footer-base a {
+    color: #9fb2e2;
+  }
+
+  /* Tablet: 2 columnas parejas (en vez de 3 columnas para 4 bloques) */
+  @media (min-width: 640px) and (max-width: 1039px) {
+    .footer-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 40px;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .footer-grid {
+      padding-block: 48px 36px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .footer-social a {
+      transition: none;
     }
   }
 </style>

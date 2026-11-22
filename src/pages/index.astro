@@ -4,10 +4,16 @@ import ProductImage from '../components/ProductImage.astro';
 import Manufacturers from '../components/Manufacturers.astro';
 import { categories, getCategory } from '../data/categories';
 import { featuredProducts, getProductsByCategory } from '../data/products';
+import { websiteSchema } from '../data/seo';
 import MainLayout from '../layouts/MainLayout.astro';
 ---
 
-<MainLayout title="Instrumentación de laboratorio">
+<MainLayout
+  title="Inicio"
+  fullTitle="BD Instruments | Instrumentación analítica y equipos de laboratorio"
+  description="Distribuidores de instrumentación analítica, equipos y mobiliario de laboratorio en Perú: Skalar, Teledyne, Lamy Rheology y más de 70 marcas, con instalación, capacitación y soporte técnico."
+  schema={websiteSchema}
+>
   <Hero />
 
   <section class="section categories-section">

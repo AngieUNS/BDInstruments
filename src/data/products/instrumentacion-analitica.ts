@@ -127,7 +127,7 @@ export const instrumentationProducts: ProductCardItem[] = [
   },
   {
     slug: 'tq-lc-ms',
-    name: 'TQ LC/MS',
+    name: 'Cromatógrafo Líquido ChroZen TQ LC/MS',
     brand: 'Young In Chromass',
     category: 'instrumentacion-analitica',
     image: `${UPLOADS}2024/04/2-6.png`,
@@ -152,8 +152,8 @@ export const instrumentationProducts: ProductCardItem[] = [
   {
     // Segundo producto con el mismo nombre en la web original (otra imagen y enlace).
     // Revisa si es un duplicado o si debería llamarse distinto.
-    slug: 'tq-lc-ms-2',
-    name: 'TQ LC/MS',
+    slug: 'cromatografo-de-gases-chrozen-gc',
+    name: 'Cromatógrafo de Gases ChroZen GC',
     brand: 'Young In Chromass',
     category: 'instrumentacion-analitica',
     image: `${UPLOADS}2024/04/Mesa-de-trabajo-1.png`,

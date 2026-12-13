@@ -6,6 +6,12 @@ import MainLayout from '../../layouts/MainLayout.astro';
 
 const pageSize = 21;
 
+const categoryOptions = categories.map((category) => ({
+  slug: category.slug,
+  name: category.name,
+  count: products.filter((product) => product.category === category.slug).length,
+}));
+
 const brandOptions = brands.map((name) => ({
   name,
   slug: brandSlug(name),
@@ -26,19 +32,16 @@ const brandOptions = brands.map((name) => ({
         Filtre por categoría o marca y abra la ficha para ver aplicaciones, especificaciones y cómo pedir una cotización.
       </p>
       <div class="catalog-filters">
-        <div class="filter-group">
-          <p class="filter-label" id="filtro-categoria-titulo">Categoría</p>
-          <div class="filters" data-filters role="group" aria-labelledby="filtro-categoria-titulo">
-            <a class="filter-chip" href="/productos" data-filter="all">Todas</a>
-            {
-              categories.map((category) => (
-                <a class="filter-chip" href={`/productos?categoria=${category.slug}`} data-filter={category.slug}>
-                  {category.name}
-                </a>
-              ))
-            }
+        <form class="filter-group brand-filter" method="get" action="/productos" data-brand-form>
+          <label class="filter-label" for="filtro-categoria">Categoría</label>
+          <div class="brand-select">
+            <select id="filtro-categoria" name="categoria" data-category-select>
+              <option value="">Todas las categorías</option>
+              {categoryOptions.map((category) => <option value={category.slug}>{category.name} ({category.count})</option>)}
+            </select>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
           </div>
-        </div>
+        </form>
 
         <form class="filter-group brand-filter" method="get" action="/productos" data-brand-form>
           <label class="filter-label" for="filtro-marca">Marca</label>
@@ -93,6 +96,7 @@ const brandOptions = brands.map((name) => ({
 
 <script>
   const pageSize = 21;
+  const categorySelect = document.querySelector<HTMLSelectElement>('[data-category-select]');
   const brandSelect = document.querySelector<HTMLSelectElement>('[data-brand-select]');
   const allBrandOptions = [...(brandSelect?.options ?? [])]
     .filter((option) => option.value)
@@ -104,9 +108,7 @@ const brandOptions = brands.map((name) => ({
 
     const params = new URLSearchParams(location.search);
     const requested = params.get('categoria') || 'all';
-    const known = new Set(
-      [...document.querySelectorAll<HTMLAnchorElement>('[data-filter]')].map((link) => link.dataset.filter),
-    );
+    const known = new Set([...(categorySelect?.options ?? [])].map((option) => option.value).filter(Boolean));
     const category = requested === 'all' || known.has(requested) ? requested : 'all';
     const items = [...catalog.querySelectorAll<HTMLElement>('[data-product]')];
     const inCategory = items.filter((item) => category === 'all' || item.dataset.category === category);
@@ -137,7 +139,10 @@ const brandOptions = brands.map((name) => ({
     }
 
     const brandName = allBrandOptions.find((option) => option.slug === brand)?.name;
-    const categoryName = document.querySelector<HTMLElement>(`[data-filter="${category}"]`)?.textContent?.trim();
+    const categoryName = [...(categorySelect?.options ?? [])]
+      .find((option) => option.value === category)
+      ?.text.replace(/\s*\(\d+\)$/, '');
+    if (categorySelect) categorySelect.value = category === 'all' ? '' : category;
     const activeFilters = document.querySelector<HTMLElement>('[data-active-filters]');
     const activeSummary = document.querySelector<HTMLElement>('[data-active-summary]');
     if (activeFilters) activeFilters.hidden = category === 'all' && !brand;
@@ -211,23 +216,11 @@ const brandOptions = brands.map((name) => ({
         previous = number;
       });
     }
-
-    document.querySelectorAll<HTMLAnchorElement>('[data-filter]').forEach((link) => {
-      // Al cambiar de categoría se conserva la marca (si no existe en esa categoría, se ignora)
-      const url = new URL(link.href);
-      if (brand) url.searchParams.set('marca', brand);
-      else url.searchParams.delete('marca');
-      link.href = url.pathname + url.search;
-
-      const active = link.dataset.filter === category;
-      if (active) link.setAttribute('aria-current', 'true');
-      else link.removeAttribute('aria-current');
-    });
   }
 
   document.addEventListener('click', (event) => {
     if (!(event.target instanceof Element)) return;
-    const link = event.target.closest<HTMLAnchorElement>('[data-filter], [data-clear-filters], .pagination-link');
+    const link = event.target.closest<HTMLAnchorElement>('[data-clear-filters], .pagination-link');
     if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     const url = new URL(link.href);
@@ -238,16 +231,22 @@ const brandOptions = brands.map((name) => ({
     }
   });
 
-  document.querySelector('[data-brand-form]')?.addEventListener('submit', (event) => event.preventDefault());
+  document.querySelectorAll('[data-brand-form]').forEach((form) =>
+    form.addEventListener('submit', (event) => event.preventDefault()),
+  );
 
-  brandSelect?.addEventListener('change', () => {
+  /** Cambia un parámetro del filtro (al cambiar de categoría se conserva la marca si existe en ella). */
+  function updateFilter(param: string, value: string) {
     const url = new URL(location.href);
-    if (brandSelect.value) url.searchParams.set('marca', brandSelect.value);
-    else url.searchParams.delete('marca');
+    if (value) url.searchParams.set(param, value);
+    else url.searchParams.delete(param);
     url.searchParams.delete('pagina');
     history.pushState({}, '', `${url.pathname}${url.search}`);
     applyCatalogFilter();
-  });
+  }
+
+  categorySelect?.addEventListener('change', () => updateFilter('categoria', categorySelect.value));
+  brandSelect?.addEventListener('change', () => updateFilter('marca', brandSelect.value));
 
   window.addEventListener('popstate', applyCatalogFilter);
   applyCatalogFilter();
@@ -276,12 +275,8 @@ const brandOptions = brands.map((name) => ({
     text-transform: uppercase;
   }
 
-  .catalog-filters .filters {
-    margin: 0;
-  }
-
   .brand-filter {
-    flex: 0 1 300px;
+    flex: 0 1 320px;
   }
 
   .brand-select {
@@ -352,24 +347,6 @@ const brandOptions = brands.map((name) => ({
 
     .brand-filter {
       flex-basis: auto;
-    }
-
-    /* Las categorías se deslizan en una fila en lugar de ocupar varias líneas */
-    .catalog-filters .filters {
-      flex-wrap: nowrap;
-      margin-inline: -20px;
-      padding: 2px 20px 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    .catalog-filters .filters::-webkit-scrollbar {
-      display: none;
-    }
-
-    .catalog-filters .filter-chip {
-      flex-shrink: 0;
-      white-space: nowrap;
     }
   }
 

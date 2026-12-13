@@ -1,17 +1,30 @@
 ---
+import { categories } from '../data/categories';
 import { site, whatsappHref } from '../data/site';
 
 const path = Astro.url.pathname;
 
-const links = [
+interface NavLink {
+  href: string;
+  label: string;
+  /** Submenú desplegable (en celular se abre con la flecha). */
+  children?: { href: string; label: string }[];
+}
+
+const links: NavLink[] = [
   { href: '/', label: 'Inicio' },
-  { href: '/productos', label: 'Productos' },
+  {
+    href: '/productos',
+    label: 'Productos',
+    children: categories.map((category) => ({
+      href: `/productos?categoria=${category.slug}`,
+      label: category.name,
+    })),
+  },
   { href: '/servicios', label: 'Servicios' },
   { href: '/proyectos', label: 'Proyectos' },
   { href: '/industrias', label: 'Industrias' },
   { href: '/recursos', label: 'Recursos' },
-  { href: '/nosotros', label: 'Nosotros' },
-  { href: '/contacto', label: 'Contacto' },
 ];
 
 function isCurrent(href: string) {
@@ -38,18 +51,47 @@ function isCurrent(href: string) {
     <nav class="nav" id="navegacion" data-nav aria-label="Navegación principal">
       <div class="nav-links">
         {
-          links.map((link) => (
-            <a
-              href={link.href}
-              class:list={['nav-link', { 'is-active': isCurrent(link.href) }]}
-              aria-current={isCurrent(link.href) ? 'page' : undefined}
-            >
-              <span>{link.label}</span>
-              <svg class="nav-chevron" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="m9 6 6 6-6 6" />
-              </svg>
-            </a>
-          ))
+          links.map((link, index) =>
+            link.children ? (
+              <div class="nav-item has-sub" data-sub>
+                <div class="nav-item-row">
+                  <a
+                    href={link.href}
+                    class:list={['nav-link', { 'is-active': isCurrent(link.href) }]}
+                    aria-current={isCurrent(link.href) ? 'page' : undefined}
+                  >
+                    <span>{link.label}</span>
+                  </a>
+                  <button
+                    class="sub-toggle"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls={`submenu-${index}`}
+                    aria-label={`Ver categorías de ${link.label.toLowerCase()}`}
+                    data-sub-toggle
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                  </button>
+                </div>
+                <div class="nav-sub" id={`submenu-${index}`}>
+                  {link.children.map((child) => (
+                    <a class="nav-sub-link" href={child.href}>{child.label}</a>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <a
+                href={link.href}
+                class:list={['nav-link', { 'is-active': isCurrent(link.href) }]}
+                aria-current={isCurrent(link.href) ? 'page' : undefined}
+              >
+                <span>{link.label}</span>
+                <svg class="nav-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m9 6 6 6-6 6" />
+                </svg>
+              </a>
+            ),
+          )
         }
       </div>
 
@@ -208,6 +250,121 @@ function isCurrent(href: string) {
   .nav-extra,
   .nav-backdrop {
     display: none;
+  }
+
+  /* SUBMENÚ (Productos ▾) */
+
+  .nav-item {
+    position: relative;
+  }
+
+  .nav-item-row {
+    display: flex;
+    align-items: center;
+  }
+
+  .has-sub .nav-link {
+    padding-right: 2px;
+  }
+
+  .has-sub .nav-link::after {
+    right: 2px;
+  }
+
+  .sub-toggle {
+    display: inline-grid;
+    width: 26px;
+    height: 44px;
+    padding: 0;
+    place-items: center;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .sub-toggle svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.2s ease;
+  }
+
+  .has-sub.is-open .sub-toggle svg {
+    transform: rotate(180deg);
+  }
+
+  .has-sub:has(.nav-link.is-active) .sub-toggle {
+    color: var(--brand);
+  }
+
+  .nav-sub {
+    display: grid;
+  }
+
+  .nav-sub-link {
+    display: flex;
+    align-items: center;
+    color: var(--ink);
+    text-decoration: none;
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .nav-sub-link:hover,
+  .nav-sub-link:focus-visible {
+    background: var(--tint);
+    color: var(--brand);
+  }
+
+  @media (min-width: 901px) {
+    .nav-sub {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      z-index: 5;
+      min-width: 280px;
+      padding: 8px 0;
+      background: var(--surface);
+      border-top: 2px solid var(--brand-2);
+      border-radius: 0 0 10px 10px;
+      box-shadow: 0 14px 32px rgb(12 27 51 / 14%);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition:
+        opacity 0.18s ease,
+        transform 0.18s ease,
+        visibility 0s linear 0.18s;
+    }
+
+    .has-sub:hover .nav-sub,
+    .has-sub:focus-within .nav-sub,
+    .has-sub.is-open .nav-sub {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      transition:
+        opacity 0.18s ease,
+        transform 0.18s ease,
+        visibility 0s;
+    }
+
+    .has-sub:hover .sub-toggle svg {
+      transform: rotate(180deg);
+    }
+
+    .nav-sub-link {
+      min-height: 48px;
+      padding: 0 20px;
+      font-size: 15px;
+      white-space: nowrap;
+    }
   }
 
   /* BOTÓN HAMBURGUESA */
@@ -392,6 +549,59 @@ function isCurrent(href: string) {
       opacity: 1;
     }
 
+    /* Submenú en celular: se despliega debajo con la flecha */
+
+    .has-sub .nav-link {
+      flex: 1;
+      padding-right: 14px;
+    }
+
+    .has-sub:has(.nav-link.is-active) .nav-item-row {
+      border-radius: 10px;
+      background: var(--tint);
+    }
+
+    .has-sub .nav-link.is-active {
+      background: none;
+    }
+
+    .sub-toggle {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      color: var(--ink);
+    }
+
+    .sub-toggle:active {
+      background: var(--bg);
+    }
+
+    .sub-toggle svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .nav-sub {
+      display: none;
+      gap: 2px;
+      margin: 2px 0 6px 14px;
+      padding-left: 12px;
+      border-left: 2px solid var(--line);
+    }
+
+    .has-sub.is-open .nav-sub {
+      display: grid;
+    }
+
+    .nav-sub-link {
+      min-height: 46px;
+      padding: 0 12px;
+      border-radius: 8px;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
     /* Bloque inferior: CTA y contacto */
 
     .nav-extra {
@@ -518,6 +728,8 @@ function isCurrent(href: string) {
     .nav-link,
     .nav-link::after,
     .nav-backdrop,
+    .nav-sub,
+    .sub-toggle svg,
     .hamburger span {
       transition: none !important;
     }
@@ -529,6 +741,24 @@ function isCurrent(href: string) {
   const toggle = header?.querySelector<HTMLButtonElement>('[data-nav-toggle]');
   const nav = header?.querySelector<HTMLElement>('[data-nav]');
   const backdrop = header?.querySelector<HTMLElement>('[data-nav-backdrop]');
+  const subMenus = [...(header?.querySelectorAll<HTMLElement>('[data-sub]') ?? [])];
+
+  function setSubOpen(item: HTMLElement, open: boolean) {
+    item.classList.toggle('is-open', open);
+    item.querySelector('[data-sub-toggle]')?.setAttribute('aria-expanded', String(open));
+  }
+
+  function closeSubMenus(except?: HTMLElement) {
+    subMenus.forEach((item) => item !== except && setSubOpen(item, false));
+  }
+
+  subMenus.forEach((item) => {
+    item.querySelector('[data-sub-toggle]')?.addEventListener('click', () => {
+      const open = !item.classList.contains('is-open');
+      closeSubMenus(item);
+      setSubOpen(item, open);
+    });
+  });
 
   if (header && toggle && nav) {
     const mobileQuery = window.matchMedia('(max-width: 900px)');
@@ -538,6 +768,7 @@ function isCurrent(href: string) {
     }
 
     function setOpen(open: boolean) {
+      if (!open) closeSubMenus();
       header!.classList.toggle('is-open', open);
       document.body.classList.toggle('nav-open', open);
       toggle!.setAttribute('aria-expanded', String(open));
@@ -558,6 +789,17 @@ function isCurrent(href: string) {
       }
     });
 
+    // Submenú abierto en escritorio: se cierra con Escape o al hacer clic fuera
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !isOpen()) closeSubMenus();
+    });
+
+    document.addEventListener('click', (event) => {
+      if (event.target instanceof Node && !subMenus.some((item) => item.contains(event.target as Node))) {
+        if (!isOpen()) closeSubMenus();
+      }
+    });
+
     document.addEventListener('keydown', (event) => {
       if (!isOpen()) return;
 
@@ -571,8 +813,8 @@ function isCurrent(href: string) {
       if (event.key === 'Tab') {
         const focusables = [
           toggle,
-          ...nav.querySelectorAll<HTMLElement>('a[href]'),
-        ];
+          ...nav.querySelectorAll<HTMLElement>('a[href], button'),
+        ].filter((element) => element.offsetParent !== null);
         const first = focusables[0];
         const last = focusables[focusables.length - 1];
 

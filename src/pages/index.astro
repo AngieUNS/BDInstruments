@@ -1,11 +1,48 @@
 ---
+import { quoteHref } from '../data/site';
 import Hero from '../components/Hero.astro';
 import ProductImage from '../components/ProductImage.astro';
 import Manufacturers from '../components/Manufacturers.astro';
-import { categories, getCategory } from '../data/categories';
-import { featuredProducts, getProductsByCategory } from '../data/products';
+import { getCategory } from '../data/categories';
+import { featuredProducts } from '../data/products';
 import { websiteSchema } from '../data/seo';
 import MainLayout from '../layouts/MainLayout.astro';
+
+/** Tarjetas de "Nuestras soluciones": dos categorías del catálogo, proyectos y servicios. */
+const solutions = [
+  {
+    title: getCategory('instrumentacion-analitica')?.name ?? 'Instrumentación Analítica',
+    description: 'Equipos especializados en análisis para la industria, la investigación y el control de calidad.',
+    href: '/productos?categoria=instrumentacion-analitica',
+    cta: 'Ver equipos',
+    // ADN
+    icon: ['M7 3c0 6 10 6 10 12s-10 6-10 6', 'M17 3c0 6-10 6-10 12s10 6 10 6', 'M8.5 7h7', 'M8.5 17h7'],
+  },
+  {
+    title: getCategory('equipos-laboratorio')?.name ?? 'Equipos de Laboratorio',
+    description: 'Amplia variedad de equipos de laboratorio para distintas industrias y aplicaciones.',
+    href: '/productos?categoria=equipos-laboratorio',
+    cta: 'Ver equipos',
+    // Microscopio
+    icon: ['M9 3h4l-1 8h-2L9 3Z', 'M11 11v2', 'M8 13h6', 'M15 9a6 6 0 0 1 0 10', 'M6 21h13', 'M9 17h6'],
+  },
+  {
+    title: 'Proyectos e Ingeniería',
+    description: 'Trabajamos junto a nuestros clientes en diseño de laboratorios, automatización y soluciones a medida.',
+    href: '/proyectos',
+    cta: 'Ver proyectos',
+    // Fábrica
+    icon: ['M3 21V10l5 3V10l5 3V10l5 3V4h3v17H3Z', 'M7 17h2', 'M12 17h2'],
+  },
+  {
+    title: 'Servicios',
+    description: 'Capacitaciones, instalaciones, mantenimiento, soporte y asistencia técnica para sus equipos.',
+    href: '/servicios',
+    cta: 'Ver servicios',
+    // Persona con pizarra
+    icon: ['M10 4h11v10h-6', 'M13 14l2 3', 'M9 8.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z', 'M2 20v-2a4 4 0 0 1 4-4h2l4-3'],
+  },
+];
 ---
 
 <MainLayout
@@ -16,30 +53,33 @@ import MainLayout from '../layouts/MainLayout.astro';
 >
   <Hero />
 
-  <section class="section categories-section">
-    <div class="wrap categories-layout">
-      <div class="categories-intro">
-        <p class="kicker">NUESTRAS SOLUCIONES</p>
-        <h2>Todo para equipar y mantener tu laboratorio</h2>
-        <p class="lead">
-          Cuatro líneas de trabajo, desde la elección del equipo hasta su puesta en marcha y soporte.
-        </p>
-        <a class="categories-contact" href="/contacto">¿No sabes por dónde empezar? Escríbenos</a>
+  <section class="section solutions-section" aria-labelledby="solutions-title">
+    <div class="wrap">
+      <div class="solutions-head">
+        <div>
+          <p class="kicker">Nuestras soluciones</p>
+          <h2 id="solutions-title">Todo para equipar y mantener tu laboratorio</h2>
+        </div>
+        <a class="solutions-help" href={quoteHref(undefined, 'asesoría')} target="_blank" rel="noopener noreferrer">
+          ¿No sabes por dónde empezar? Escríbenos <span aria-hidden="true">→</span>
+        </a>
       </div>
 
-      <ul class="categories-list">
+      <ul class="solutions-grid">
         {
-          categories.map((category) => (
+          solutions.map((solution) => (
             <li>
-              <a class="category-row" href={`/productos?categoria=${encodeURIComponent(category.slug)}`}>
-                <div>
-                  <h3>{category.name}</h3>
-                  <p>{category.description}</p>
-                  <span class="category-meta">
-                    {getProductsByCategory(category.slug).length} equipos disponibles
-                  </span>
-                </div>
-                <span class="category-row-arrow" aria-hidden="true">→</span>
+              <a class="solution-card" href={solution.href}>
+                <span class="solution-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    {solution.icon.map((d) => <path d={d} />)}
+                  </svg>
+                </span>
+                <h3>{solution.title}</h3>
+                <p>{solution.description}</p>
+                <span class="solution-link">
+                  {solution.cta} <span aria-hidden="true">→</span>
+                </span>
               </a>
             </li>
           ))
@@ -49,135 +89,163 @@ import MainLayout from '../layouts/MainLayout.astro';
   </section>
 
   <style>
-    .categories-section {
+    .solutions-section {
       padding-block: 80px;
       background: linear-gradient(180deg, #eaeff9 0%, var(--paper) 100%);
     }
 
-    .categories-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-      gap: clamp(32px, 6vw, 96px);
-      align-items: start;
+    .solutions-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px 32px;
+      margin-bottom: 40px;
     }
 
-    .categories-intro {
-      position: sticky;
-      top: calc(var(--header) + 32px);
+    .solutions-head .kicker {
+      margin: 0 0 12px;
     }
 
-    .categories-intro .kicker {
-      margin: 0 0 14px;
-      color: var(--brand-2);
-      font-size: 0.75rem;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-    }
-
-    .categories-intro h2 {
-      margin: 0;
-      max-width: 14ch;
+    .solutions-head h2 {
+      max-width: 22ch;
       color: var(--ink);
-      font-size: clamp(2.1rem, 3.8vw, 3.3rem);
-      line-height: 1.1;
-      letter-spacing: -0.035em;
     }
 
-    .categories-intro .lead {
-      max-width: 34ch;
-      margin: 22px 0 26px;
-      color: var(--muted);
-      line-height: 1.7;
-    }
-
-    .categories-contact {
+    .solutions-help {
       color: var(--brand);
       font-weight: 600;
+      text-decoration: none;
+    }
+
+    .solutions-help:hover {
       text-decoration: underline;
       text-underline-offset: 4px;
     }
 
-    .categories-list {
+    .solutions-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
       margin: 0;
       padding: 0;
       list-style: none;
     }
 
-    .categories-list li + li {
-      border-top: 1px solid var(--line);
-    }
-
-    .category-row {
+    .solution-card {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      padding: 28px 8px;
+      flex-direction: column;
+      height: 100%;
+      padding: 30px 26px 26px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
       color: inherit;
       text-decoration: none;
-      transition: background 0.2s ease, padding 0.2s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
     }
 
-    .category-row:hover {
-      background: rgb(255 255 255 / 70%);
-      padding-inline: 18px;
+    .solution-card:hover {
+      border-color: #b9c9e8;
+      box-shadow: 0 14px 32px rgb(12 27 51 / 10%);
+      transform: translateY(-4px);
     }
 
-    .category-row h3 {
-      margin: 0 0 8px;
+    .solution-card:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 3px;
+    }
+
+    .solution-icon {
+      display: grid;
+      width: 56px;
+      height: 56px;
+      margin-bottom: 22px;
+      place-items: center;
+      border-radius: 14px;
+      background: var(--tint);
+      color: var(--brand);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .solution-card:hover .solution-icon {
+      background: var(--brand);
+      color: #fff;
+    }
+
+    .solution-icon svg {
+      width: 28px;
+      height: 28px;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.7;
+    }
+
+    .solution-card h3 {
+      margin: 0 0 10px;
       color: var(--ink);
-      font-size: clamp(1.4rem, 2.2vw, 1.9rem);
-      font-weight: 500;
+      font-size: 1.25rem;
+      line-height: 1.25;
     }
 
-    .category-row p {
-      max-width: 52ch;
-      margin: 0 0 12px;
+    .solution-card p {
+      flex: 1;
+      margin: 0 0 22px;
       color: var(--muted);
-      line-height: 1.65;
+      line-height: 1.6;
     }
 
-    .category-meta {
+    .solution-link {
       color: var(--brand);
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-size: 0.92rem;
+      font-weight: 700;
     }
 
-    .category-row-arrow {
-      color: var(--brand);
-      font-size: 1.6rem;
+    .solution-link span {
+      display: inline-block;
       transition: transform 0.2s ease;
     }
 
-    .category-row:hover .category-row-arrow {
-      transform: translateX(6px);
+    .solution-card:hover .solution-link span {
+      transform: translateX(4px);
     }
 
-    @media (max-width: 900px) {
-      .categories-layout {
-        grid-template-columns: 1fr;
-        gap: 32px;
-      }
-
-      .categories-intro {
-        position: static;
+    @media (max-width: 1040px) {
+      .solutions-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
     @media (max-width: 600px) {
-      .categories-section {
+      .solutions-section {
         padding-block: 54px;
       }
 
-      .category-row {
-        padding-block: 22px;
+      .solutions-head {
+        margin-bottom: 28px;
+      }
+
+      .solutions-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .solution-card {
+        padding: 24px 22px 22px;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .category-row,
-      .category-row-arrow {
+      .solution-card,
+      .solution-icon,
+      .solution-link span {
         transition: none;
+      }
+
+      .solution-card:hover {
+        transform: none;
       }
     }
   </style>
@@ -215,7 +283,7 @@ import MainLayout from '../layouts/MainLayout.astro';
                   </dl>
                 )}
                 <div class="pr-actions">
-                  <a href="/contacto">Cotizar</a>
+                  <a href={quoteHref(product.name)} target="_blank" rel="noopener noreferrer">Cotizar</a>
                   <a href={`/productos/${product.slug}`}>Ficha técnica</a>
                 </div>
               </div>

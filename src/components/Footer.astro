@@ -5,13 +5,12 @@ import { mapsHref, site, whatsappHref } from '../data/site';
 const year = new Date().getFullYear();
 
 const links = [
+  { href: '/', label: 'Inicio' },
   { href: '/productos', label: 'Productos' },
   { href: '/servicios', label: 'Servicios' },
   { href: '/proyectos', label: 'Proyectos' },
   { href: '/industrias', label: 'Industrias' },
   { href: '/recursos', label: 'Recursos' },
-  { href: '/nosotros', label: 'Nosotros' },
-  { href: '/contacto', label: 'Contacto' },
 ];
 
 /** Íconos de redes sociales (trazos simples de 24×24). */
@@ -86,6 +85,9 @@ const socialIcons: Record<string, string> = {
         <li><a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a></li>
         <li>
           <a href={whatsappHref()} target="_blank" rel="noopener noreferrer">WhatsApp {site.whatsappDisplay}</a>
+        </li>
+        <li>
+          <a href={whatsappHref(site.whatsappMessage, site.whatsapp2)} target="_blank" rel="noopener noreferrer">WhatsApp {site.whatsapp2Display}</a>
         </li>
         <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
         <li><a href={`mailto:${site.infoEmail}`}>{site.infoEmail}</a></li>

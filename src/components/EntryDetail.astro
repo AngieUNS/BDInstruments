@@ -1,4 +1,5 @@
 ---
+import { quoteHref } from '../data/site';
 /**
  * Página de detalle de un proyecto o servicio: cabecera con foto, índice lateral fijo,
  * contenido Markdown, galería, video y "Otros …". Los textos salen de src/data/secciones.ts.
@@ -22,7 +23,7 @@ const texts = sections[section];
 const { title, summary, image, sector, brochureUrl, youtubeId, models = [] } = entry.data;
 const { Content, headings } = await render(entry);
 const hasBody = Boolean(entry.body?.trim());
-const contactUrl = `/contacto?interes=${encodeURIComponent(title)}`;
+const contactUrl = quoteHref(title, section === 'proyectos' ? 'asesoría' : 'información');
 
 // "Descripción" solo si el texto no empieza ya con un título (si no, ambos llevarían al mismo sitio)
 const startsWithHeading = entry.body?.trimStart().startsWith('## ');
@@ -69,7 +70,7 @@ const toc = [
           <h1 id="entry-title">{title}</h1>
           {summary && <p class="product-summary">{summary}</p>}
           <div class="product-actions">
-            <a class="button" href={contactUrl}>{texts.cta} <span aria-hidden="true">→</span></a>
+            <a class="button" href={contactUrl} target="_blank" rel="noopener noreferrer">{texts.cta} <span aria-hidden="true">→</span></a>
             {brochureUrl && (
               <a class="product-download" href={brochureUrl} target="_blank" rel="noopener noreferrer">
                 Ver ficha técnica <span aria-hidden="true">↗</span>
@@ -95,7 +96,7 @@ const toc = [
           )}
           <div class="product-toc-cta">
             <p>{texts.sideQuestion}</p>
-            <a class="button" href={contactUrl}>{texts.cta} <span aria-hidden="true">→</span></a>
+            <a class="button" href={contactUrl} target="_blank" rel="noopener noreferrer">{texts.cta} <span aria-hidden="true">→</span></a>
           </div>
         </aside>
 
@@ -144,7 +145,7 @@ const toc = [
             <div class="product-info-block">
               <h3>Información en preparación</h3>
               <p>{texts.emptyText}</p>
-              <a class="product-info-link" href={contactUrl}>Consultar <span aria-hidden="true">→</span></a>
+              <a class="product-info-link" href={contactUrl} target="_blank" rel="noopener noreferrer">Consultar <span aria-hidden="true">→</span></a>
             </div>
           )}
         </div>

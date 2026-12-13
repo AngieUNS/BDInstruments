@@ -1,267 +1,66 @@
 ---
 /**
- * Portada: fabricantes que representamos (4 marcas destacadas) y clientes (franja en movimiento).
+ * Portada: clientes y aliados (fabricantes que representamos), cada uno en una fila deslizable.
  * Los datos y logos se generan con `node scripts/descargar-logos.mjs`.
  */
 import { aliados, clientes } from '../data/marcas';
-
-/**
- * Marcas destacadas (logo + descripción + enlace a un equipo suyo del catálogo).
- * El nombre debe coincidir con el de src/data/marcas.ts.
- */
-const LINES = [
-  {
-    name: 'Skalar Analytical',
-    description: 'Analizadores de flujo continuo, robóticos y de carbono/nitrógeno para química húmeda.',
-    href: '/productos/analizador-de-flujo-continuo',
-  },
-  {
-    name: 'Teledyne Leeman Labs',
-    description: 'Espectrometría ICP-OES y análisis de mercurio.',
-    href: '/productos/analizadores-de-mercurio',
-  },
-  {
-    name: 'Visum Palm',
-    description: 'Analizadores NIR portátiles para medir la composición de muestras en campo y en planta.',
-    href: '/productos/analizador-nir-portatil-visum-palm',
-  },
-  {
-    name: 'Lamy Rheology',
-    description: 'Viscosímetros, reómetros y analizadores de textura.',
-    href: '/productos/viscosimetros',
-  },
-];
-const lines = LINES.flatMap((line) => {
-  const brand = aliados.find((item) => item.name === line.name);
-  return brand ? [{ ...brand, ...line }] : [];
-});
+import LogoCarousel from './LogoCarousel.astro';
 ---
 
 <section class="mf-section" aria-labelledby="mf-title">
   <div class="wrap">
-    <div class="mf-heading">
-      <h2 id="mf-title">Fabricantes que representamos</h2>
+    <div class="mf-head">
+      <p class="kicker">Confianza</p>
+      <h2 id="mf-title">Clientes y aliados</h2>
       <p>
-        Trabajamos con marcas especializadas en análisis instrumental y
-        preparación de muestras.
+        Empresas e instituciones que confían en nosotros y los fabricantes internacionales que representamos en el Perú.
       </p>
     </div>
 
-    <ul class="mf-list">
-      {
-        lines.map((line) => (
-          <li>
-            <div class="mf-logo">
-              <img src={line.logo} alt={line.name} loading="lazy" decoding="async" />
-            </div>
-            <p class="mf-desc">{line.description}</p>
-            <a class="mf-link" href={line.href}>
-              Ver línea <span aria-hidden="true">→</span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </div>
-
-  <div class="mf-clients">
-    <div class="wrap">
-      <h3>Empresas e instituciones que confían en nosotros</h3>
-    </div>
-
-    <div class="mf-marquee">
-      <!-- La lista va duplicada para que el desplazamiento sea continuo; la copia es solo decorativa -->
-      {
-        [false, true].map((copy) => (
-          <ul class="mf-marquee-track" aria-hidden={copy ? 'true' : undefined}>
-            {clientes.map((client) => (
-              <li>
-                <img src={client.logo} alt={copy ? '' : client.name} loading="lazy" decoding="async" />
-              </li>
-            ))}
-          </ul>
-        ))
-      }
+    <div class="mf-stack">
+      <LogoCarousel id="clientes" title="Nuestros clientes" brands={clientes} />
+      <LogoCarousel id="aliados" title="Nuestros aliados" brands={aliados} />
     </div>
   </div>
 </section>
 
 <style>
   .mf-section {
-    padding: 88px 0 96px;
-    overflow: hidden;
-    color: #fff;
-    background: linear-gradient(135deg, #0a1330, #0f1b3d 60%, #0b2f7e 140%);
+    padding: 80px 0 88px;
+    background: var(--tint);
   }
 
-  .mf-heading {
-    max-width: 560px;
+  .mf-head {
+    display: grid;
+    gap: 12px;
+    max-width: 40rem;
     margin-bottom: 40px;
   }
 
-  .mf-heading h2 {
-    margin: 0 0 16px;
-    color: #fff;
-    font-size: clamp(1.8rem, 3vw, 2.5rem);
-    line-height: 1.2;
-    letter-spacing: -0.035em;
-  }
-
-  .mf-heading p {
+  .mf-head .kicker {
     margin: 0;
-    color: #c7d3f2;
   }
 
-  /* Líneas destacadas: filas con logo a la izquierda, descripción y enlace (como la versión anterior) */
-  .mf-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    border-top: 1px solid rgb(255 255 255 / 22%);
+  .mf-head p:last-child {
+    color: var(--muted);
   }
 
-  .mf-list li {
+  .mf-stack {
     display: grid;
-    grid-template-columns: 300px 1fr auto;
-    align-items: center;
-    gap: 36px;
-    padding: 22px 0;
-    border-bottom: 1px solid rgb(255 255 255 / 22%);
+    gap: 44px;
   }
 
-  .mf-logo {
-    display: flex;
-    height: 96px;
-    align-items: center;
-    justify-content: center;
-    padding: 16px 28px;
-    border-radius: 12px;
-    background: #fff;
-  }
-
-  .mf-logo img {
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-  }
-
-  .mf-desc {
-    margin: 0;
-    color: #fff;
-    font-size: 1.05rem;
-  }
-
-  .mf-link {
-    color: #8db4ff;
-    font-weight: 600;
-    text-decoration: none;
-    white-space: nowrap;
-  }
-
-  .mf-link:hover {
-    color: #fff;
-  }
-
-  /* Clientes: franja que se desplaza sola, con los bordes difuminados */
-  .mf-clients {
-    margin-top: 72px;
-  }
-
-  .mf-clients h3 {
-    margin: 0 0 24px;
-    color: #c7d3f2;
-    font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .mf-marquee {
-    display: flex;
-    width: 100%;
-    overflow: hidden;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  }
-
-  .mf-marquee-track {
-    display: flex;
-    flex-shrink: 0;
-    gap: 14px;
-    margin: 0;
-    padding: 0 7px;
-    list-style: none;
-    animation: mf-scroll 60s linear infinite;
-  }
-
-  .mf-marquee:hover .mf-marquee-track {
-    animation-play-state: paused;
-  }
-
-  .mf-marquee-track li {
-    display: flex;
-    width: 190px;
-    height: 88px;
-    flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
-    padding: 12px 18px;
-    border-radius: 12px;
-    background: #fff;
-  }
-
-  .mf-marquee-track img {
-    max-width: 100%;
-    max-height: 60px;
-    object-fit: contain;
-  }
-
-  @keyframes mf-scroll {
-    to {
-      transform: translateX(-100%);
-    }
-  }
-
-  @media (max-width: 800px) {
+  @media (max-width: 860px) {
     .mf-section {
-      padding: 52px 0;
+      padding: 56px 0 64px;
     }
 
-    .mf-list li {
-      grid-template-columns: 1fr;
-      gap: 14px;
+    .mf-head {
+      margin-bottom: 28px;
     }
 
-    .mf-logo {
-      max-width: 280px;
+    .mf-stack {
+      gap: 32px;
     }
-
-    .mf-clients {
-      margin-top: 52px;
-    }
-
-    .mf-marquee-track li {
-      width: 150px;
-      height: 74px;
-    }
-  }
-
-  /* Sin animación para quien la desactiva: los clientes se muestran como mosaico */
-  @media (prefers-reduced-motion: reduce) {
-    .mf-marquee {
-      -webkit-mask-image: none;
-      mask-image: none;
-    }
-
-    .mf-marquee-track {
-      flex-wrap: wrap;
-      justify-content: center;
-      animation: none;
-    }
-
-    .mf-marquee-track[aria-hidden='true'] {
-      display: none;
-    }
-
   }
 </style>

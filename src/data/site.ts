@@ -8,8 +8,11 @@ export const site = {
   infoEmail: 'info@bdinstruments.com',
   phoneDisplay: '(01) 304 3765',
   phoneTel: '+5113043765',
-  whatsappDisplay: '+51 925 634 419',
-  whatsapp: '51925634419',
+  whatsappDisplay: '+51 907 785 455',
+  whatsapp: '51907785455',
+  /** Segundo número de WhatsApp de ventas. */
+  whatsapp2Display: '+51 907 852 972',
+  whatsapp2: '51907852972',
   whatsappMessage: 'Hola, deseo información sobre equipos o servicios de BD Instruments.',
   address: 'Av. Marginal 601, Ate – Salamanca',
   city: 'Lima, Perú',
@@ -27,6 +30,14 @@ export const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encod
   `BD Instruments, ${site.address}, ${site.city}`,
 )}`;
 
-export function whatsappHref(message = site.whatsappMessage) {
-  return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
+export function whatsappHref(message: string = site.whatsappMessage, number: string = site.whatsapp) {
+  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+}
+
+/** WhatsApp con un mensaje listo para pedir cotización o asesoría sobre algo concreto. */
+export function quoteHref(subject?: string, kind: 'cotización' | 'asesoría' | 'información' = 'cotización') {
+  const message = subject
+    ? `Hola, deseo solicitar ${kind} sobre: ${subject}.`
+    : `Hola, deseo solicitar ${kind} de BD Instruments.`;
+  return whatsappHref(message);
 }

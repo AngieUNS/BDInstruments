@@ -1,6 +1,6 @@
 ---
 import { categories } from '../data/categories';
-import { site, whatsappHref } from '../data/site';
+import { quoteHref, site, whatsappHref } from '../data/site';
 
 const path = Astro.url.pathname;
 
@@ -97,7 +97,7 @@ function isCurrent(href: string) {
 
       <!-- Solo visible en el menú móvil -->
       <div class="nav-extra">
-        <a class="nav-cta" href="/contacto">
+        <a class="nav-cta" href={quoteHref()} target="_blank" rel="noopener noreferrer">
           Solicitar cotización
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
         </a>
@@ -108,6 +108,12 @@ function isCurrent(href: string) {
               <path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.4 8.4 0 1 1 21 11.5Z" />
             </svg>
             <span><small>WhatsApp</small>{site.whatsappDisplay}</span>
+          </a>
+          <a href={whatsappHref(site.whatsappMessage, site.whatsapp2)} target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.4 8.4 0 1 1 21 11.5Z" />
+            </svg>
+            <span><small>WhatsApp</small>{site.whatsapp2Display}</span>
           </a>
           <a href={`tel:${site.phoneTel}`}>
             <svg viewBox="0 0 24 24" aria-hidden="true">

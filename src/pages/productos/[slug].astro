@@ -1,4 +1,5 @@
 ---
+import { quoteHref } from '../../data/site';
 import { getImage } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import ProductCard from '../../components/ProductCard.astro';
@@ -40,7 +41,7 @@ const models = extra?.models ?? [];
 const hasDetails = Boolean(
   Content || product.description || product.applications?.length || specs?.length || product.sections?.length,
 );
-const contactUrl = `/contacto?interes=${encodeURIComponent(product.name)}`;
+const contactUrl = quoteHref(product.name);
 const categoryUrl = category ? `/productos?categoria=${category.slug}` : '/productos';
 const brandUrl = `/productos?${category ? `categoria=${category.slug}&` : ''}marca=${brandSlug(product.brand)}`;
 
@@ -154,7 +155,7 @@ const productSchema = {
           <p class="product-brand"><span>Marca</span> {product.brand}</p>
           {summary && <p class="product-summary">{summary}</p>}
           <div class="product-actions">
-            <a class="button" href={contactUrl}>Solicitar cotización <span aria-hidden="true">→</span></a>
+            <a class="button" href={contactUrl} target="_blank" rel="noopener noreferrer">Solicitar cotización <span aria-hidden="true">→</span></a>
             {brochureUrl && (
               <a class="product-download" href={brochureUrl} target="_blank" rel="noopener noreferrer">
                 Ver ficha técnica <span aria-hidden="true">↗</span>
@@ -180,7 +181,7 @@ const productSchema = {
           )}
           <div class="product-toc-cta">
             <p>¿Le interesa este equipo?</p>
-            <a class="button" href={contactUrl}>Solicitar cotización <span aria-hidden="true">→</span></a>
+            <a class="button" href={contactUrl} target="_blank" rel="noopener noreferrer">Solicitar cotización <span aria-hidden="true">→</span></a>
             {brochureUrl && (
               <a class="product-info-link" href={brochureUrl} target="_blank" rel="noopener noreferrer">
                 Descargar ficha técnica <span aria-hidden="true">↗</span>
@@ -276,7 +277,7 @@ const productSchema = {
             <div class="product-info-block">
               <h3>Información en preparación</h3>
               <p>Consúltenos para conocer las características y opciones disponibles de este equipo.</p>
-              <a class="product-info-link" href={contactUrl}>Consultar sobre este equipo <span aria-hidden="true">→</span></a>
+              <a class="product-info-link" href={contactUrl} target="_blank" rel="noopener noreferrer">Consultar sobre este equipo <span aria-hidden="true">→</span></a>
             </div>
           )}
         </div>

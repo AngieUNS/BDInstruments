@@ -1,4 +1,5 @@
 ---
+import { quoteHref } from '../data/site';
 import { getCollection } from 'astro:content';
 import EntryCard from '../components/EntryCard.astro';
 import MainLayout from '../layouts/MainLayout.astro';
@@ -34,7 +35,7 @@ const projects = (await getCollection('proyectos')).sort((a, b) => a.data.order 
           <h2>¿Tiene un proyecto en mente?</h2>
           <p>Cuéntenos qué necesita y le proponemos una solución adaptada a su proceso.</p>
         </div>
-        <a class="button" href="/contacto?interes=Proyecto%20a%20medida">Conversemos <span aria-hidden="true">→</span></a>
+        <a class="button" href={quoteHref('un proyecto a medida', 'asesoría')} target="_blank" rel="noopener noreferrer">Conversemos <span aria-hidden="true">→</span></a>
       </aside>
     </div>
   </section>

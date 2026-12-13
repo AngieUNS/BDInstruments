@@ -1,4 +1,5 @@
 ---
+import { quoteHref } from '../../data/site';
 import ProductCard from '../../components/ProductCard.astro';
 import { categories } from '../../data/categories';
 import { brands, brandSlug, products } from '../../data/products';
@@ -37,7 +38,7 @@ const brandOptions = brands.map((name) => ({
           <div class="brand-select">
             <select id="filtro-categoria" name="categoria" data-category-select>
               <option value="">Todas las categorías</option>
-              {categoryOptions.map((category) => <option value={category.slug}>{category.name} ({category.count})</option>)}
+              {categoryOptions.map((category) => <option value={category.slug}>{category.name}</option>)}
             </select>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
           </div>
@@ -48,7 +49,7 @@ const brandOptions = brands.map((name) => ({
           <div class="brand-select">
             <select id="filtro-marca" name="marca" data-brand-select>
               <option value="">Todas las marcas</option>
-              {brandOptions.map((brand) => <option value={brand.slug}>{brand.name} ({brand.count})</option>)}
+              {brandOptions.map((brand) => <option value={brand.slug}>{brand.name}</option>)}
             </select>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
           </div>
@@ -89,7 +90,7 @@ const brandOptions = brands.map((name) => ({
         <h2>¿No encuentra el rango que necesita?</h2>
         <p>Escríbanos el método y las condiciones de trabajo. Buscamos la configuración que encaja.</p>
       </div>
-      <a class="button button-light" href="/contacto">Pedir asesoría</a>
+      <a class="button button-light" href={quoteHref(undefined, 'asesoría')} target="_blank" rel="noopener noreferrer">Pedir asesoría</a>
     </div>
   </div>
 </MainLayout>
@@ -133,7 +134,7 @@ const brandOptions = brands.map((name) => ({
     if (brandSelect) {
       const options = allBrandOptions
         .filter((option) => brandCounts.has(option.slug))
-        .map((option) => new Option(`${option.name} (${brandCounts.get(option.slug)})`, option.slug));
+        .map((option) => new Option(option.name, option.slug));
       brandSelect.replaceChildren(new Option('Todas las marcas', ''), ...options);
       brandSelect.value = brand;
     }

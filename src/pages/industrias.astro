@@ -1,34 +1,49 @@
 ---
 import ProductImage from '../components/ProductImage.astro';
-import { industries } from '../data/industrias';
+import { industryGroups } from '../data/industrias-grupos';
 import MainLayout from '../layouts/MainLayout.astro';
 ---
 
 <MainLayout
   title="Industrias"
   breadcrumbs={[{ name: 'Industrias', href: '/industrias' }]}
-  description="Instrumentación analítica y equipos de laboratorio para agroindustria, alimentos, farmacéutica, minería, medio ambiente, salud, educación y muchas industrias más."
+  description="Instrumentación analítica y equipos de laboratorio para alimentos, agroindustria, farmacéutica, salud, energía, minería, ingeniería, educación y medio ambiente."
 >
   <header class="page-hero">
     <div class="wrap">
-      <p class="kicker">Industrias</p>
-      <h1>Soluciones para cada industria</h1>
-      <p class="lead">
-        Acompañamos a laboratorios de {industries.length} sectores, desde la agroindustria y los alimentos hasta la minería,
-        la salud y la investigación científica.
+      <p class="kicker">Sectores</p>
+      <h1>Industrias que atendemos</h1>
+      <p class="lead industries-lead">
+        Equipamos laboratorios de control de calidad, producción e investigación en {industryGroups.length} sectores clave.
       </p>
     </div>
   </header>
 
   <section class="section section-follow">
     <div class="wrap">
-      <ul class="industry-grid" id="industrias">
+      <ul class="sector-grid" id="industrias">
         {
-          industries.map((industry) => (
-            <li class="industry-tile">
+          industryGroups.map((group, index) => (
+            <li class:list={['sector-tile', { 'sector-tile-wide': index === 0 || index === 6 }]} id={group.slug}>
               <figure>
-                <ProductImage src={industry.image} alt="" widths={[400, 640, 800]} sizes="(max-width: 860px) 46vw, 370px" loading="lazy" />
-                <figcaption class="industry-name">{industry.name}</figcaption>
+                <ProductImage
+                  src={group.image}
+                  alt=""
+                  widths={[480, 800, 1200]}
+                  sizes="(max-width: 860px) 100vw, (max-width: 1240px) 66vw, 780px"
+                  loading={index < 3 ? 'eager' : 'lazy'}
+                />
+                <figcaption>
+                  <h2>{group.name}</h2>
+                  <p class="sector-list">
+                    {group.members.map((industry, i) => (
+                      <>
+                        {i > 0 && <span aria-hidden="true"> · </span>}
+                        <span>{industry.name}</span>
+                      </>
+                    ))}
+                  </p>
+                </figcaption>
               </figure>
             </li>
           ))
@@ -39,8 +54,14 @@ import MainLayout from '../layouts/MainLayout.astro';
 </MainLayout>
 
 <style>
-  /* Mosaico de fotos (3 por fila) con el nombre sobre la imagen; solo informativo, sin enlaces */
-  .industry-grid {
+  /* Frase de entrada en una sola línea en escritorio */
+  .industries-lead {
+    max-width: none;
+  }
+
+  /* Mosaico de fotos: nombre del sector y sus industrias sobre la imagen.
+     El 1.º y el 7.º ocupan dos columnas para que 10 sectores llenen 4 filas de 3. */
+  .sector-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 18px;
@@ -49,58 +70,107 @@ import MainLayout from '../layouts/MainLayout.astro';
     list-style: none;
   }
 
-  .industry-tile figure {
+  .sector-tile-wide {
+    grid-column: span 2;
+  }
+
+  .sector-tile figure {
     position: relative;
-    aspect-ratio: 7 / 5;
+    display: flex;
+    align-items: flex-end;
+    height: 100%;
+    min-height: 300px;
     overflow: hidden;
     margin: 0;
-    border-radius: 12px;
+    border-radius: 14px;
     background: var(--tint);
     color: #fff;
     isolation: isolate;
   }
 
-  .industry-tile img {
+  .sector-tile img {
     position: absolute;
     inset: 0;
     z-index: -2;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 0.5s ease;
   }
 
-  /* Degradado azul de marca para que el nombre se lea sobre cualquier foto */
-  .industry-tile figure::after {
+  .sector-tile:hover img {
+    transform: scale(1.04);
+  }
+
+  /* Degradado azul de marca para que el texto se lea sobre cualquier foto */
+  .sector-tile figure::after {
     content: '';
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: linear-gradient(180deg, rgb(18 40 107 / 0%) 40%, rgb(18 40 107 / 85%) 100%);
+    background: linear-gradient(180deg, rgb(12 30 84 / 0%) 25%, rgb(12 30 84 / 88%) 100%);
   }
 
-  .industry-name {
-    position: absolute;
-    right: 18px;
-    bottom: 16px;
-    left: 18px;
+  .sector-tile figcaption {
+    padding: 22px 22px 20px;
+  }
+
+  .sector-tile h2 {
+    margin: 0 0 6px;
+    color: #fff;
     font-family: var(--serif);
-    font-size: 1.2rem;
-    font-weight: 700;
+    font-size: 1.35rem;
     line-height: 1.2;
     text-shadow: 0 1px 3px rgb(0 0 0 / 35%);
   }
 
+  .sector-list {
+    margin: 0;
+    color: rgb(255 255 255 / 88%);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sector-tile img {
+      transition: none;
+    }
+  }
+
   @media (max-width: 860px) {
-    .industry-grid {
+    .sector-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
     }
 
-    .industry-name {
-      right: 12px;
-      bottom: 10px;
-      left: 12px;
-      font-size: 0.95rem;
+    .sector-tile-wide {
+      grid-column: auto;
+    }
+
+    .sector-tile figure {
+      min-height: 240px;
+    }
+
+    .sector-tile figcaption {
+      padding: 16px;
+    }
+
+    .sector-tile h2 {
+      font-size: 1.1rem;
+    }
+
+    .sector-list {
+      font-size: 0.82rem;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .sector-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .sector-tile figure {
+      min-height: 220px;
     }
   }
 </style>

@@ -1,0 +1,265 @@
+---
+/**
+ * Fila deslizable de logos con el estilo del sitio: título pequeño con flechas a la derecha,
+ * logos en tarjetas blancas con borde y una barra de avance debajo.
+ * Avanza sola cada pocos segundos (en pausa al pasar el mouse o con "reducir movimiento").
+ */
+import type { Brand } from '../data/marcas';
+
+interface Props {
+  id: string;
+  title: string;
+  brands: Brand[];
+}
+
+const { id, title, brands } = Astro.props;
+---
+
+<div class="lc" data-logo-carousel>
+  <div class="lc-head">
+    <h3 id={`${id}-title`}>
+      {title}
+    </h3>
+    <div class="lc-controls">
+      <button class="lc-arrow" type="button" aria-label={`Anterior: ${title}`} data-prev>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      <button class="lc-arrow" type="button" aria-label={`Siguiente: ${title}`} data-next>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+    </div>
+  </div>
+
+  <ul class="lc-track" data-track tabindex="0" aria-labelledby={`${id}-title`}>
+    {
+      brands.map((brand) => (
+        <li class="lc-item">
+          <img src={brand.logo} alt={brand.name} title={brand.name} loading="lazy" decoding="async" />
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="lc-progress" aria-hidden="true"><span data-bar></span></div>
+</div>
+
+<style>
+  .lc {
+    min-width: 0;
+  }
+
+  .lc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+
+  .lc-head h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+    font-size: 1.15rem;
+  }
+
+  .lc-controls {
+    display: flex;
+    gap: 8px;
+  }
+
+  .lc-arrow {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--brand);
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .lc-arrow:hover {
+    border-color: var(--brand);
+    background: var(--brand);
+    color: #fff;
+  }
+
+  .lc-arrow:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+
+  .lc-arrow svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+  }
+
+  .lc-track {
+    --per-view: 5;
+    --gap: 16px;
+    display: flex;
+    gap: var(--gap);
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    list-style: none;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .lc-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .lc-track:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 4px;
+  }
+
+  .lc-item {
+    display: flex;
+    flex: 0 0 calc((100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view));
+    height: 112px;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 22px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    scroll-snap-align: start;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .lc-item:hover {
+    border-color: #b9c9e8;
+    box-shadow: 0 8px 20px rgb(12 27 51 / 8%);
+  }
+
+  .lc-item img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  /* Barra de avance: muestra qué parte de la fila se está viendo */
+  .lc-progress {
+    position: relative;
+    height: 3px;
+    margin-top: 16px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: var(--line);
+  }
+
+  .lc-progress span {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    border-radius: 3px;
+    background: var(--brand);
+    transition: transform 0.3s ease;
+  }
+
+  @media (max-width: 1040px) {
+    .lc-track {
+      --per-view: 4;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .lc-track {
+      --per-view: 3;
+      --gap: 12px;
+    }
+
+    .lc-item {
+      height: 92px;
+      padding: 12px 14px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .lc-track {
+      --per-view: 2;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lc-track {
+      scroll-behavior: auto;
+    }
+
+    .lc-progress span {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const AUTOPLAY_MS = 3500;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLElement>('[data-logo-carousel]').forEach((carousel) => {
+    const track = carousel.querySelector<HTMLElement>('[data-track]');
+    const bar = carousel.querySelector<HTMLElement>('[data-bar]');
+    const prev = carousel.querySelector<HTMLButtonElement>('[data-prev]');
+    const next = carousel.querySelector<HTMLButtonElement>('[data-next]');
+    const first = track?.firstElementChild as HTMLElement | null;
+    if (!track || !bar || !prev || !next || !first) return;
+
+    // Paso = una tarjeta + el espacio entre tarjetas
+    const step = () => first.offsetWidth + parseFloat(getComputedStyle(track).columnGap || '0');
+    const maxScroll = () => track.scrollWidth - track.clientWidth;
+
+    const move = (direction: 1 | -1) => {
+      const max = maxScroll();
+      if (direction === 1 && track.scrollLeft >= max - 4) return track.scrollTo({ left: 0 });
+      if (direction === -1 && track.scrollLeft <= 4) return track.scrollTo({ left: max });
+      track.scrollBy({ left: direction * step() });
+    };
+
+    // La barra mide lo visible y se desplaza según el avance
+    const updateBar = () => {
+      const visible = Math.min(1, track.clientWidth / track.scrollWidth);
+      const progress = maxScroll() > 0 ? track.scrollLeft / maxScroll() : 0;
+      bar.style.width = `${visible * 100}%`;
+      bar.style.transform = `translateX(${((progress * (1 - visible)) / visible) * 100}%)`;
+    };
+
+    prev.addEventListener('click', () => move(-1));
+    next.addEventListener('click', () => move(1));
+
+    let frame = 0;
+    track.addEventListener('scroll', () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(updateBar);
+    });
+    new ResizeObserver(updateBar).observe(track);
+    updateBar();
+
+    if (reduceMotion) return;
+    let paused = false;
+    let visible = false;
+    carousel.addEventListener('mouseenter', () => (paused = true));
+    carousel.addEventListener('mouseleave', () => (paused = false));
+    carousel.addEventListener('focusin', () => (paused = true));
+    carousel.addEventListener('focusout', () => (paused = false));
+    new IntersectionObserver(([entry]) => (visible = entry.isIntersecting)).observe(carousel);
+    window.setInterval(() => {
+      if (!paused && visible && !document.hidden) move(1);
+    }, AUTOPLAY_MS);
+  });
+</script>

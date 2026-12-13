@@ -1,4 +1,5 @@
 ---
+import { quoteHref } from '../data/site';
 import { getCollection } from 'astro:content';
 import ProductImage from '../components/ProductImage.astro';
 import MainLayout from '../layouts/MainLayout.astro';
@@ -90,7 +91,7 @@ function highlights(body = '', max = 4) {
         <h2>Cuéntenos qué equipo ya tiene o cuál está por llegar.</h2>
         <p>Con el modelo y el uso diario armamos el alcance de instalación o de mantenimiento.</p>
       </div>
-      <a class="button button-light" href="/contacto">Solicitar servicio</a>
+      <a class="button button-light" href={quoteHref('servicios para mi laboratorio', 'información')} target="_blank" rel="noopener noreferrer">Solicitar servicio</a>
     </div>
   </div>
 </MainLayout>

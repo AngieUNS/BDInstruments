@@ -1,303 +1,284 @@
 ---
-import { getCategory } from '../data/categories';
+/**
+ * Portada: franjas inclinadas con fotos de los sectores que atendemos, a todo el ancho.
+ * Carrusel de 2 vistas: franjas de sectores (solo imagen) y presentación con foto de laboratorio.
+ * Debajo, accesos rápidos a las líneas principales.
+ */
+import { industryGroups } from '../data/industrias-grupos';
 import ProductImage from './ProductImage.astro';
-import { instrumentationProducts } from '../data/products';
 
-const carouselProducts = instrumentationProducts.slice(0, 3);
+const LAB_PHOTO = 'https://bdinstruments.com/wp-content/uploads/2023/04/SLIDER-1-1.jpg';
+
+/** Una franja por cada sector de la página de Industrias (mismo orden y mismos nombres). */
+const strips = industryGroups;
+
+const shortcuts = [
+  {
+    label: 'Instrumentación analítica',
+    href: '/productos?categoria=instrumentacion-analitica',
+    icon: ['M7 3c0 6 10 6 10 12s-10 6-10 6', 'M17 3c0 6-10 6-10 12s10 6 10 6', 'M8.5 7h7', 'M8.5 17h7'],
+  },
+  {
+    label: 'Equipos de laboratorio',
+    href: '/productos?categoria=equipos-laboratorio',
+    icon: ['M9 3h4l-1 8h-2L9 3Z', 'M11 11v2', 'M8 13h6', 'M15 9a6 6 0 0 1 0 10', 'M6 21h13', 'M9 17h6'],
+  },
+  {
+    label: 'Servicios',
+    href: '/servicios',
+    icon: [
+      'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z',
+      'M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z',
+    ],
+  },
+];
 ---
 
-<section class="bd-hero" aria-labelledby="hero-title">
-  <div class="bd-hero-carousel" data-hero-carousel aria-roledescription="carrusel" aria-label="Equipos destacados">
-    <div class="bd-hero-slides" aria-live="polite">
-      {
-        carouselProducts.map((product, index) => (
-          <article
-            class:list={['bd-hero-slide', { 'is-active': index === 0 }]}
-            data-hero-slide
-            aria-hidden={index !== 0 ? 'true' : 'false'}
-            aria-label={`${index + 1} de ${carouselProducts.length}: ${product.name}`}
-          >
-            <ProductImage
-              src={product.image}
-              alt={product.name}
-              widths={[400, 800]}
-              sizes="(max-width: 768px) 80vw, 400px"
-              loading={index === 0 ? 'eager' : 'lazy'}
-              fetchpriority={index === 0 ? 'high' : 'auto'}
-            />
-            <div class="bd-hero-caption">
-              <span>{getCategory(product.category)?.name}</span>
-              <h2>{product.name}</h2>
-              <p>{product.summary}</p>
-              <a href={`/productos/${product.slug}`}>Ver equipo <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
-        ))
-      }
+<section class="bd-hero" aria-labelledby="hero-title" aria-roledescription="carrusel" data-hero>
+  <h1 class="sr-only" id="hero-title">BD Instruments: expertos en instrumentación analítica y equipos de laboratorio</h1>
+
+  <div class="bd-hero-slides">
+    <!-- Vista 1: sectores que atendemos (solo imágenes, sin enlaces) -->
+    <div class="bd-slide is-active" data-slide role="group" aria-roledescription="diapositiva" aria-label="1 de 2: Industrias que atendemos">
+      <div class="bd-hero-inner">
+        <ul class="bd-hero-strips" aria-label="Industrias que atendemos">
+          {
+            strips.map((group, index) => (
+              <li class:list={['bd-strip', { 'bd-strip-low': index % 2 === 1 }]}>
+                <figure>
+                  <figcaption class="bd-strip-label">{group.name}</figcaption>
+                  <span class="bd-strip-photo">
+                    <ProductImage
+                      src={group.image}
+                      alt=""
+                      widths={[240, 400]}
+                      sizes="(max-width: 620px) 30vw, 200px"
+                      loading="eager"
+                      fetchpriority={index < 4 ? 'high' : 'auto'}
+                    />
+                  </span>
+                </figure>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
     </div>
 
-    <div class="bd-hero-controls">
-      <div class="bd-hero-dots" aria-label="Seleccionar equipo destacado">
-        {
-          carouselProducts.map((product, index) => (
-            <button
-              type="button"
-              data-hero-dot
-              aria-label={`Mostrar ${product.name}`}
-              aria-pressed={index === 0 ? 'true' : 'false'}
-              class:list={['bd-hero-dot', { 'is-active': index === 0 }]}
-            />
-          ))
-        }
+    <!-- Vista 2: texto de presentación con foto de laboratorio -->
+    <div class="bd-slide" data-slide role="group" aria-roledescription="diapositiva" aria-label="2 de 2: Quiénes somos" aria-hidden="true">
+      <div class="bd-about">
+        <div class="bd-about-copy">
+          <p class="kicker">BD Instruments</p>
+          <h2>Expertos en instrumentación analítica y equipos de laboratorio</h2>
+          <p class="bd-about-lead">Calidad en todos nuestros productos y equipos de laboratorio.</p>
+          <a class="button" href="/nosotros" tabindex="-1" data-slide-focusable>
+            Quiénes somos <span aria-hidden="true">→</span>
+          </a>
+        </div>
+        <div class="bd-about-photo">
+          <ProductImage src={LAB_PHOTO} alt="Laboratorio con equipos de análisis" widths={[640, 960, 1280]} sizes="(max-width: 860px) 92vw, 600px" loading="lazy" />
+        </div>
       </div>
-      <button class="bd-hero-arrow" type="button" data-hero-previous aria-label="Equipo anterior">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg>
-      </button>
-      <button class="bd-hero-arrow" type="button" data-hero-next aria-label="Equipo siguiente">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
-      </button>
     </div>
   </div>
 
-  <div class="bd-hero-content">
-    <div class="bd-hero-grid" aria-hidden="true"></div>
-    <svg class="bd-hero-lines" viewBox="0 0 700 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <g fill="none" stroke-width="1.2">
-        <path d="M380 0L700 520" stroke="#6FA0FF" stroke-opacity=".55" />
-        <path d="M450 0L700 400" stroke="#6FA0FF" stroke-opacity=".3" />
-        <path d="M530 0L700 300" stroke="#fff" stroke-opacity=".15" />
-        <path d="M700 140L330 700" stroke="#6FA0FF" stroke-opacity=".4" />
-        <path d="M700 300L480 700" stroke="#fff" stroke-opacity=".15" />
-      </g>
-    </svg>
+  <div class="bd-hero-controls">
+    <button class="bd-hero-arrow" type="button" aria-label="Vista anterior" data-hero-prev>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+    </button>
+    <div class="bd-hero-dots">
+      <button type="button" class="bd-hero-dot is-active" aria-label="Ver industrias" aria-current="true" data-hero-dot></button>
+      <button type="button" class="bd-hero-dot" aria-label="Ver quiénes somos" aria-current="false" data-hero-dot></button>
+    </div>
+    <button class="bd-hero-arrow" type="button" aria-label="Vista siguiente" data-hero-next>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+    </button>
+  </div>
 
-    <div class="bd-hero-copy">
-      <div class="bd-hero-seal" aria-hidden="true">
-        <svg viewBox="0 0 24 24">
-          <path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3" />
-        </svg>
-      </div>
-
-      <h1 class="bd-hero-title" id="hero-title">
-        Tecnología y precisión para <span>tu laboratorio</span>
-      </h1>
-
-      <p class="bd-hero-lead">
-        Equipos de laboratorio e instrumentación analítica, con asesoría especializada,
-        instalación y soporte técnico para acompañarte en cada etapa.
-      </p>
-
-      <div class="bd-hero-actions">
-        <a class="button" href="/contacto">
-          Solicitar cotización <span aria-hidden="true">→</span>
+  <nav class="bd-hero-shortcuts" aria-label="Accesos rápidos">
+    {
+      shortcuts.map((item) => (
+        <a href={item.href}>
+          <span class="bd-shortcut-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              {item.icon.map((d) => <path d={d} />)}
+            </svg>
+          </span>
+          {item.label}
         </a>
-        <a class="button button-line" href="/productos">Ver catálogo</a>
-      </div>
-
-    </div>
-  </div>
+      ))
+    }
+  </nav>
 </section>
 
 <script>
-  document.querySelectorAll<HTMLElement>('[data-hero-carousel]').forEach((carousel) => {
-    const slides = [...carousel.querySelectorAll<HTMLElement>('[data-hero-slide]')];
-    const dots = [...carousel.querySelectorAll<HTMLButtonElement>('[data-hero-dot]')];
-    const previous = carousel.querySelector<HTMLButtonElement>('[data-hero-previous]');
-    const next = carousel.querySelector<HTMLButtonElement>('[data-hero-next]');
-    if (slides.length < 2 || !previous || !next) return;
+  const AUTOPLAY_MS = 7000;
 
-    let activeIndex = 0;
-    let timer: ReturnType<typeof setInterval> | undefined;
+  document.querySelectorAll<HTMLElement>('[data-hero]').forEach((hero) => {
+    const slides = [...hero.querySelectorAll<HTMLElement>('[data-slide]')];
+    const dots = [...hero.querySelectorAll<HTMLButtonElement>('[data-hero-dot]')];
+    const prev = hero.querySelector<HTMLButtonElement>('[data-hero-prev]');
+    const next = hero.querySelector<HTMLButtonElement>('[data-hero-next]');
+    if (slides.length < 2 || !prev || !next) return;
 
-    const showSlide = (index: number) => {
-      activeIndex = (index + slides.length) % slides.length;
-      slides.forEach((slide, slideIndex) => {
-        const active = slideIndex === activeIndex;
-        slide.classList.toggle('is-active', active);
-        slide.setAttribute('aria-hidden', String(!active));
+    let active = 0;
+    let timer: number | undefined;
+
+    const show = (index: number) => {
+      active = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        const on = i === active;
+        slide.classList.toggle('is-active', on);
+        slide.setAttribute('aria-hidden', String(!on));
+        slide.querySelectorAll<HTMLElement>('[data-slide-focusable]').forEach((el) => (el.tabIndex = on ? 0 : -1));
       });
-      dots.forEach((dot, dotIndex) => {
-        const active = dotIndex === activeIndex;
-        dot.classList.toggle('is-active', active);
-        dot.setAttribute('aria-pressed', String(active));
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('is-active', i === active);
+        dot.setAttribute('aria-current', String(i === active));
       });
     };
 
-    const stopAutoplay = () => {
-      if (timer) clearInterval(timer);
-      timer = undefined;
-    };
-    const startAutoplay = () => {
-      stopAutoplay();
+    const stop = () => window.clearInterval(timer);
+    const start = () => {
+      stop();
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      timer = setInterval(() => showSlide(activeIndex + 1), 6000);
+      timer = window.setInterval(() => show(active + 1), AUTOPLAY_MS);
     };
 
-    previous.addEventListener('click', () => {
-      showSlide(activeIndex - 1);
-      startAutoplay();
+    prev.addEventListener('click', () => (show(active - 1), start()));
+    next.addEventListener('click', () => (show(active + 1), start()));
+    dots.forEach((dot, i) => dot.addEventListener('click', () => (show(i), start())));
+    hero.addEventListener('mouseenter', stop);
+    hero.addEventListener('mouseleave', start);
+    hero.addEventListener('focusin', stop);
+    hero.addEventListener('focusout', (event) => {
+      if (!hero.contains(event.relatedTarget as Node | null)) start();
     });
-    next.addEventListener('click', () => {
-      showSlide(activeIndex + 1);
-      startAutoplay();
-    });
-    dots.forEach((dot, index) => {
-      dot.addEventListener('click', () => {
-        showSlide(index);
-        startAutoplay();
-      });
-    });
-    carousel.addEventListener('mouseenter', stopAutoplay);
-    carousel.addEventListener('mouseleave', startAutoplay);
-    carousel.addEventListener('focusin', stopAutoplay);
-    carousel.addEventListener('focusout', (event) => {
-      if (!carousel.contains(event.relatedTarget as Node | null)) startAutoplay();
-    });
-    startAutoplay();
+    start();
   });
 </script>
 
 <style>
   .bd-hero {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    min-height: min(700px, calc(100svh - var(--header)));
-    color: #fff;
-    background: #0a1330;
-  }
-
-  .bd-hero-carousel {
     position: relative;
-    min-width: 0;
-    min-height: 560px;
     overflow: hidden;
-    background: linear-gradient(160deg, #eaeff9, #c9d5ec);
+    background:
+      linear-gradient(115deg, transparent 0 8%, rgb(111 160 255 / 12%) 8% 13%, transparent 13% 44%, rgb(111 160 255 / 9%) 44% 48%, transparent 48% 80%, rgb(111 160 255 / 12%) 80% 86%, transparent 86%),
+      linear-gradient(160deg, #f4f7fd, #d9e3f4);
   }
 
-  .bd-hero-slides,
-  .bd-hero-slide {
-    position: absolute;
-    inset: 0;
-  }
-
-  .bd-hero-slide {
+  .bd-hero-inner {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    padding: 24px 24px 130px;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 450ms ease, visibility 450ms ease;
+    align-items: center;
+    gap: 36px;
+    width: min(100% - 40px, 1240px);
+    margin: 0 auto;
+    padding: 44px 0 8px;
   }
 
-  .bd-hero-slide.is-active {
+  /* Carrusel: las vistas se apilan en la misma celda y se cruzan con un fundido */
+  .bd-hero-slides {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bd-slide {
+    grid-area: 1 / 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+  }
+
+  .bd-slide.is-active {
     opacity: 1;
     visibility: visible;
   }
 
-  .bd-hero-slide > img {
-    display: block;
-    width: min(100%, 640px);
-    height: min(58vh, 480px);
-    min-height: 280px;
+  .bd-slide > * {
+    flex: 0 0 auto;
+  }
+
+  /* Vista 2: texto + foto de laboratorio */
+  .bd-about {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: clamp(28px, 5vw, 72px);
+    width: min(100% - 40px, 1180px);
     margin: 0 auto;
-    object-fit: contain;
-    mix-blend-mode: multiply;
+    padding: 44px 0 8px;
   }
 
-  .bd-hero-caption {
-    position: absolute;
-    right: 36px;
-    bottom: 28px;
-    left: 36px;
-    max-width: 560px;
+  .bd-about-copy .kicker {
+    margin: 0 0 14px;
   }
 
-  .bd-hero-caption > span {
-    color: #5b6785;
-    font-size: 0.85rem;
+  .bd-about-copy h2 {
+    margin: 0 0 18px;
+    color: var(--ink);
+    font-size: clamp(2rem, 3.6vw, 3.1rem);
+    line-height: 1.1;
   }
 
-  .bd-hero-caption h2 {
-    margin: 2px 0 4px;
-    color: #0f1b3d;
-    font-family: var(--serif);
-    font-size: clamp(1.45rem, 2.2vw, 1.8rem);
-    font-weight: 500;
-    line-height: 1.2;
+  .bd-about-lead {
+    margin: 0 0 28px;
+    color: var(--muted);
+    font-size: 1.1rem;
+    line-height: 1.6;
   }
 
-  .bd-hero-caption p {
-    display: -webkit-box;
+  .bd-about-photo {
     overflow: hidden;
-    margin: 0 0 8px;
-    color: #33405f;
-    font-size: 0.875rem;
-    line-height: 1.45;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
+    border: 4px solid #fff;
+    border-radius: 18px;
+    box-shadow: 0 18px 40px rgb(12 30 84 / 18%);
+    aspect-ratio: 16 / 10;
   }
 
-  .bd-hero-caption a {
-    color: #0b3d9c;
-    font-size: 0.875rem;
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 3px;
+  .bd-about-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
+  /* Controles del carrusel */
   .bd-hero-controls {
-    position: absolute;
-    right: 28px;
-    bottom: 24px;
-    z-index: 2;
     display: flex;
     align-items: center;
-    gap: 10px;
-  }
-
-  .bd-hero-dots {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    margin-right: 6px;
-  }
-
-  .bd-hero-dot {
-    width: 9px;
-    height: 9px;
-    padding: 0;
-    border: 0;
-    border-radius: 999px;
-    background: rgba(15, 27, 61, 0.25);
-    cursor: pointer;
-  }
-
-  .bd-hero-dot.is-active {
-    width: 22px;
-    background: #0b3d9c;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 24px;
   }
 
   .bd-hero-arrow {
     display: grid;
-    place-items: center;
-    width: 42px;
-    height: 42px;
+    width: 38px;
+    height: 38px;
     padding: 0;
-    border: 1px solid rgba(15, 27, 61, 0.35);
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.6);
-    color: #0f1b3d;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--brand);
     cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
   }
 
   .bd-hero-arrow:hover {
-    background: rgba(255, 255, 255, 0.9);
+    border-color: var(--brand);
+    background: var(--brand);
+    color: #fff;
   }
 
   .bd-hero-arrow svg {
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
     fill: none;
     stroke: currentColor;
     stroke-linecap: round;
@@ -305,255 +286,224 @@ const carouselProducts = instrumentationProducts.slice(0, 3);
     stroke-width: 2;
   }
 
-  .bd-hero-content {
-    position: relative;
+  .bd-hero-dots {
     display: flex;
-    align-items: center;
-    min-width: 0;
-    padding: 68px clamp(36px, 5.2vw, 80px);
-    overflow: hidden;
-    background: linear-gradient(135deg, #0a1330, #0f1b3d 60%, #0b2f7e 140%);
+    gap: 8px;
   }
 
-  .bd-hero-grid,
-  .bd-hero-lines {
-    position: absolute;
-    inset: 0;
+  .bd-hero-dot {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: #b9c9e8;
+    cursor: pointer;
+    transition: width 0.25s ease, background 0.25s ease;
+  }
+
+  .bd-hero-dot.is-active {
+    width: 26px;
+    background: var(--brand);
+  }
+
+  /* Franjas inclinadas, escalonadas como un abanico */
+  .bd-hero-strips {
+    display: flex;
     width: 100%;
-    height: 100%;
-    pointer-events: none;
+    gap: 14px;
+    margin: 0;
+    padding: 0 24px;
+    list-style: none;
   }
 
-  .bd-hero-grid {
-    background-image:
-      linear-gradient(rgba(111, 160, 255, 0.08) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(111, 160, 255, 0.08) 1px, transparent 1px);
-    background-size: 56px 56px;
-    mask-image: radial-gradient(ellipse at 80% 30%, #000 0%, transparent 70%);
+  .bd-strip {
+    flex: 1 1 0;
+    min-width: 0;
   }
 
-  .bd-hero-lines {
-    z-index: 0;
+  .bd-strip figure {
+    margin: 0;
   }
 
-  .bd-hero-copy {
+  .bd-strip figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .bd-strip-low figure {
+    flex-direction: column-reverse;
+    padding-top: 64px;
+  }
+
+  .bd-strip-low .bd-strip-label {
+    align-items: flex-start;
+  }
+
+  .bd-strip-label {
+    max-width: 100%;
+    color: #44516f;
+    min-height: 2.4em;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .bd-strip-photo {
     position: relative;
-    z-index: 1;
-    width: min(100%, 600px);
+    display: block;
+    width: 100%;
+    height: clamp(300px, 46vh, 420px);
+    overflow: hidden;
+    border: 3px solid #fff;
+    border-radius: 12px;
+    box-shadow: 0 14px 30px rgb(12 30 84 / 20%);
+    transform: skewX(-10deg);
   }
 
-  .bd-hero-seal {
+  /* La foto sobresale a los lados para cubrir la franja inclinada sin huecos */
+  .bd-strip-photo img {
+    position: absolute;
+    top: 0;
+    left: -80px;
+    width: calc(100% + 160px);
+    max-width: none;
+    height: 100%;
+    object-fit: cover;
+    transform: skewX(10deg);
+  }
+
+  /* Accesos rápidos bajo las franjas */
+  .bd-hero-shortcuts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 36px;
+    padding: 26px 20px 40px;
+  }
+
+  .bd-hero-shortcuts a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--brand);
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .bd-shortcut-icon {
     display: grid;
+    width: 42px;
+    height: 42px;
     place-items: center;
-    width: 58px;
-    height: 58px;
-    margin-bottom: 30px;
-    border: 1.5px solid rgba(255, 255, 255, 0.7);
     border-radius: 50%;
+    background: var(--brand);
+    color: #fff;
+    transition: background 0.2s ease, transform 0.2s ease;
   }
 
-  .bd-hero-seal svg {
-    width: 28px;
-    height: 28px;
+  .bd-hero-shortcuts a:hover .bd-shortcut-icon {
+    background: #08317d;
+    transform: translateY(-2px);
+  }
+
+  .bd-hero-shortcuts a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .bd-shortcut-icon svg {
+    width: 22px;
+    height: 22px;
     fill: none;
-    stroke: #fff;
-    stroke-width: 1.6;
+    stroke: currentColor;
     stroke-linecap: round;
     stroke-linejoin: round;
+    stroke-width: 1.8;
   }
 
-  .bd-hero-title {
-    max-width: 13ch;
-    margin: 0 0 24px;
-    color: #fff;
-    font-family: var(--serif);
-    font-size: clamp(2.5rem, 4.1vw, 4.1rem);
-    font-weight: 400;
-    line-height: 1.06;
-    letter-spacing: -0.02em;
-  }
-
-  .bd-hero-title span,
-  .bd-hero-lead {
-    color: #fff;
-  }
-
-  .bd-hero-lead {
-    max-width: 46ch;
-    margin: 0 0 28px;
-    font-size: 1.05rem;
-    line-height: 1.65;
-  }
-
-  .bd-hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  .bd-hero .button {
-    min-height: 64px;
-    padding: 0.9rem 1.5rem;
-    border: 2px solid #fff;
-    border-radius: 14px;
-    background: #fff;
-    color: #0b3d9c;
-    font-size: 0.95rem;
-    font-weight: 500;
-    text-decoration: none;
-    transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
-  }
-
-  .bd-hero .button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
-  }
-
-  .bd-hero .button-line {
-    border-color: rgba(255, 255, 255, 0.5);
-    background: transparent;
-    color: #fff;
-  }
-
-  .bd-hero .button-line:hover {
-    background: rgba(255, 255, 255, 0.1);
-  }
-
-  .bd-hero-stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 18px 30px;
-    max-width: 520px;
-    margin-top: 30px;
-    padding-top: 20px;
-    border-top: 1px solid rgba(255, 255, 255, 0.2);
-  }
-
-  .bd-hero-stats div {
-    display: grid;
-    gap: 3px;
-  }
-
-  .bd-hero-stats strong {
-    color: #fff;
-    font-family: var(--serif);
-    font-size: clamp(1.7rem, 2.7vw, 2.2rem);
-    font-weight: 400;
-    line-height: 1.1;
-  }
-
-  .bd-hero-stats span {
-    color: #d5def5;
-    font-size: 0.78rem;
-  }
-
-  @media (max-width: 900px) {
-    .bd-hero {
-      grid-template-columns: 1fr;
+  /* En pantallas medianas y chicas, la fila se desliza para ver los 10 sectores */
+  @media (max-width: 1040px) {
+    .bd-hero-strips {
+      overflow-x: auto;
+      padding: 0 24px 8px;
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
     }
 
-    .bd-hero-content {
-      grid-row: 1;
-      padding: 56px 32px;
+    .bd-hero-strips::-webkit-scrollbar {
+      display: none;
     }
 
-    .bd-hero-carousel {
-      min-height: 540px;
+    .bd-strip {
+      flex: 0 0 120px;
+      scroll-snap-align: center;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .bd-about {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      padding-top: 32px;
     }
 
-    .bd-hero-slide {
-      padding-inline: 28px;
-    }
-
-    .bd-hero-caption {
-      right: 28px;
-      left: 28px;
+    .bd-about-photo {
+      order: -1;
     }
   }
 
   @media (max-width: 620px) {
-    .bd-hero-content {
-      padding: 44px 20px;
+    .bd-hero-inner {
+      gap: 28px;
+      padding: 32px 0 32px;
     }
 
-    .bd-hero-title {
-      font-size: clamp(2.35rem, 10vw, 3.5rem);
+    .bd-hero-strips {
+      gap: 12px;
+      padding: 0 20px 8px;
     }
 
-    .bd-hero-seal {
-      width: 48px;
-      height: 48px;
-      margin-bottom: 24px;
+    .bd-strip {
+      flex-basis: 96px;
     }
 
-    .bd-hero .button {
-      min-height: 56px;
-      padding: 0.8rem 1.1rem;
+    .bd-strip-low figure {
+      padding-top: 44px;
     }
 
-    .bd-hero-stats {
-      gap: 16px 22px;
-    }
-
-    .bd-hero-stats span {
-      max-width: 100px;
-    }
-
-    .bd-hero-carousel {
-      min-height: 480px;
-    }
-
-    .bd-hero-slide {
-      padding: 30px 20px 145px;
-    }
-
-    .bd-hero-slide > img {
+    .bd-strip-photo {
       height: 240px;
-      min-height: 180px;
     }
 
-    .bd-hero-caption {
-      right: 20px;
-      bottom: 24px;
-      left: 20px;
+    .bd-strip-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.03em;
     }
 
-    .bd-hero-controls {
-      right: 18px;
-      bottom: 18px;
-      gap: 7px;
-    }
-
-    .bd-hero-dots {
-      gap: 5px;
-      margin-right: 2px;
-    }
-
-    .bd-hero-arrow {
-      width: 38px;
-      height: 38px;
-    }
-  }
-
-  @media (max-width: 390px) {
-    .bd-hero-caption {
-      bottom: 72px;
-    }
-
-    .bd-hero-controls {
-      right: auto;
-      left: 20px;
+    .bd-hero-shortcuts {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 22px 24px 32px;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .bd-hero-slide,
-    .bd-hero .button {
+    .bd-slide,
+    .bd-shortcut-icon {
       transition: none;
-    }
-
-    .bd-hero .button:hover {
-      transform: none;
     }
   }
 </style>

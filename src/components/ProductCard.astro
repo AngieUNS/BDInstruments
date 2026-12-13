@@ -2,7 +2,7 @@
 ---
 import { getCategory } from '../data/categories';
 import ProductImage from './ProductImage.astro';
-import type { ProductCardItem } from '../data/products';
+import { brandSlug, type ProductCardItem } from '../data/products';
 
 interface Props {
   product: ProductCardItem;
@@ -18,6 +18,7 @@ const href = `/productos/${product.slug}`;
     class="product-card"
     data-product
     data-category={product.category}
+    data-brand={brandSlug(product.brand)}
     hidden={hidden}
 >
   <a class="product-card-link" href={href}>

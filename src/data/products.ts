@@ -51,5 +51,16 @@ export const getProductsByBrand = (brand: string) =>
 export const getProduct = (slug: string) =>
   products.find((product) => product.slug === slug);
 
-export const brands = [...new Set(products.map((product) => product.brand))].sort();
+/** "Teledyne Hanson Research" → "teledyne-hanson-research" (para filtrar por marca en la URL). */
+export const brandSlug = (brand: string) =>
+  brand
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+export const brands = [...new Set(products.map((product) => product.brand))].sort((a, b) =>
+  a.localeCompare(b, 'es', { sensitivity: 'base' }),
+);
 export const featuredProducts = products.slice(0, 3);

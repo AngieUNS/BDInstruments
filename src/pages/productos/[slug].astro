@@ -4,7 +4,7 @@ import { getCollection, render } from 'astro:content';
 import ProductCard from '../../components/ProductCard.astro';
 import ProductImage from '../../components/ProductImage.astro';
 import { getCategory } from '../../data/categories';
-import { products } from '../../data/products';
+import { brandSlug, products } from '../../data/products';
 import type { ProductCardItem } from '../../data/products';
 import MainLayout from '../../layouts/MainLayout.astro';
 import '../../styles/detalle.css';
@@ -41,6 +41,8 @@ const hasDetails = Boolean(
   Content || product.description || product.applications?.length || specs?.length || product.sections?.length,
 );
 const contactUrl = `/contacto?interes=${encodeURIComponent(product.name)}`;
+const categoryUrl = category ? `/productos?categoria=${category.slug}` : '/productos';
+const brandUrl = `/productos?${category ? `categoria=${category.slug}&` : ''}marca=${brandSlug(product.brand)}`;
 
 // Índice de la columna izquierda: títulos ## del Markdown + bloques extra.
 // "Descripción" solo si el texto no empieza ya con un título (si no, ambos llevarían al mismo sitio)
@@ -111,7 +113,8 @@ const productSchema = {
   type="product"
   breadcrumbs={[
     { name: 'Productos', href: '/productos' },
-    ...(category ? [{ name: category.name, href: `/productos?categoria=${category.slug}` }] : []),
+    ...(category ? [{ name: category.name, href: categoryUrl }] : []),
+    { name: product.brand, href: brandUrl },
     { name: product.name, href: `/productos/${product.slug}` },
   ]}
   schema={productSchema}
@@ -122,6 +125,14 @@ const productSchema = {
         <a href="/">Inicio</a>
         <span aria-hidden="true">/</span>
         <a href="/productos">Productos</a>
+        {category && (
+          <>
+            <span aria-hidden="true">/</span>
+            <a href={categoryUrl}>{category.name}</a>
+          </>
+        )}
+        <span aria-hidden="true">/</span>
+        <a href={brandUrl}>{product.brand}</a>
         <span aria-hidden="true">/</span>
         <span aria-current="page">{product.name}</span>
       </nav>

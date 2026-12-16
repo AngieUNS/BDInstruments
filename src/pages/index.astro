@@ -8,7 +8,7 @@ import { featuredProducts } from '../data/products';
 import { websiteSchema } from '../data/seo';
 import MainLayout from '../layouts/MainLayout.astro';
 
-/** Tarjetas de "Nuestras soluciones": dos categorías del catálogo, proyectos y servicios. */
+/** Tarjetas de "Nuestras categorías": dos categorías del catálogo, proyectos y servicios. */
 const solutions = [
   {
     title: getCategory('instrumentacion-analitica')?.name ?? 'Instrumentación Analítica',
@@ -57,8 +57,8 @@ const solutions = [
     <div class="wrap">
       <div class="solutions-head">
         <div>
-          <p class="kicker">Nuestras soluciones</p>
-          <h2 id="solutions-title">Todo para equipar y mantener tu laboratorio</h2>
+          <p class="kicker">Todo para equipar y mantener tu laboratorio</p>
+          <h2 id="solutions-title">Nuestras categorías</h2>
         </div>
         <a class="solutions-help" href={quoteHref(undefined, 'asesoría')} target="_blank" rel="noopener noreferrer">
           ¿No sabes por dónde empezar? Escríbenos <span aria-hidden="true">→</span>

@@ -2,39 +2,17 @@
 /**
  * Portada: titular + franjas en forma de flecha con fotos de los sectores que atendemos (nombre dentro de cada foto).
  * Carrusel de 2 vistas: franjas de sectores (solo imagen) y presentación con foto de laboratorio.
- * Debajo, accesos rápidos a las líneas principales.
  */
 import { industryGroups } from '../data/industrias-grupos';
+import { Image } from 'astro:assets';
 import ProductImage from './ProductImage.astro';
+// Foto de Pexels (licencia gratuita para uso comercial): https://www.pexels.com/photo/scientists-in-a-laboratory-8442281/
+import labPhoto from '../assets/fotos/laboratorio-equipo-bata-blanca.jpg';
 
-const LAB_PHOTO = 'https://bdinstruments.com/wp-content/uploads/2023/04/SLIDER-1-1.jpg';
 
 /** Una franja por cada sector de la página de Industrias (mismo orden y mismos nombres). */
 const strips = industryGroups;
 
-const shortcuts = [
-  {
-    label: 'Instrumentación analítica',
-    text: 'Cromatografía, espectrometría y análisis',
-    href: '/productos?categoria=instrumentacion-analitica',
-    icon: ['M7 3c0 6 10 6 10 12s-10 6-10 6', 'M17 3c0 6-10 6-10 12s10 6 10 6', 'M8.5 7h7', 'M8.5 17h7'],
-  },
-  {
-    label: 'Equipos de laboratorio',
-    text: 'Equipos para el trabajo diario del laboratorio',
-    href: '/productos?categoria=equipos-laboratorio',
-    icon: ['M9 3h4l-1 8h-2L9 3Z', 'M11 11v2', 'M8 13h6', 'M15 9a6 6 0 0 1 0 10', 'M6 21h13', 'M9 17h6'],
-  },
-  {
-    label: 'Servicios',
-    text: 'Instalación, mantenimiento y calibración',
-    href: '/servicios',
-    icon: [
-      'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z',
-      'M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z',
-    ],
-  },
-];
 ---
 
 <section class="bd-hero" aria-labelledby="hero-title" aria-roledescription="carrusel" data-hero>
@@ -46,8 +24,8 @@ const shortcuts = [
       <div class="bd-hero-inner">
         <div class="bd-hero-head">
           <div>
-            <p class="kicker">Industrias que atendemos</p>
-            <h2 class="bd-hero-title">Soluciones para cada industria</h2>
+            <p class="kicker">Sectores</p>
+            <h2 class="bd-hero-title">Industrias que atendemos</h2>
           </div>
           <div class="bd-hero-head-side">
             <p>Equipamos laboratorios de control de calidad, producción e investigación en {strips.length} sectores.</p>
@@ -88,7 +66,7 @@ const shortcuts = [
           </a>
         </div>
         <div class="bd-about-photo">
-          <ProductImage src={LAB_PHOTO} alt="Laboratorio con equipos de análisis" widths={[640, 960, 1280]} sizes="(max-width: 860px) 92vw, 600px" loading="lazy" />
+          <Image src={labPhoto} alt="Profesionales con bata blanca trabajando en un laboratorio" widths={[640, 960, 1280]} sizes="(max-width: 860px) 92vw, 600px" loading="lazy" />
         </div>
       </div>
     </div>
@@ -107,24 +85,6 @@ const shortcuts = [
     </button>
   </div>
 
-  <nav class="bd-hero-shortcuts" aria-label="Accesos rápidos">
-    {
-      shortcuts.map((item) => (
-        <a class="bd-shortcut" href={item.href}>
-          <span class="bd-shortcut-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              {item.icon.map((d) => <path d={d} />)}
-            </svg>
-          </span>
-          <span class="bd-shortcut-copy">
-            <strong>{item.label}</strong>
-            <small>{item.text}</small>
-          </span>
-          <span class="bd-shortcut-arrow" aria-hidden="true">→</span>
-        </a>
-      ))
-    }
-  </nav>
 </section>
 
 <script>
@@ -322,7 +282,7 @@ const shortcuts = [
     align-items: center;
     justify-content: center;
     gap: 14px;
-    margin-top: 24px;
+    padding: 24px 0 40px;
   }
 
   .bd-hero-arrow {
@@ -487,91 +447,6 @@ const shortcuts = [
     }
   }
 
-  /* Accesos rápidos: tarjetas con el estilo del resto del sitio */
-  .bd-hero-shortcuts {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-    width: min(100% - 40px, 1180px);
-    margin: 0 auto;
-    padding: 26px 0 44px;
-  }
-
-  .bd-shortcut {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    min-width: 0;
-    padding: 16px 18px;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    background: #fff;
-    color: var(--ink);
-    text-decoration: none;
-    box-shadow: 0 6px 18px rgb(12 30 84 / 6%);
-    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-  }
-
-  .bd-shortcut:hover {
-    border-color: var(--brand);
-    box-shadow: 0 12px 26px rgb(12 30 84 / 12%);
-    transform: translateY(-2px);
-  }
-
-  .bd-shortcut-icon {
-    display: grid;
-    flex: 0 0 auto;
-    width: 46px;
-    height: 46px;
-    place-items: center;
-    border-radius: 12px;
-    background: var(--tint);
-    color: var(--brand);
-    transition: background 0.2s ease, color 0.2s ease;
-  }
-
-  .bd-shortcut:hover .bd-shortcut-icon {
-    background: var(--brand);
-    color: #fff;
-  }
-
-  .bd-shortcut-copy {
-    display: grid;
-    flex: 1 1 auto;
-    min-width: 0;
-    gap: 2px;
-  }
-
-  .bd-shortcut-copy strong {
-    font-size: 1rem;
-  }
-
-  .bd-shortcut-copy small {
-    color: var(--muted);
-    font-size: 0.85rem;
-    line-height: 1.35;
-  }
-
-  .bd-shortcut-arrow {
-    color: var(--brand);
-    font-weight: 700;
-    transition: transform 0.2s ease;
-  }
-
-  .bd-shortcut:hover .bd-shortcut-arrow {
-    transform: translateX(3px);
-  }
-
-  .bd-shortcut-icon svg {
-    width: 22px;
-    height: 22px;
-    fill: none;
-    stroke: currentColor;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-width: 1.8;
-  }
-
   /* En pantallas medianas y chicas, la fila se desliza para ver los 10 sectores */
   @media (max-width: 1040px) {
     .bd-hero-strips {
@@ -600,12 +475,6 @@ const shortcuts = [
 
     .bd-about-photo {
       order: -1;
-    }
-
-    .bd-hero-shortcuts {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 10px;
-      padding: 22px 0 32px;
     }
   }
 
@@ -642,8 +511,6 @@ const shortcuts = [
 
   @media (prefers-reduced-motion: reduce) {
     .bd-slide,
-    .bd-shortcut,
-    .bd-shortcut-icon,
     .bd-strip,
     .bd-strip-photo,
     .bd-strip-photo img {

@@ -569,6 +569,11 @@ textarea {
   padding: 0 0 4.5rem;
 }
 
+/* Cuando la franja va justo después de un listado (p. ej. el catálogo), necesita aire arriba */
+.cta-band-spaced {
+  padding-top: 3rem;
+}
+
 .cta-band-inner {
   display: flex;
   flex-wrap: wrap;

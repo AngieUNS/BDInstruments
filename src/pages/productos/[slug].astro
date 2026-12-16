@@ -1,6 +1,7 @@
 ---
 import { quoteHref, quoteMailHref, site } from '../../data/site';
 import { getImage } from 'astro:assets';
+import { resolveWpImage } from '../../data/wp-images';
 import { getCollection, render } from 'astro:content';
 import ProductCard from '../../components/ProductCard.astro';
 import ProductImage from '../../components/ProductImage.astro';
@@ -87,9 +88,12 @@ const seoTitle = `${product.name} — ${product.brand}`.length <= 50 ? `${produc
 
 // Imagen absoluta para los datos estructurados (al compilar, la versión optimizada y alojada en el sitio)
 let schemaImage = new URL(product.image, Astro.site).href;
-if (!import.meta.env.DEV && /^https?:/.test(product.image)) {
+const localImage = await resolveWpImage(product.image);
+if (!import.meta.env.DEV && (localImage || /^https?:/.test(product.image))) {
   try {
-    const optimized = await getImage({ src: product.image, inferSize: true, width: 1200, format: 'jpg' });
+    const optimized = localImage
+      ? await getImage({ src: localImage, width: 1200, format: 'jpg' })
+      : await getImage({ src: product.image, inferSize: true, width: 1200, format: 'jpg' });
     schemaImage = new URL(optimized.src, Astro.site).href;
   } catch {
     // si falla la optimización se usa la URL original
@@ -250,7 +254,7 @@ const productSchema = {
                 <ul>{section.items.map((item) => <li>{item}</li>)}</ul>
               )}
               {section.image && (
-                <img class="product-section-image" src={section.image} alt={section.imageAlt || section.title} loading="lazy" />
+                <ProductImage class="product-section-image" src={section.image} alt={section.imageAlt || section.title} widths={[480, 800]} sizes="(max-width: 860px) 92vw, 600px" loading="lazy" />
               )}
             </div>
           ))}

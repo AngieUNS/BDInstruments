@@ -8,4 +8,4 @@
 - Espectrómetro de masas de tiempo de vuelo (TOF) de alto poder de resolución física para realizar análisis sin interferencias.
 - Opción única de quad, celda y TOF (QCT) para la máxima flexibilidad en la eliminación de interferencias.
 
-![Time-of-Flight ICP-MS](https://bdinstruments.com/wp-content/uploads/2024/04/21.png)
+![Time-of-Flight ICP-MS](../../assets/wp/2024/04/21.png)

@@ -17,4 +17,4 @@ Asesoramos al cliente desde antes de concretar la compra del equipo, de tal form
 - Desarrollo de Métodos Analíticos
 - Consultoría para la obtención de permisos de reactivos químicos fiscalizados IQF.
 
-![Asesoría Técnica](https://bdinstruments.com/wp-content/uploads/2023/04/understanding_private_placement_offerings_473619430.jpg)
+![Asesoría Técnica](../../assets/wp/2023/04/understanding_private_placement_offerings_473619430.jpg)

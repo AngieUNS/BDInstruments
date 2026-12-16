@@ -10,7 +10,7 @@ Retirada del destilado mediante un tubo de purga en el condensadorOrificio de de
 
 Ahorro de energía mediante la destilación del agua de refrigeración calentadaDispositivo termostático contra la falta de agua.Carcasa de chapa de acero galvanizado con recubrimiento de polvo
 
-![PURIDEST PD 2](https://bdinstruments.com/wp-content/uploads/2024/06/1.png)
+![PURIDEST PD 2](../../assets/wp/2024/06/1.png)
 
 ## PURIDEST PD 2 G
 
@@ -24,10 +24,10 @@ Equipo de monodestilación (totalmente automático) de vidrio, apto para montaje
 
 Retirada del destilado por el lado derecho del aparato mediante una conexión de mangueraEsterilización de los condensadores mediante la aplicación de vaporAhorro de agua gracias a la desconexión automática. Se evita un consumo innecesario de aguaControl electrónico del nivel durante todo el proceso de destilaciónBarras calefactoras con revestimiento de cristal de cuarzo
 
-![PURIDEST PD 2 G](https://bdinstruments.com/wp-content/uploads/2024/06/1.2-2.png)
+![PURIDEST PD 2 G](../../assets/wp/2024/06/1.2-2.png)
 
 ## PURIDEST PD 2 R
 
 Equipo de monodestilación (totalmente automático) de vidrio, apto para montaje en pared o uso sobre una mesaCondensador (serpentín de refrigeración) en el depósito de reserva, fácilmente intercambiableAhorro de agua gracias a la desconexión automática. Se evita un consumo innecesario de aguaControl electrónico de la suciedad del balón de destilación con parada e indicación óptica de limpiezaRadiadores tubulares, balón de destilación, depósito de reserva y condensador en acero inoxidableDepósito de reserva para destilado con capacidad suficiente para cubrir el doble del rendimiento por hora del aparatoVálvula magnética para controlar el suministro de aguaBalón de destilación de fácil acceso para fines de limpiezaRellenado automático del depósito de reserva tras la toma de destilado, controlado a través de la supervisión electrónica del nivelCarcasa de chapa de acero galvanizado con recubrimiento de polvo
 
-![PURIDEST PD 2 R](https://bdinstruments.com/wp-content/uploads/2024/06/1.3-1.png)
+![PURIDEST PD 2 R](../../assets/wp/2024/06/1.3-1.png)

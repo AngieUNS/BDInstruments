@@ -9,4 +9,4 @@ iPeak® Europium, el nuevo lector de flujo lateral de IUL para pruebas de flujo 
 
 Cuando el ojo humano no puede ver las líneas, el iPeak® Europium puede hacerlo.
 
-![Lector de Flujo Lateral](https://bdinstruments.com/wp-content/uploads/2023/06/6-1.png)
+![Lector de Flujo Lateral](../../assets/wp/2023/06/6-1.png)

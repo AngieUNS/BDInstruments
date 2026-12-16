@@ -10,7 +10,7 @@ Vea por qué los usuarios consideran que los muestreadores automáticos CETAC de
 
 las aparentemente interminables demandas de análisis de muestras. Ya sea que su laboratorio sea pequeño, mediano o muy grande, ¡hay un modelo para satisfacer sus necesidades!
 
-![ASX-560](https://bdinstruments.com/wp-content/uploads/2023/05/1-1.png)
+![ASX-560](../../assets/wp/2023/05/1-1.png)
 
 - Cubierta, base y bandeja de muestras de polímero
 - Brazo de fibra de carbono y z-drive
@@ -60,4 +60,4 @@ Todas las características de los muestreadores automáticos Teledyne CETAC est�
 - Ruta de actualización perfecta
 - Tecnología de rendimiento comprobado
 
-![infografía ASX-560](https://bdinstruments.com/wp-content/uploads/2023/05/1-30-768x408-1.png)
+![infografía ASX-560](../../assets/wp/2023/05/1-30-768x408-1.png)

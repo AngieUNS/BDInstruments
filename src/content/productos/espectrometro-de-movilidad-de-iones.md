@@ -9,4 +9,4 @@ El A-IMS (Analytical – Espectrómetro de movilidad de iones) ofrece excelentes
 
 Usando el A-IMS, los resultados de medición se obtienen en segundos, mientras que se pueden lograr límites de detección en el rango de ppbv o incluso de pptv.
 
-![Espectrómetro de Movilidad de Iones](https://bdinstruments.com/wp-content/uploads/2023/06/1-1-10.png)
+![Espectrómetro de Movilidad de Iones](../../assets/wp/2023/06/1-1-10.png)

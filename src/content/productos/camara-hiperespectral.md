@@ -22,19 +22,19 @@ La cámara se ofrece con una conexión USB, lo que permite el funcionamiento de 
 
 Para uso en laboratorio y en campo, se necesita una etapa de escaneo para escanear las cámaras y construir el cubo de datos hiperespectrales de la escena. También se puede suministrar una configuración de laboratorio de sobremesa fácil de usar con etapa de traducción, fuentes de luz VNIR-SWIR y lentes para primeros planos para escanear muestras de diferentes tamaños. La velocidad de escaneo es controlada automáticamente por la unidad de adquisición de datos, según la opción de lente seleccionada. El soporte de laboratorio incluye una plataforma de ajuste de la cámara, para facilitar el ajuste del enfoque de la cámara cuando se utilizan diferentes lentes de primer plano.
 
-![Cámara Hiperespectral | Hyspex Neo](https://bdinstruments.com/wp-content/uploads/2023/05/caamra-hiperscpectral-1024x410.png)
+![Cámara Hiperespectral | Hyspex Neo](../../assets/wp/2023/05/caamra-hiperscpectral-1024x410.png)
 
 Configuración de Campo:
 
 Para las operaciones de campo, NEO proporciona una gama de etapas de rotación de alta precisión diseñadas para adaptarse al número de cámaras y al esquema operativo. Hay disponibles soluciones alimentadas por baterías de iones de litio de larga duración para una mayor portabilidad. Para garantizar adquisiciones estables y confiables en condiciones de campo desafiantes, se suministran trípodes resistentes y portátiles. NEO suministra una variedad de trípodes con cabezales de giro / inclinación que se adaptan a la carga útil de las cámaras y la etapa de rotación utilizada.
 
-![Cámara Hiperespectral](https://bdinstruments.com/wp-content/uploads/2023/05/324.jpg)
+![Cámara Hiperespectral](../../assets/wp/2023/05/324.jpg)
 
 ## Aplicaciones Aerotransportadas
 
 Alta resolución y alta velocidad, combinadas con bajo peso y consumo de energía, hacen que las cámaras HySpex sean muy adecuadas para la adquisición de datos aéreos. Una instalación aérea típica consta de las cámaras HySpex junto con una unidad de adquisición de datos aérea, un sistema de navegación (IMU / GPS) y una plataforma de montaje. Se pueden suministrar plataformas de montaje con estabilización activa y amortiguación pasiva, así como placas de montaje estándar sin amortiguación. Las soluciones IMU/GPS de los principales fabricantes se pueden suministrar e integrar con las cámaras. Alternativamente, los sistemas HySpex se pueden interconectar con el hardware de navegación existente del cliente.
 
-![Dron | Cámara Hiperespectral | Hyspex Neo](https://bdinstruments.com/wp-content/uploads/2023/05/neo.jpg)
+![Dron | Cámara Hiperespectral | Hyspex Neo](../../assets/wp/2023/05/neo.jpg)
 
 ## BREEZE – Control de Hardware
 
@@ -67,38 +67,38 @@ Evince es el último software para analizar imágenes hiper y multiespectrales. 
 
 ## Data de Muestras
 
-![Cámara Hiperespectral | Hyspex Neo](https://bdinstruments.com/wp-content/uploads/2023/05/613.jpg)
+![Cámara Hiperespectral | Hyspex Neo](../../assets/wp/2023/05/613.jpg)
 
 *Spinach*
 
-![Cámara Hiperespectral | Hyspex Neo](https://bdinstruments.com/wp-content/uploads/2023/05/710.jpg)
+![Cámara Hiperespectral | Hyspex Neo](../../assets/wp/2023/05/710.jpg)
 
 *Seeds*
 
-![Cámara Hiperespectral | Hyspex Neo](https://bdinstruments.com/wp-content/uploads/2023/05/89.jpg)
+![Cámara Hiperespectral | Hyspex Neo](../../assets/wp/2023/05/89.jpg)
 
 *Spruce*
 
-![Cámara Hiperespectral | Hyspex Neo](https://bdinstruments.com/wp-content/uploads/2023/05/910.jpg)
+![Cámara Hiperespectral | Hyspex Neo](../../assets/wp/2023/05/910.jpg)
 
 *Scream*
 
-![Cámara Hiperespectral | Hyspex Neo](https://bdinstruments.com/wp-content/uploads/2023/05/107.jpg)
+![Cámara Hiperespectral | Hyspex Neo](../../assets/wp/2023/05/107.jpg)
 
 *Airborne*
 
-![Cámara Hiperespectral | Hyspex Neo](https://bdinstruments.com/wp-content/uploads/2023/05/1114.jpg)
+![Cámara Hiperespectral | Hyspex Neo](../../assets/wp/2023/05/1114.jpg)
 
 *Meat and Chicken*
 
-![Cámara Hiperespectral | Hyspex Neo](https://bdinstruments.com/wp-content/uploads/2023/05/128.jpg)
+![Cámara Hiperespectral | Hyspex Neo](../../assets/wp/2023/05/128.jpg)
 
 *Rocks*
 
-![Cámara Hiperespectral | Hyspex Neo](https://bdinstruments.com/wp-content/uploads/2023/05/135.jpg)
+![Cámara Hiperespectral | Hyspex Neo](../../assets/wp/2023/05/135.jpg)
 
 *Hollywood Sign*
 
-![Cámara Hiperespectral | Hyspex Neo](https://bdinstruments.com/wp-content/uploads/2023/05/144.jpg)
+![Cámara Hiperespectral | Hyspex Neo](../../assets/wp/2023/05/144.jpg)
 
 *Fruit and Vegetables*

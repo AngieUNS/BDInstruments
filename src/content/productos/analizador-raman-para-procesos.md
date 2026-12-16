@@ -19,7 +19,7 @@ El **Visum Raman In-Line™** es un analizador Raman industrial diseñado para e
 
 El Visum Raman In-Line™ es una solución integral para el control de procesos en industrias como la farmacéutica, biofarmacéutica y química, permitiendo una monitorización en tiempo real y mejorando la eficiencia operativa.
 
-![Analizador Raman para procesos](https://bdinstruments.com/wp-content/uploads/2024/12/Mesa-de-trabajo-4-copia-1.png)
+![Analizador Raman para procesos](../../assets/wp/2024/12/mesa-de-trabajo-4-copia-1.png)
 
 ## Sus principales características incluyen:
 

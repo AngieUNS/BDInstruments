@@ -24,7 +24,7 @@ Skalar, empresa líder en química automatizada, ofrece más de 300 aplicaciones
 
 ## Gama SAN series
 
-![Analizadores de flujo continuo SanCOMPACT y San++](https://bdinstruments.com/wp-content/uploads/2023/05/pag-analizador-de-flujo-continuo.png)
+![Analizadores de flujo continuo SanCOMPACT y San++](../../assets/wp/2023/05/pag-analizador-de-flujo-continuo.png)
 
 Analizador de flujo continuo **SanCOMPACT** y analizador de flujo continuo **San++**.
 
@@ -57,7 +57,7 @@ El rendimiento depende de la aplicación y va de 25 a 120 análisis por hora, se
 
 La sección química es compacta y fácil de manejar: admite más de 5 cartuchos químicos intercambiables con detector fotométrico, bomba de dosificación, inyección de aire y 5 recipientes de residuos independientes. Módulos disponibles: **calentamiento**, **diálisis** y **destilación**.
 
-![Analizador San++ con sección química](https://bdinstruments.com/wp-content/uploads/2023/05/san.jpg)
+![Analizador San++ con sección química](../../assets/wp/2023/05/san.jpg)
 
 ## Software FlowAccess
 

@@ -16,4 +16,4 @@ Alcance sus objetivos profesionales y/o adquisición de nuevos conocimientos par
 - Material Técnico de respaldo
 - Software
 
-![capacitación](https://bdinstruments.com/wp-content/uploads/2023/07/capcitacion.png)
+![capacitación](../../assets/wp/2023/07/capcitacion.png)

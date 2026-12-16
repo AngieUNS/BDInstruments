@@ -16,7 +16,7 @@ visualización, gestión de datos, programación, control remoto,
 
 gráficos y análisis de tendencias, alarmas, informes y auditorías.
 
-![Contador de Partículas - MONITOREO CONTÍNUO](https://bdinstruments.com/wp-content/uploads/2023/06/2-13.png)
+![Contador de Partículas - MONITOREO CONTÍNUO](../../assets/wp/2023/06/2-13.png)
 
 ## Características
 
@@ -25,7 +25,7 @@ gráficos y análisis de tendencias, alarmas, informes y auditorías.
 - Diodo del laser: combinación optima
 - Bomba de vacío rápida y eficiente
 
-![Contador de Partículas CI-3100 OPT 1CFM](https://bdinstruments.com/wp-content/uploads/2023/06/1-1-4.png)
+![Contador de Partículas CI-3100 OPT 1CFM](../../assets/wp/2023/06/1-1-4.png)
 
 ## Características
 
@@ -43,4 +43,4 @@ gráficos y análisis de tendencias, alarmas, informes y auditorías.
 - Mitiga informes de desviación e investigaciones de fallas
 - Compatible con LIMS y otros paquetes de software FMS
 
-![Contador de Partículas CI-3100 Trident 1CFM](https://bdinstruments.com/wp-content/uploads/2023/06/3-10.png)
+![Contador de Partículas CI-3100 Trident 1CFM](../../assets/wp/2023/06/3-10.png)

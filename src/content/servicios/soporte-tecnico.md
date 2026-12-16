@@ -18,4 +18,4 @@ Tenga el completo control de su operación con programas de mantenimiento a medi
 - Protocolos de Calificación (IQ, OQ, PQ, DQ)
 - Soporte Postventa
 
-![Soporte Técnico](https://bdinstruments.com/wp-content/uploads/2023/06/jorge.png)
+![Soporte Técnico](../../assets/wp/2023/06/jorge.png)

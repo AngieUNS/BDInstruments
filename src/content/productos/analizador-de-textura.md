@@ -24,7 +24,7 @@ Con su amplia gama de sondas y celdas, el TX-700 es la herramienta ideal para su
 - Sensores de fuerza intercambiables.
 - Bandeja regulable en altura.
 
-![Analizador de Textura TX 700](https://bdinstruments.com/wp-content/uploads/2023/05/analizadpo-de-tecutra-lamy-1024x1024.jpg)
+![Analizador de Textura TX 700](../../assets/wp/2023/05/analizadpo-de-tecutra-lamy-1024x1024.jpg)
 
 ## TIPO DE INSTRUMENTO
 
@@ -94,10 +94,10 @@ Peso: 25 kg
 
 ## Algunas Aplicaciones / Accesorios:
 
-![Analizador de Textura TX 700 accesorios](https://bdinstruments.com/wp-content/uploads/2023/05/229.jpg)
+![Analizador de Textura TX 700 accesorios](../../assets/wp/2023/05/229.jpg)
 
-![Analizador de Textura TX 700 accesorios 2](https://bdinstruments.com/wp-content/uploads/2023/05/327.jpg)
+![Analizador de Textura TX 700 accesorios 2](../../assets/wp/2023/05/327.jpg)
 
-![Analizador de Textura TX 700 accesorios 3](https://bdinstruments.com/wp-content/uploads/2023/05/418.jpg)
+![Analizador de Textura TX 700 accesorios 3](../../assets/wp/2023/05/418.jpg)
 
 ## Video unboxing del analizador de textura TX 700

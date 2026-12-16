@@ -14,7 +14,7 @@ La aplicación LorisQ es la primera plataforma de gestión de equipos basada en 
 
 LorisQ es utilizado globalmente por equipos de todos los tipos y tamaños: Laboratorios de prueba y calibración ISO/IEC 17025, pymes de fabricación, laboratorios corporativos, departamentos de mantenimiento, calidad y compras, universidades, hospitales y pequeños proveedores de servicios de mantenimiento. Los usuarios individuales dentro de esos equipos incluyen roles que van desde jefes de departamento hasta técnicos que trabajan directamente con el equipo de medición.
 
-![Software de Mantenimiento](https://bdinstruments.com/wp-content/uploads/2023/04/104-300x252-1.png)
+![Software de Mantenimiento](../../assets/wp/2023/04/104-300x252-1.png)
 
 **Maneja tu equipo sin sufrimiento.**
 
@@ -22,7 +22,7 @@ LorisQ es utilizado globalmente por equipos de todos los tipos y tamaños: Labor
 
 **Finalmente.**
 
-![LorisQ](https://bdinstruments.com/wp-content/uploads/2023/04/145.jpg)
+![LorisQ](../../assets/wp/2023/04/145.jpg)
 
 ## Libre de estrés
 

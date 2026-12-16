@@ -18,7 +18,7 @@ El **Visum NIR In-Line™** es un analizador NIR en línea diseñado para propor
 
 El **Visum NIR In-Line™** es un analizador NIR en línea diseñado para proporcionar mediciones precisas y continuas de la composición química de productos directamente en las líneas de producción.
 
-![](https://bdinstruments.com/wp-content/uploads/2024/12/Mesa-de-trabajo-4-copia.png)
+![](../../assets/wp/2024/12/mesa-de-trabajo-4-copia.png)
 
 ## Sus principales características incluyen:
 

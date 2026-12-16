@@ -1,5 +1,6 @@
 ---
 import { getImage } from 'astro:assets';
+import { resolveWpImage } from '../data/wp-images';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
@@ -58,9 +59,12 @@ const cleanDescription = (() => {
  */
 const DEFAULT_IMAGE = '/images/og-bd-instruments.jpg';
 let shareImage = new URL(image ?? DEFAULT_IMAGE, Astro.site).href;
-if (image && /^https?:/.test(image) && !import.meta.env.DEV) {
+const localShare = await resolveWpImage(image);
+if (image && (localShare || /^https?:/.test(image)) && !import.meta.env.DEV) {
   try {
-    const optimized = await getImage({ src: image, inferSize: true, width: 1200, format: 'jpg' });
+    const optimized = localShare
+      ? await getImage({ src: localShare, width: 1200, format: 'jpg' })
+      : await getImage({ src: image, inferSize: true, width: 1200, format: 'jpg' });
     shareImage = new URL(optimized.src, Astro.site).href;
   } catch {
     shareImage = new URL(DEFAULT_IMAGE, Astro.site).href;

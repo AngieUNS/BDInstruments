@@ -7,7 +7,7 @@ youtubeId: "X38p2uUa5To"
 
 ## ChroZen GC
 
-![](https://bdinstruments.com/wp-content/uploads/2023/06/5-1.png)
+![](../../assets/wp/2023/06/5-1.png)
 
 Young IN Chromass, que ha estado produciendo cromatógrafos confiables y superiores durante más de 30 años, ha lanzado con orgullo nuestra sexta generación de GC, el nuevo ChroZen GC, a través de nuestro compromiso de maximizar la satisfacción del cliente con nuestros instrumentos.
 
@@ -15,31 +15,31 @@ ChroZen GC, equipado con la tecnología de vanguardia tanto en hardware como en 
 
 ## Analizador Automatizado De Química Húmeda
 
-![YL3050A Autosampler](https://bdinstruments.com/wp-content/uploads/2023/05/101.jpg)
+![YL3050A Autosampler](../../assets/wp/2023/05/101.jpg)
 
 *YL3050A Autosampler*
 
-![YL3000A Autosampler](https://bdinstruments.com/wp-content/uploads/2023/05/102.png)
+![YL3000A Autosampler](../../assets/wp/2023/05/102.png)
 
 *YL3000A Autosampler*
 
 El automuestreador de la serie YL3000A recientemente lanzado ofrece fiabilidad y rendimiento superior para todos los GC / GC-MS aplicaciones que cumplen los requisitos del cliente con la muestra mejorada y capacidad de solvente, lo que significa que puede analizar sus muestras más rápidamente y obtener datos re-producibles.
 
-![YL3200A Autosampler](https://bdinstruments.com/wp-content/uploads/2023/05/104.jpg)
+![YL3200A Autosampler](../../assets/wp/2023/05/104.jpg)
 
 *YL3200A Autosampler*
 
-![YL3100A Autoinjector](https://bdinstruments.com/wp-content/uploads/2023/05/103.png)
+![YL3100A Autoinjector](../../assets/wp/2023/05/103.png)
 
 *YL3100A Autoinjector*
 
 El innovador modo run-all-samples hace operación más simple que nunca, por lo que solo necesita cargar sus muestras y ejecutar el análisis sin tiempo de inactividad adicional. Sus sofisticadas técnicas de muestreo proporcionan profundidades de aguja variables para extraer la muestra en cualquier lugar dentro del vial permitiéndole usar varios tipos de jeringas con un volumen de 0.5 a 100 ul para cubrir la más amplia gama de aplicaciones.
 
-![Infografia analizador automatico de quimica humeda | young in chromass](https://bdinstruments.com/wp-content/uploads/2023/05/105.png)
+![Infografia analizador automatico de quimica humeda | young in chromass](../../assets/wp/2023/05/105.png)
 
 ## YL PAL RSI/RTC – Muestreador de Múltiple Inyección
 
-![Automuestreadores Cromatografía | Young In Chromass](https://bdinstruments.com/wp-content/uploads/2023/05/croma.jpg)
+![Automuestreadores Cromatografía | Young In Chromass](../../assets/wp/2023/05/croma.jpg)
 
 Los sistemas ChroZen PAL RSI (inyección robótica de muestras) / RTC (cambio robótico de herramientas) se pueden adaptar o ampliar para proporcionar técnicas de inyección combinadas, como inyección estática en el espacio de cabeza, inyección de líquido, SPME (microextracción en fase sólida) e ITEX (extracción en el tubo).) espacio de cabeza dinámico en un instrumento.
 
@@ -58,7 +58,7 @@ Características:
 
 ## YL2X00H HEADSPACE AUTOSAMPLER (YL2X00H) – Automuestreador Versátil
 
-![Automuestreadores Cromatografía](https://bdinstruments.com/wp-content/uploads/2023/05/autmustradores-cromatografia.jpg)
+![Automuestreadores Cromatografía](../../assets/wp/2023/05/autmustradores-cromatografia.jpg)
 
 El YL2000H es el automuestreador más compacto del mercado (sin necesidad de espacio adicional en el banco o para la modificación del inyector GC). Se adapta a todos los sistemas GC y GC / MS disponibles en el mercado, más o menos recientes.
 
@@ -89,7 +89,7 @@ Características:
 
 ## SISTEMA YL PAL LSI – Inyección De Muestra Líquida
 
-![Automuestreadores Cromatografía](https://bdinstruments.com/wp-content/uploads/2023/05/autmustradores-cromatografia2.jpg)
+![Automuestreadores Cromatografía](../../assets/wp/2023/05/autmustradores-cromatografia2.jpg)
 
 El sistema YL PAL LSI (Inyección de Muestra Líquida) es un robot que puede alcanzar cualquier posición tridimensional dentro de su espacio de trabajo y es ideal para recoger y colocar objetos como viales. Puede inyectar desde varios contenedores de muestra en diferentes entradas o transportar viales desde una bandeja a módulos de temperatura controlada como el agitador para calentar muestras o la pila peltier para enfriarlos hasta 4 °C. Garantizando una repetibilidad superior, el sistema YL PAL LSI proporciona inyección de muestra líquida con gran capacidad de muestra (648 viales de 2 ml).
 
@@ -105,7 +105,7 @@ Características:
 
 ## YME PAL RSI/RTC SPME FIBER – Microextracción en Fase Sólida
 
-![Microextracción en Fase Sólida | YME PAL RSI/RTC SPME FIBER | Young in chromass](https://bdinstruments.com/wp-content/uploads/2023/05/young.jpg)
+![Microextracción en Fase Sólida | YME PAL RSI/RTC SPME FIBER | Young in chromass](../../assets/wp/2023/05/young.jpg)
 
 ChroZen ATD es un sistema automatizado de desorción térmica que mejora la productividad mediante la capacidad de 50 tubos absorbentes y la función de superposición de secuencia inteligente.
 
@@ -129,4 +129,4 @@ Aplicaciones:
 - Sabores y fragancias (alimentos y cosméticos)
 - Cumplimiento de: Métodos estándar US EPA TO-14, TO-15, TO-17, ISO 16017-1, 16017-2, 16000-6, 12219 y ASTM D619
 
-![Automuestreadores Cromatografía | fabricas](https://bdinstruments.com/wp-content/uploads/2023/05/as.jpeg)
+![Automuestreadores Cromatografía | fabricas](../../assets/wp/2023/05/as.jpg)

@@ -18,7 +18,7 @@ La bomba de doble pistón optimizada funciona electromecánicamente, lo que la h
 
 El diseño optimizado del émbolo es ideal para aplicaciones farmacéuticas debido a su posibilidad de limpieza y esterilización in situ (CIP y SIP).
 
-![ATOMIX® LAB](https://bdinstruments.com/wp-content/uploads/2024/06/Mesa-de-trabajo-1.png)
+![ATOMIX® LAB](../../assets/wp/2024/06/mesa-de-trabajo-1.png)
 
 ## ATOMIX® PHARMA
 
@@ -36,4 +36,4 @@ La bomba de doble pistón optimizada funciona electromecánicamente, lo que la h
 
 El diseño optimizado del émbolo es ideal para aplicaciones farmacéuticas debido a su posibilidad de limpieza y esterilización in situ (CIP y SIP).
 
-![ATOMIX® PHARMA](https://bdinstruments.com/wp-content/uploads/2024/06/2.png)
+![ATOMIX® PHARMA](../../assets/wp/2024/06/2.png)

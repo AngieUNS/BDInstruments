@@ -4,7 +4,7 @@ summary: "Analizador de carbono orgánico total (TOC)"
 brochureUrl: "https://drive.google.com/file/d/1dvvAnkjiwKyIDbKQeEpxOQ3HWXx5Zbg_/view?usp=sharing"
 ---
 
-![](https://bdinstruments.com/wp-content/uploads/2023/11/Fusion-side-angle.jpg)
+![](../../assets/wp/2023/11/fusion-side-angle.jpg)
 
 Marca: Teledyne Tekmar
  
@@ -33,7 +33,7 @@ Marca: Teledyne Tekmar
  
  Modelo: LOTIX
 
-![Analizador TOC LOTIX](https://bdinstruments.com/wp-content/uploads/2023/05/Tt4-1024x900.jpg)
+![Analizador TOC LOTIX](../../assets/wp/2023/05/tt4-1024x900.jpg)
 
 Los usuarios de TOC de todo el mundo solicitaron un instrumento que cumpla con los siguientes criterios: simplicidad, rendimiento y durabilidad.
 
@@ -62,7 +62,7 @@ El muestreo y análisis de TOC se utilizan en una amplia gama de aplicaciones en
 
 Muestreador de sólidos Lotix (LSS): el LSS prepara rápidamente muestras para el análisis de TOC y TC en una amplia gama de matrices de muestras que incluyen aguas residuales, lodos, lodos y sólidos. – Haga clic para obtener más información sobre el módulo de barco LSS.
 
-![Analizador TOC LOTIX](https://bdinstruments.com/wp-content/uploads/2023/05/LSSBoat_angle-left-805x1024.jpg)
+![Analizador TOC LOTIX](../../assets/wp/2023/05/lssboat_angle-left-805x1024.jpg)
 
 Módulo de mezcla: el módulo de mezcla de Lotix opcional está diseñado para agitar las muestras en el vial antes del análisis. El módulo de mezcla contiene un imán unido a un motor eléctrico. El imán giratorio en el módulo hace que una barra de agitación magnetizada en el vial gire y mezcle la muestra.
 
@@ -89,7 +89,7 @@ Marca: Teledyne Tekmar
  
  Modelo: TORCH
 
-![Analizador de carbono orgánico total (TOC)](https://bdinstruments.com/wp-content/uploads/2023/05/torrch.png)
+![Analizador de carbono orgánico total (TOC)](../../assets/wp/2023/05/torrch.png)
 
 El Torch se considera el analizador de combustión de TOC premium debido a sus muchas funciones útiles y procesos de análisis automatizados. Por ejemplo, realiza diluciones en serie de estándares de stock para formar una curva de calibración y diluye automáticamente las muestras con concentraciones por encima de la curva de calibración. El software Torch tiene capacidades integradas de diagnóstico y resolución de problemas. Para un analizador de combustión de TOC de lujo pero asequible que puede cargar y caminar, no busque más allá del Torch. ¡No te arrepentirás!
 
@@ -141,7 +141,7 @@ Marca: Teledyne Tekmar
  
  Modelo: HT-110
 
-![toc analyzer HT-110](https://bdinstruments.com/wp-content/uploads/2023/05/csm_HT-110_Product-HORIBA_413ee43100-733x1024.png)
+![toc analyzer HT-110](../../assets/wp/2023/05/csm_ht-110_product-horiba_413ee43100-733x1024.png)
 
 El analizador de TOC en línea continuo HT-110 es adecuado para la medición de carbonos orgánicos totales en agua purificada (PW), agua para inyección (WFI) y agua altamente purificada (HPW). La unidad funciona de acuerdo con la USP 643. Es aplicable para la fabricación de productos farmacéuticos y/o semiconductores. El principio de medición se basa en la oxidación UV y la medición de la diferencia de conductividad. La medición de la concentración de TOC (concentración de TOC de 500 ppbC o menos) es necesaria para realizar el control de calidad de acuerdo con las BPF (Buenas prácticas de fabricación).
 

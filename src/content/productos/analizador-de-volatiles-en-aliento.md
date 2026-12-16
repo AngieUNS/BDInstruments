@@ -8,4 +8,4 @@ BreathSpec®: Analizador para probar sustancias volátiles directamente del alie
 
 El BreathSpec® consta de un cromatógrafo de gases (GC) y un espectrómetro de movilidad de iones (IMS) y está optimizado para la detección sensible de trazas de compuestos orgánicos volátiles (COV) directamente en el aliento humano.
 
-![Analizador de sustancias volátiles directamente del aliento humano](https://bdinstruments.com/wp-content/uploads/2023/06/1-1-9.png)
+![Analizador de sustancias volátiles directamente del aliento humano](../../assets/wp/2023/06/1-1-9.png)

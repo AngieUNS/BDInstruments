@@ -16,7 +16,7 @@ NÜVE tiene una enorme experiencia en la fabricación de esterilizadores de vapo
 
 Los instrumentos cumplen con los requisitos de la norma EN 13060 para esterilización de clase B y S con ventajas técnicas adicionales. Una amplia gama de funciones de seguridad y autodiagnóstico brindan protección total al usuario.
 
-![NC 23B/NC 32S ESTERILIZADORES A VAPOR DE BANCO](https://bdinstruments.com/wp-content/uploads/2024/05/2.1.png)
+![NC 23B/NC 32S ESTERILIZADORES A VAPOR DE BANCO](../../assets/wp/2024/05/2.1.png)
 
 ## ESTERILIZADORES A VAPOR VERTICALES DE LABORATORIO
 
@@ -32,7 +32,7 @@ Especialmente desarrollados para la esterilización por vapor de líquidos y med
 
 El enfriamiento mediante ventilación de aire forzado sobre la cámara reduce el tiempo de enfriamiento. Un sistema de escape fraccionado protege productos frágiles como la cristalería contra roturas. El diseño cuidadoso proporciona una capacidad de matraz mayor que la mayoría de los esterilizadores de vapor de volumen similar para los matraces más populares.
 
-![ESTERILIZADORES A VAPOR VERTICALES DE LABORATORIO](https://bdinstruments.com/wp-content/uploads/2024/05/2.2.png)
+![ESTERILIZADORES A VAPOR VERTICALES DE LABORATORIO](../../assets/wp/2024/05/2.2.png)
 
 ## ESTERILIZADOR A VAPOR VERTICAL
 
@@ -40,7 +40,7 @@ El enfriamiento mediante ventilación de aire forzado sobre la cámara reduce el
 
 El esterilizador a vapor de alta resistencia NC 100 cuenta con tecnología avanzada para la esterilización de textiles, materiales envueltos o empacados y vidrio. Los operadores quedan liberados gracias a su funcionamiento automático, su bomba de vacío sin mantenimiento y su recuperación instantánea de 5 programas preestablecidos o 10 definidos por el usuario. La seguridad del producto está garantizada por el control de vacío previo a la esterilización para eliminar burbujas y el control de vacío fraccionado posterior a la esterilización para el secado de muestras.Con su pantalla colorida de 4,3», el sistema de control N -Smart™ incluye un programa preestablecido para facilitar su uso. Los programas operados se pueden transferir a una tarjeta de memoria a través del puerto USB para su trazabilidad.
 
-![ESTERILIZADOR A VAPOR VERTICAL](https://bdinstruments.com/wp-content/uploads/2024/05/2.3.png)
+![ESTERILIZADOR A VAPOR VERTICAL](../../assets/wp/2024/05/2.3.png)
 
 ## ESTERILIZADORES DE VAPOR HORIZONTALES
 
@@ -60,7 +60,7 @@ El esterilizador a vapor NC 150/150D es ideal para centros de esterilización de
 
 Si bien la calidad de la esterilización coincide con las necesidades de la norma europea EN 285 para esterilizadores de vapor grandes, los instrumentos cumplen con las directivas sobre dispositivos médicos y equipos a presión. La versión de doble puerta NC 150D es ideal para los centros de esterilización que tienen áreas limpias y estériles separadas.
 
-![ESTERILIZADORES DE VAPOR HORIZONTALES](https://bdinstruments.com/wp-content/uploads/2024/05/2.4.png)
+![ESTERILIZADORES DE VAPOR HORIZONTALES](../../assets/wp/2024/05/2.4.png)
 
 ## ESTERILIZADORES DE VAPOR HORIZONTALES
 
@@ -80,4 +80,4 @@ Nuestras continuas inversiones en investigación y desarrollo nos han permitido 
 
 Las versiones de doble puerta son prácticas para un uso de alto rendimiento. Una pantalla grande (con una segunda pantalla más pequeña en las unidades de doble puerta) muestra todos los parámetros y mensajes, además ofrece diagnósticos para servicio. Una impresora incorporada registra el ciclo y una interfaz de datos opcional permite al operador realizar un seguimiento de todas las condiciones a través del software NüveCloser™ en la PC. Una amplia gama de funciones de seguridad y autodiagnóstico brindan protección total al usuario. Las versiones de doble puerta son ideales para centros de esterilización centrales que tienen lados limpios y estériles.
 
-![ESTERILIZADORES DE VAPOR HORIZONTALES](https://bdinstruments.com/wp-content/uploads/2024/05/2.5.png)
+![ESTERILIZADORES DE VAPOR HORIZONTALES](../../assets/wp/2024/05/2.5.png)

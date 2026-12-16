@@ -9,4 +9,4 @@ ACE 3000 ICP-MS es un espectrómetro de masas dedicado al análisis de elementos
 
 Realizamos análisis precisos de elementos metálicos pesadosnocivos para el cuerpo humano en nuestro entorno vital (aire, agua, alimentos, productos farmacéuticos, cosméticos, etc.), así como análisis de oligoelementos, como en la industria de los semiconductores.
 
-![ICP-MS](https://bdinstruments.com/wp-content/uploads/2024/08/1ICPMS.png)
+![ICP-MS](../../assets/wp/2024/08/1icpms.png)

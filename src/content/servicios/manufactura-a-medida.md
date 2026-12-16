@@ -23,7 +23,7 @@ Nosotros asesoramos, instalamos, capacitamos y realizamos el servicio postventa 
 - Autoclaves Vertical y Horizontal
 - Mufles hasta 1300°C
 
-![Instalaciones de Gases Especiales](https://bdinstruments.com/wp-content/uploads/2023/04/instalaciones-de-gas-3.jpg)
+![Instalaciones de Gases Especiales](../../assets/wp/2023/04/instalaciones-de-gas-3.jpg)
 
 ## Impresora 3D
 
@@ -35,4 +35,4 @@ A medida que las tecnologías de Manufactura Aditiva han avanzado, las piezas im
 - Prótesis
 - Accesorios / complementos
 
-![Manufactura a medida](https://bdinstruments.com/wp-content/uploads/2023/04/impresoras-3d-u181730-fr.jpg)
+![Manufactura a medida](../../assets/wp/2023/04/impresoras-3d-u181730-fr.jpg)

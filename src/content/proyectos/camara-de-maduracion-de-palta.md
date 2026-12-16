@@ -19,16 +19,16 @@ Las cámaras de maduración, tienen como objetivo**acelerar los procesos metabó
 
 La maduración de frutas con etileno es una realidad actual que, mercados como USA, Europa emplean. A la llegada de la fruta de los contenedores tales como el arándano, palta, plátano etc. Se abarata costos de logística con las cámaras de maduración porque suprime alquilar almacenes que aguarden la fruta hasta la madurez de consumo. Además, se tiene un mejor control de la calidad de fruta reduciendo perdidas por daños de sobre maduración o daños externos.
 
-![Cámara de maduración de palta](https://bdinstruments.com/wp-content/uploads/2024/04/b1d97fb2-965c-4dca-9acc-09a551296b5b-1024x576.jpg)
+![Cámara de maduración de palta](../../assets/wp/2024/04/b1d97fb2-965c-4dca-9acc-09a551296b5b-1024x576.jpg)
 
 ## Principales ventajas
 
 - Se abarata costos de logística con las cámaras de maduración porque suprime alquilar almacenes que aguarden la fruta hasta la madurez de consumo.
 - Se tiene un mejor control de la calidad de fruta reduciendo perdidas por daños de sobre maduración o daños externos.
 
-![interior de la cámara de maduración de palta](https://bdinstruments.com/wp-content/uploads/2024/04/ac713d2b-70c7-489b-9b5f-27b328281419-1024x576.jpg)
+![interior de la cámara de maduración de palta](../../assets/wp/2024/04/ac713d2b-70c7-489b-9b5f-27b328281419-1024x576.jpg)
 
-![interior de la cámara de maduración de palta](https://bdinstruments.com/wp-content/uploads/2024/04/6cec2e23-3a58-4e24-aadc-d56b483ec36f-1024x576.jpg)
+![interior de la cámara de maduración de palta](../../assets/wp/2024/04/6cec2e23-3a58-4e24-aadc-d56b483ec36f-1024x576.jpg)
 
 ## Etileno
 

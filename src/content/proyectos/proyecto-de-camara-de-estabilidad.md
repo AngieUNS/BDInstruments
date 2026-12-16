@@ -16,7 +16,7 @@ Parameter Generation and Control ha estado fabricando equipos de almacenamiento 
 
 La personalización es un gran atractivo de estas cámaras, ya que pueden ser adaptadas a las necesidades específicas de cada cliente. Además, Parameter Generation & Control brinda un servicio postventa excepcional, con asistencia 24/7 y programas de mantenimiento preventivo para maximizar la vida útil del equipo.
 
-![Proyecto de Cámara de Estabilidad](https://bdinstruments.com/wp-content/uploads/2024/07/3-1-1024x576.png)
+![Proyecto de Cámara de Estabilidad](../../assets/wp/2024/07/3-1-1024x576.png)
 
 ## Principales ventajas
 
@@ -24,9 +24,9 @@ La personalización es un gran atractivo de estas cámaras, ya que pueden ser ad
 - Los bajos costos operativos y de mantenimiento son beneficiosos para las empresas que requieren almacenamiento a largo plazo.
 - Adecuadas para una amplia gama de aplicaciones industriales, desde productos farmacéuticos hasta alimentos y productos químicos
 
-![](https://bdinstruments.com/wp-content/uploads/2024/07/4-1024x576.png)
+![](../../assets/wp/2024/07/4-1024x576.png)
 
-![](https://bdinstruments.com/wp-content/uploads/2024/07/5-1024x576.png)
+![](../../assets/wp/2024/07/5-1024x576.png)
 
 ## Control de Temperatura y Humedad
 

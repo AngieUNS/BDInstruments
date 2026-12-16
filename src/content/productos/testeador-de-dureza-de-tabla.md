@@ -11,7 +11,7 @@ Equipado con una pantalla táctil y el nuevo software táctil basado en bases de
 
 Inicie sus pruebas rápidas y directas de productos con solo unos pocos clics directamente a través de la pantalla táctil y configure hasta 50 productos. Los informes se pueden imprimir externamente mediante una interfaz USB o LAN. También es posible conectar impresoras de rollo DYMO* y EPSON* (*solo modelos especiales).
 
-![HC 7 Compact Tablet Hardness Tester](https://bdinstruments.com/wp-content/uploads/2024/06/2-1-1.png)
+![HC 7 Compact Tablet Hardness Tester](../../assets/wp/2024/06/2-1-1.png)
 
 ## H-series Manual Tablet Tester
 
@@ -21,7 +21,7 @@ Los probadores de laboratorio manuales de la serie H con el nuevo diseño LAB.li
 
 El funcionamiento de la pantalla táctil integrada es simple e intuitivo: puede cambiar un producto o ver resultados de pruebas informativos con solo unos pocos clics.
 
-![H-series Manual Tablet Tester](https://bdinstruments.com/wp-content/uploads/2024/06/2.2-3.png)
+![H-series Manual Tablet Tester](../../assets/wp/2024/06/2.2-3.png)
 
 ## P-series Semi-Automatic Tablet Tester
 
@@ -31,13 +31,13 @@ La versión P5 prueba automáticamente las cinco variables medidas. El sistema V
 
 La pantalla táctil intuitiva permite un funcionamiento rápido y sencillo. Los resultados de las mediciones se muestran directamente en la pantalla claramente dispuesta y pueden imprimirse o exportarse como informes PDF.
 
-![P-series Semi-Automatic Tablet Tester](https://bdinstruments.com/wp-content/uploads/2024/06/2.3-2.png)
+![P-series Semi-Automatic Tablet Tester](../../assets/wp/2024/06/2.3-2.png)
 
 ## UTS 4.3 Automatic Tablet Testing System
 
 El UTS 4.3 LAB es un sistema de prueba de tabletas universal y totalmente automático basado en el probado UTS 4.1; fue desarrollado para uso industrial y se puede encontrar en producción en todo el mundo. El UTS 4.3 LAB ahora está equipado con un software táctil intuitivo todo en uno basado en bases de datos y ya no requiere soluciones de software adicionales para la mayoría de las áreas de aplicación.La funcionalidad del software se puede ampliar de forma modular y adaptar individualmente a sus necesidades y requisitos. Las regulaciones de la FDA se pueden cumplir con el módulo opcional FDA-21-CFR-Part-11.
 
-![UTS 4.3 Automatic Tablet Testing System](https://bdinstruments.com/wp-content/uploads/2024/06/2.4.png)
+![UTS 4.3 Automatic Tablet Testing System](../../assets/wp/2024/06/2.4.png)
 
 ## CIW 7.2/7.3 Automatic Weighing System
 
@@ -45,7 +45,7 @@ Con el sistema de pesaje automático CIW 7.2 / 7.3 LAB pesa comprimidos, grageas
 
 El CIW 7.2 / 7.3 LAB en la versión de laboratorio ahora está equipado con un software táctil intuitivo todo en uno basado en bases de datos y ya no requiere soluciones de software adicionales para la mayoría de las áreas de aplicación.
 
-![CIW 7.2/7.3 Automatic Weighing System](https://bdinstruments.com/wp-content/uploads/2024/06/2.5.png)
+![CIW 7.2/7.3 Automatic Weighing System](../../assets/wp/2024/06/2.5.png)
 
 ## CIW 7.4 Capsule Weighing & Measuring
 
@@ -53,4 +53,4 @@ El sistema de pesaje automático CIW 7.4 LAB es una versión especial del CIW 7.
 
 El CIW 7.4 LAB en la versión de laboratorio ahora está equipado con un software táctil intuitivo todo en uno compatible con bases de datos y ya no requiere soluciones de software adicionales para la mayoría de las áreas de aplicación. La funcionalidad del software se puede ampliar de forma modular, adaptándose a sus necesidades y requisitos.
 
-![CIW 7.4 Capsule Weighing & Measuring](https://bdinstruments.com/wp-content/uploads/2024/06/2.5-1.png)
+![CIW 7.4 Capsule Weighing & Measuring](../../assets/wp/2024/06/2.5-1.png)

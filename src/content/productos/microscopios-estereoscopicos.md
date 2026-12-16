@@ -33,7 +33,7 @@ DATOS TÉCNICOSSistema ópticoGreenoughTubo tipoBinocularAumento del ocular10xOc
 | Mecanismo de enfoque | tornillo macrométrico |
 | Dimensiones (A×P×A) | 200×180×300 milímetros |
 
-![Microscopio estereoscópico OSE 421](https://bdinstruments.com/wp-content/uploads/2024/06/2.1-1.png)
+![Microscopio estereoscópico OSE 421](../../assets/wp/2024/06/2.1-1.png)
 
 ## Microscopio estereoscópico con zoom
 
@@ -67,7 +67,7 @@ DATOS TÉCNICOSSistema ópticoGreenoughTubo tipoBinocularOcular aumento10 xOcula
 | Mecanismo de enfoque | tornillo macrométrico |
 | Dimensiones (A×P×A) | 330×285×470 mm |
 
-![Microscopio estereoscópico con zoom OZP 556](https://bdinstruments.com/wp-content/uploads/2024/06/2.2-1.png)
+![Microscopio estereoscópico con zoom OZP 556](../../assets/wp/2024/06/2.2-1.png)
 
 ## Microscopio estereoscópico con zoom
 
@@ -75,4 +75,4 @@ DATOS TÉCNICOSSistema ópticoGreenoughTubo tipoBinocularOcular aumento10 xOcula
 
 DATOS TÉCNICOSSistema ópticoParalelaTubo tipoTrinocularOcular aumento10 xOcular campo de visión22 mmRelación de aumento10,0:1Zoom [Min]0,8 xZoom [Max]8 xObjetivos aumentos0,8 x – 8 xIntensidad de iluminaciónLuz incidente, Luz transmitidaTipo de iluminación luz transmitidaLEDIntensidad de iluminación luz transmitida3 WTipo de iluminación luz incidenteLEDIntensidad de iluminación luz incidente3 WDistancia de trabajo91 mmAltura de la muestra [Max]100 mmTipo de soportepilarMecanismo de enfoquetornillo macrométricoDimensiones (A×P×A)305×300×540 mm
 
-![Microscopio estereoscópico con zoom OZS 574](https://bdinstruments.com/wp-content/uploads/2024/06/2.3-1.png)
+![Microscopio estereoscópico con zoom OZS 574](../../assets/wp/2024/06/2.3-1.png)

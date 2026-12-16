@@ -3,7 +3,7 @@
 brochureUrl: "https://drive.google.com/file/d/1H6Z7kZAzwjACc50RSPA6krNqynm6OXMv/view?usp=sharing"
 ---
 
-![Nebulizadores Ultrasónicos](https://bdinstruments.com/wp-content/uploads/2023/05/nebulizador.png)
+![Nebulizadores Ultrasónicos](../../assets/wp/2023/05/nebulizador.png)
 
 Marca: Teledyne Cetac
  
@@ -32,7 +32,7 @@ Diseño modular: un diseño modular permite un fácil reemplazo de todo el conju
 
 ## Especificaciones Técnicas
 
-![Especificaciones Nebulizadores Ultrasónicos](https://bdinstruments.com/wp-content/uploads/2023/05/223.jpg)
+![Especificaciones Nebulizadores Ultrasónicos](../../assets/wp/2023/05/223.jpg)
 
 ## Nebulizadores Ultrasónicos
 
@@ -63,4 +63,4 @@ Flexibilidad : el módulo desolvador de membrana se puede desconectar fácilment
 
 ## Especificaciones Técnicas
 
-![Especificaciones Nebulizadores Ultrasónicos](https://bdinstruments.com/wp-content/uploads/2023/05/322.jpg)
+![Especificaciones Nebulizadores Ultrasónicos](../../assets/wp/2023/05/322.jpg)

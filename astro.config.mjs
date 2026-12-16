@@ -21,10 +21,9 @@ export default defineConfig({
     defaultStrategy: 'hover',
   },
   image: {
-    // Las imágenes de productos aún viven en el WordPress antiguo. Al compilar, Astro las descarga
-    // y genera versiones WebP más livianas que se publican junto al sitio (dist/_astro).
-    // En desarrollo no se autoriza el dominio: las imágenes del Markdown se muestran tal cual.
-    // OJO: si se apaga WordPress antes de llevar las imágenes al proyecto, la compilación fallará.
+    // Las imágenes del WordPress antiguo ya están copiadas en src/assets/wp (ver src/data/wp-images.ts
+    // y scripts/copiar-imagenes-wp.mjs). Este dominio queda autorizado solo como respaldo por si
+    // se agrega alguna URL nueva del WordPress que todavía no tenga copia local.
     domains: isDev ? [] : ['bdinstruments.com'],
   },
 });

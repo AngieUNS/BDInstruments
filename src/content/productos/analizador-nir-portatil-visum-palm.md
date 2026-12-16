@@ -20,7 +20,7 @@ El Visum Palm es un analizador NIR portátil de última generación, diseñado p
 
 Para mas información revista nuestros [catálogos](https://bdinstruments.com/catalogos-de-equipos/) o contáctate con nuestro servicio tecnico.
 
-![Analizador NIR Portátil Visum Palm](https://bdinstruments.com/wp-content/uploads/2023/10/Mesa-de-trabajo-2.png)
+![Analizador NIR Portátil Visum Palm](../../assets/wp/2023/10/mesa-de-trabajo-2.png)
 
 ## Principales Características:
 

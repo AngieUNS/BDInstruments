@@ -10,7 +10,7 @@ Facilidad de uso y fiabilidad insuperables. La carcasa de acero inoxidable sin j
 
 huella permite que el dispositivo sea fácilmente transportado.
 
-![Contador de Partículas CI-154 1CFM](https://bdinstruments.com/wp-content/uploads/2023/06/1-1-3.png)
+![Contador de Partículas CI-154 1CFM](../../assets/wp/2023/06/1-1-3.png)
 
 ## Contador de Partículas CI-454 50LPM
 
@@ -18,7 +18,7 @@ Facilidad de uso y fiabilidad insuperables. La carcasa de acero inoxidable sin j
 
 huella permite que el dispositivo sea fácilmente transportado.
 
-![Contador de Partículas CI-454 50LPM](https://bdinstruments.com/wp-content/uploads/2023/06/2-12.png)
+![Contador de Partículas CI-454 50LPM](../../assets/wp/2023/06/2-12.png)
 
 ## Contador de Partículas CI-754 75LPM
 
@@ -32,7 +32,7 @@ El peso ligero y el espacio de 75 LPM más pequeño de la industria permite que 
 
 fácilmente transportado.
 
-![Contador de Partículas CI-754 75LPM](https://bdinstruments.com/wp-content/uploads/2023/06/3-9.png)
+![Contador de Partículas CI-754 75LPM](../../assets/wp/2023/06/3-9.png)
 
 ## Contador de Partículas CI-1054 100LPM
 
@@ -40,7 +40,7 @@ Facilidad de uso y fiabilidad insuperables. La carcasa de acero inoxidable sin j
 
 huella permite que el dispositivo sea fácilmente transportado.
 
-![Contador de Partículas CI-1054 100LPM](https://bdinstruments.com/wp-content/uploads/2023/06/4-8.png)
+![Contador de Partículas CI-1054 100LPM](../../assets/wp/2023/06/4-8.png)
 
 ## Características
 
@@ -52,4 +52,4 @@ huella permite que el dispositivo sea fácilmente transportado.
 - Batería de iones de litio individual
 - Informes de control de calidad en PDF
 
-![Contador de Partículas CI-X70 NEXTGEN](https://bdinstruments.com/wp-content/uploads/2023/06/5-7.png)
+![Contador de Partículas CI-X70 NEXTGEN](../../assets/wp/2023/06/5-7.png)

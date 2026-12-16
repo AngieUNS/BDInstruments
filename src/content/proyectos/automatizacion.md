@@ -10,7 +10,7 @@ order: 4
 
 En la era digital, la automatización electrónica se ha convertido en un componente esencial para la competitividad en todo tipo de industrias. En BD Instruments desarrollamos soluciones de vanguardia que aumentan la eficiencia y potencian la innovación en cada etapa de su proceso.
 
-![Brazo robótico automatizando la manipulación de viales en un laboratorio](https://bdinstruments.com/wp-content/uploads/2026/03/automatizacion.webp)
+![Brazo robótico automatizando la manipulación de viales en un laboratorio](../../assets/wp/2026/03/automatizacion.webp)
 
 ## Experiencia en laboratorios e industria
 

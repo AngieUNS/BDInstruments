@@ -32,11 +32,11 @@ Adicionalmente a esta configuración básica se le pueden incorporar los siguien
 5. Pipeteo automático de muestras
 6. Incubación automática
 
-![Analizadores Robóticos](https://bdinstruments.com/wp-content/uploads/2023/05/analizador-robotocio-1024x599.jpg)
+![Analizadores Robóticos](../../assets/wp/2023/05/analizador-robotocio-1024x599.jpg)
 
 El sistema puede ser extendido para acomodar hasta 11 bandejas y para usar múltiples sondas para una mayor productividad. También se puede incorporar un segundo brazo para incrementar la productividad o para realizar tareas adicionales como el pipeteo de las muestras dentro de las botellas de DBO o el ajuste del pH de las muestras. El analizador puede ser usado con las diferentes botellas estándar de DBO disponibles en el mercado, y se pueden proveer bandejas para diferentes incubadoras. También es posible incorporar una cubierta totalmente estanca para incubación en el sistema.
 
-![Analizadores Robóticos Skalar Analytical](https://bdinstruments.com/wp-content/uploads/2023/05/320.jpg)
+![Analizadores Robóticos Skalar Analytical](../../assets/wp/2023/05/320.jpg)
 
 *Configuración con 3 bandejas, 5 bandejas y con 8 bandejas y 2 brazos robóticos*
 
@@ -46,7 +46,7 @@ Las muestras son pipeteadas, ya sea manual o automáticamente en las botellas de
 
 Si se requieren otros análisis cono pH, Conductividad, Alcalinidad o Turbidez, estos métodos pueden se combinados con el análisis de DBO en el mismo analizador.
 
-![Analizadores Robóticos BDInstruments](https://bdinstruments.com/wp-content/uploads/2023/05/413.jpg)
+![Analizadores Robóticos BDInstruments](../../assets/wp/2023/05/413.jpg)
 
 *Analizador SP2000 BOD con ajuste de pH integrado y pipeteo de muestra*
 
@@ -64,7 +64,7 @@ El analizador SP 2000 ST-COD dispone de un sistema XYZ para manipulación de mue
 
 Los analizadores pueden ser usados con tubos de reacción comerciales o preparados por el usuario y es compatible con varios fotómetros. Además del análisis arriba descripto, la misma plataforma puede ser usada para combinar el análisis de DQO con otras aplicaciones con kits de reactivos como Fósforo Total, Nitrógeno Total, etc. Por ejemplo se pueden combinar 48 tubos de DQO, 24 de Fósforo Total y 12 de Nitrógeno Total en un mismo lote.
 
-![Analizadores Robóticos BDInstruments](https://bdinstruments.com/wp-content/uploads/2023/05/515.jpg)
+![Analizadores Robóticos BDInstruments](../../assets/wp/2023/05/515.jpg)
 
 ## Una secuencia típica de análisis ST-COD
 
@@ -86,9 +86,9 @@ Se pipetean las muestras en los tubos de DQO y se agregan volúmenes específico
 
 El sistema es usado para la digestión en el análisis de DQO. Dispone de un sistema elevador, bandeja de enfriamiento, bloque digestor, bandeja de tubos y controlador con display. El controlador se encarga de ajustar la temperatura y tiempo de calentamiento, y también de los movimientos del sistema elevador y posicionamiento de la bandeja de enfriamiento. Las muestras se hierven a reflujo durante exactamente 2 horas. El proceso se desarrolla en forma totalmente automática una vez que el operador posiciona la bandeja con los tubos de muestra en el sistema. Luego de la digestión la bandeja con los tubos es dejada en posición para proceder al enjuague.
 
-![El analizador SP2000 COD BDInstruments](https://bdinstruments.com/wp-content/uploads/2023/05/610.jpg)
+![El analizador SP2000 COD BDInstruments](../../assets/wp/2023/05/610.jpg)
 
-![Sistema de digestión automática SP5000 BD Instruments](https://bdinstruments.com/wp-content/uploads/2023/05/78.jpg)
+![Sistema de digestión automática SP5000 BD Instruments](../../assets/wp/2023/05/78.jpg)
 
 ## Kits de reactivos
 
@@ -96,7 +96,7 @@ Los ensayos fotométricos con kits de reactivos “listos para usar” son usado
 
 El robot SP2000 puede ser configurado para acomodar de 24 a 336 tubos en un lote de análisis. El analizador puede procesar múltiples aplicaciones en paralelo o secuencialmente sobre cada muestra individual. También puede ser configurado con un segundo brezo robótico para incrementar la productividad, utilizando una segunda pinza, aguja de muestra y agitador para realizar tareas adicionales como el análisis con kits de reactivos junto con otras aplicaciones como DBO. La plataforma posee una cubierta protectora frontal y lateral para cumplir con las regulaciones CE y es manejado por el práctico y flexibles paquete de software RoboticAccess, que incluye archivos con aplicaciones pre-instalados que contiene la secuencia del análisis, tablas de muestras definibles por el usuario y extendidas capacidades para control de calidad (QC) del análisis. El analizador puede ser usado con kits de reactivos y fotómetros de diferentes proveedores.
 
-![robot SP2000 BD Instruments](https://bdinstruments.com/wp-content/uploads/2023/05/86.jpg)
+![robot SP2000 BD Instruments](../../assets/wp/2023/05/86.jpg)
 
 ## pH/conductividad/turbidez/color/ISE
 
@@ -106,7 +106,7 @@ Cuando el sistema es configurado para agua potable, analizando pH, conductividad
 
 El diseño flexible del Analizador Robótico Skalar SP2000 permite la combinación de varias aplicaciones como alcalinidad, oxígeno disuelto, conductividad, color, pH, dureza, turbidez, titulaciones, electrodos de ion selectivo (ISE) en un sistema económico.
 
-![pH/conductividad/ turbidez/color/ISE BDInstruments](https://bdinstruments.com/wp-content/uploads/2023/05/105.jpg)
+![pH/conductividad/ turbidez/color/ISE BDInstruments](../../assets/wp/2023/05/105.jpg)
 
 ## pH en suelos
 
@@ -116,7 +116,7 @@ El Analizador Robótico puede ser configurado para la medición de pH en suelos 
 
 Luego de haber sido pesada, la muestra se posiciona en la bandeja, la cual es transferida al analizador. El analizador agrega la solución extractante y revuelve todas las muestras. Entre cada operación el analizador enjuaga la sonda. Luego de un período de asentamiento predefinido las muestras vuelven a ser revueltas. Se mide al valor de pH de cada muestra. Los resultados son calculados y almacenados. Además del análisis de pH, se pueden incorporar a la configuración otros parámetros, como por ejemplo conductividad.
 
-![pH en suelos BD Instruments](https://bdinstruments.com/wp-content/uploads/2023/05/515-2.jpg)
+![pH en suelos BD Instruments](../../assets/wp/2023/05/515-2.jpg)
 
 ## Software
 
@@ -124,10 +124,10 @@ El software RoboticAccess™ ha sido diseñado como un programa flexible y multi
 
 Los archivos de aplicación, que contienen las instrucciones para que el analizador desarrolle las tareas específicas acordes con regulaciones (inter)nacionales o de acuerdo a los requerimientos definidos por el usuario, son pre-insertados en el software por Skalar.
 
-![Software Bd Instruments](https://bdinstruments.com/wp-content/uploads/2023/05/127.jpg)
+![Software Bd Instruments](../../assets/wp/2023/05/127.jpg)
 
 Las corridas pueden ser iniciadas sencillamente, seleccionando la aplicación requerida y creando una tabla de muestras, arrastrando los iconos que representan las bandejas al analizador. Una vez completa la tabla de muestras y definida la secuencia de análisis, la corrida puede ser iniciada en forma inmediata o bien programada para que se ejecute en otro momento. Todas las aplicaciones pueden ser programadas para el análisis. El estado del análisis en ejecución puede ser seguido en la pantalla, mostrándose los resultados en tiempo real. Durante una secuencia, es posible insertar el análisis de muestras prioritarias como también excluir muestras de la medición.
 
 Los resultados pueden ser imprimidos en reportes con formato definido por el usuario y exportados como archivos txt, excel o para LIMS. Los resultados finales pueden ser archivados y también guardados en copias de seguridad para su posterior restauración. Las capacidades integradas para Control de Calidad aseguran resultados exactos y en total concordancia con las regulaciones. Se pueden analizar muestras de control y crear cartas de control junto con otras variables estadísticas. También se pueden incluir protocolos CLP que permiten acciones automáticas del analizador cuando los límites para las muestras de Control y CLP son excedidos. Esto garantiza la producción de resultados muy exactos y el control de calidad automático de la performance del analizador.
 
-![Software Bd Instruments](https://bdinstruments.com/wp-content/uploads/2023/05/134.jpg)
+![Software Bd Instruments](../../assets/wp/2023/05/134.jpg)

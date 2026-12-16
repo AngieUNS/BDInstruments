@@ -10,7 +10,7 @@ order: 3
 
 En BD Instruments contamos con años de experiencia creando entornos científicos de vanguardia. Nuestro equipo combina ciencia y estética para diseñar laboratorios **funcionales y atractivos**, porque un diseño bien pensado es clave para la eficiencia, la seguridad y la colaboración en el trabajo científico.
 
-![Render 3D de un laboratorio con mesas de trabajo, campana y almacenamiento](https://bdinstruments.com/wp-content/uploads/2024/07/Mesa-de-trabajo-1.png)
+![Render 3D de un laboratorio con mesas de trabajo, campana y almacenamiento](../../assets/wp/2024/07/mesa-de-trabajo-1.png)
 
 ## Un diseño centrado en el usuario
 
@@ -38,7 +38,7 @@ Creamos espacios de trabajo respetuosos con el medio ambiente y eficientes en el
 
 La seguridad es primordial en un laboratorio. Nuestros diseños incorporan medidas de seguridad de vanguardia para proteger a los investigadores y garantizar un entorno de trabajo seguro: desde **sistemas de ventilación avanzados** hasta **protocolos de seguridad**, para que su laboratorio cumpla con los estándares más exigentes.
 
-![Laboratorio moderno con mesas de trabajo, campana de extracción y almacenamiento](https://bdinstruments.com/wp-content/uploads/2023/07/como_garantizar_seguridad_laboratorio_alto_riesgo_pic01_20220531_etkho_hospital_engineering.jpg)
+![Laboratorio moderno con mesas de trabajo, campana de extracción y almacenamiento](../../assets/wp/2023/07/como_garantizar_seguridad_laboratorio_alto_riesgo_pic01_20220531_etkho_hospital_engineering.jpg)
 
 ## Colaboración y flexibilidad
 

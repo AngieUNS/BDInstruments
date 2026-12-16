@@ -24,6 +24,6 @@ Nos regimos de acuerdo a las Normas Nacionales e Internacionales de Instalación
 
 Trabajamos con las mejores marcas de reguladores de presión para gases especiales ya que contamos una amplia gama de reguladores según la aplicación requerida para cada gas.
 
-![Instalaciones de Gases Especiales](https://bdinstruments.com/wp-content/uploads/2023/04/instalaciones-de-gas-3.jpg)
+![Instalaciones de Gases Especiales](../../assets/wp/2023/04/instalaciones-de-gas-3.jpg)
 
-![Instalaciones de Gases Especiales](https://bdinstruments.com/wp-content/uploads/2023/04/3-u181303-fr2.jpg)
+![Instalaciones de Gases Especiales](../../assets/wp/2023/04/3-u181303-fr2.jpg)

@@ -14,7 +14,7 @@ Equipo de bidestilación (totalmente automático), apto para montaje en pared o 
 
 Interruptor principal y pilotos para monitorizar las dos etapas de destilaciónCondensador (serpentín de refrigeración) de 1.ª fase realizado en acero inoxidableAhorro de energía mediante la destilación del agua de refrigeración calentadaOrificio de desgasificación de CO2 en el condensadorDoble sistema de seguridad contra la falta de agua con un interruptor flotador y un interruptor de protección contra exceso de temperaturaCarcasa con doble pared
 
-![PURIDEST PD 2 D](https://bdinstruments.com/wp-content/uploads/2024/06/2.1-3.png)
+![PURIDEST PD 2 D](../../assets/wp/2024/06/2.1-3.png)
 
 ## PURIDEST PD 2 DG
 
@@ -28,4 +28,4 @@ Equipo de bidestilación (totalmente automático) de vidrio, apto para montaje e
 
 Retirada del destilado por el lado derecho del aparato mediante una conexión de mangueraEsterilización de los condensadores mediante la aplicación de vaporAhorro de agua gracias a la desconexión automática. Se evita un consumo innecesario de aguaControl electrónico del nivel durante todo el proceso de destilaciónBarras calefactoras con revestimiento de cristal de cuarzo
 
-![PURIDEST PD 2 DG](https://bdinstruments.com/wp-content/uploads/2024/06/2.2-2.png)
+![PURIDEST PD 2 DG](../../assets/wp/2024/06/2.2-2.png)

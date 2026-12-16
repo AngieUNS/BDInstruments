@@ -9,4 +9,4 @@ ACE 1100 IMR-MS es un espectrómetro de masas optimizado para el análisis cuali
 
 un equipo cromatográfico (GC, HPLC) y un espectrómetro de masas para la separación de componentes los resultados del análisis en tiempo real se confirman inmediatamente mediante la introducción directa de la muestra, y se monta en un medio de transporte para encontrar áreas que requieren análisis y realizar análisis en el sitio, y monitorea inmediatamente varias ubicaciones donde se requiere monitoreo.
 
-![IMR-MS](https://bdinstruments.com/wp-content/uploads/2024/08/1IMR.png)
+![IMR-MS](../../assets/wp/2024/08/1imr.png)

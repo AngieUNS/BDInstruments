@@ -10,11 +10,11 @@ Carbono total y nitrógeno total/ Analizadores de proteínas para muestras sóli
 
 El PrimacsSNC-100 posee un automuestreador integrado grande con 100 posiciones cubiertos con una tapa transparente. El muestreador puede analizar cargas grandes de muestras diarias en un solo lote. La gradilla de muestreo es extraíble y los crisoles de cerámica reutilizables se utilizan para las muestras con peso de hasta 3g de material sólido. Las muestras se introducen en el analizador a través de un sistema de introducción de muestras vertical único en su clase. Las cenizas de las muestras permanecen en el crisol después del análisis y se sacan del instrumento con la remoción del crisol. Esto evita la acumulación de ceniza de muestreo en la zona de combustión y por lo tanto reduce el mantenimiento del instrumento.
 
-![Analizadores Robóticos](https://bdinstruments.com/wp-content/uploads/2023/05/1.png)
+![Analizadores Robóticos](../../assets/wp/2023/05/1.png)
 
 La combustión de alta temperatura con detección de infrarrojo no dispersivo (NDIR) se utiliza para el análisis de COT, CET y CIT. Los ajustes de temperatura son variables y un programa de control de temperatura incremental que permite el análisis de CET, también llamado Carbono Oxidable Residual (COR) de acuerdo con la norma DIN 19539. La determinación de NT/Proteína se basa en la metodología DUMAS y en la detección con Conductividad Térmica (DCT). La técnica de Dumas para el análisis de NT es una alternativa rápida y amigable con el medio ambiente para la tecnología clásica de Kjeldahl. El CIT también puede ser analizado por separado utilizando acidificación y purga automática. El sistema se entrega con un paquete de software muy práctico y flexible, con archivos preinstalados del método, configuración de la tabla de muestreo definible por el usuario y funciones integradas de control de calidad.
 
-![Analizadores Robóticos](https://bdinstruments.com/wp-content/uploads/2023/05/317.jpg)
+![Analizadores Robóticos](../../assets/wp/2023/05/317.jpg)
 
 ## ANALIZADOR TOC A ALTA TEMPERATURA
 
@@ -29,7 +29,7 @@ Marca: Skalar Analytical
 
 Los sistemas de combustión catalítica de alta temperatura FormacsHT TOC/TN se caracterizan por un versátil diseño modular y un excelente rendimiento para el análisis de CT, CIT, COT, COD y CONP. Han sido diseñados para satisfacer las necesidades de los clientes y permite determinar el TOC en aguas limpias así como farmacéuticas, y aguas de consumo, pero también pueden ser igualmente utilizadas para el análisis de agua residual, superficial, agua marina y extracción de suelos.
 
-![ANALIZADOR TOC A ALTA TEMPERATURA](https://bdinstruments.com/wp-content/uploads/2023/05/120.jpg)
+![ANALIZADOR TOC A ALTA TEMPERATURA](../../assets/wp/2023/05/120.jpg)
 
 EL analizador TOC puede operar como único analizador donde la muestra y las soluciones estándar se introducen directamente a través de un puerto rotatorio de inyección (sin tabique) para analizar el carbono total (CT) y carbono inorgánico total (CIT) . Para un mayor número de muestras se puede utilizar un sistema automático, de toma de muestras, aleatorio, para así automatizar el análisis de TOC. Este sistema automático dispone de diferentes cintas transportadoras para viales con diferentes volúmenes. Muestras pretratadas para la determinación de NPOC son plenamente controladas por un software y puede ser instalado en el modo apropiado por el operario. El instrumento tiene la posibilidad de contener doble sistema para acidificar y purgar una muestra mientras analiza otra muestra, lo cual ahorra mucho tiempo de análisis.
 

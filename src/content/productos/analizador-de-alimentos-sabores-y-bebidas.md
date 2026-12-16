@@ -8,4 +8,4 @@ FlavourSpec®: analizador sensible para pruebas de alimentos, sabores y bebidas
 
 El FlavourSpec® comprende las ventajas de un cromatógrafo de gases (GC) con respecto a la selectividad y la excepcional sensibilidad de un espectrómetro de movilidad de iones (IMS) que permite el análisis de volátiles en el espacio de cabeza de muestras líquidas y sólidas sin ningún tratamiento previo de la muestra.
 
-![Analizador para Test de Alimentos, Sabores y Bebidas](https://bdinstruments.com/wp-content/uploads/2023/06/1-1-8.png)
+![Analizador para Test de Alimentos, Sabores y Bebidas](../../assets/wp/2023/06/1-1-8.png)

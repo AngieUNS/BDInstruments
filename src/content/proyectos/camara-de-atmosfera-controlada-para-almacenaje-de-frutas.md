@@ -11,9 +11,9 @@ La cámara de atmósfera controlada se refiere a una técnica de almacenamiento 
 
 **El objetivo principal** de una cámara de atmósfera controlada es regular cuidadosamente los niveles de oxígeno, dióxido de carbono y humedad para crear un entorno óptimo para el almacenamiento o la conservación de productos perecederos, como son las frutas
 
-![Cámara de atmosfera controlada](https://bdinstruments.com/wp-content/uploads/2024/04/Mesa-de-trabajo-1-1024x1024.jpg)
+![Cámara de atmosfera controlada](../../assets/wp/2024/04/mesa-de-trabajo-1-1024x1024.jpg)
 
-![reguladores de gases de la Cámara de atmosfera controlada](https://bdinstruments.com/wp-content/uploads/2024/04/2-1024x1024.jpg)
+![reguladores de gases de la Cámara de atmosfera controlada](../../assets/wp/2024/04/2-1024x1024.jpg)
 
 regulador de gases de la cámara de atmosfera controlada
 
@@ -60,14 +60,14 @@ Durante el proceso de maduración la fruta se deshidrata, por lo que es preciso 
 
 La aceleración de la respiración de la fruta ocasionada por su exposición al etileno hace que en la cámara en la que se realiza el proceso tienda a subir el nivel del CO2 y a bajar el del O2, ambos efectos de consecuencias negativas, tanto para el desarrollo de la propia maduración como para la calidad final de la Palta.
 
-![CÁMARA DE ARMÓSFERA CONTROLADA PARA ALMACENAJE DE FRUTAS](https://bdinstruments.com/wp-content/uploads/2023/05/10363x274.jpg)
+![CÁMARA DE ARMÓSFERA CONTROLADA PARA ALMACENAJE DE FRUTAS](../../assets/wp/2023/05/10363x274.jpg)
 
-![CÁMARA DE ARMÓSFERA CONTROLADA PARA ALMACENAJE DE FRUTAS](https://bdinstruments.com/wp-content/uploads/2023/05/20422x278.jpg)
+![CÁMARA DE ARMÓSFERA CONTROLADA PARA ALMACENAJE DE FRUTAS](../../assets/wp/2023/05/20422x278.jpg)
 
-![](https://bdinstruments.com/wp-content/uploads/2023/05/30-crop-u91394.jpg)
+![](../../assets/wp/2023/05/30-crop-u91394.jpg)
 
-![CÁMARA DE ARMÓSFERA CONTROLADA PARA ALMACENAJE DE FRUTAS](https://bdinstruments.com/wp-content/uploads/2023/05/40382x277.jpg)
+![CÁMARA DE ARMÓSFERA CONTROLADA PARA ALMACENAJE DE FRUTAS](../../assets/wp/2023/05/40382x277.jpg)
 
-![CÁMARA DE ARMÓSFERA CONTROLADA PARA ALMACENAJE DE FRUTAS](https://bdinstruments.com/wp-content/uploads/2023/05/50.jpg)
+![CÁMARA DE ARMÓSFERA CONTROLADA PARA ALMACENAJE DE FRUTAS](../../assets/wp/2023/05/50.jpg)
 
-![CÁMARA DE ARMÓSFERA CONTROLADA PARA ALMACENAJE DE FRUTAS](https://bdinstruments.com/wp-content/uploads/2023/05/60.jpg)
+![CÁMARA DE ARMÓSFERA CONTROLADA PARA ALMACENAJE DE FRUTAS](../../assets/wp/2023/05/60.jpg)

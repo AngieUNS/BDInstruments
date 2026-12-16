@@ -8,52 +8,52 @@ brochureUrl: "https://drive.google.com/file/d/1_hGcevFgy9T03Pluchmx39GNaaqkPvha/
 
 La línea de enfriadores de agua LabTech está especialmente diseñada para uso analítico, médico e industrial proporcionando un control preciso de la temperatura. La línea de enfriadores de agua LabTech varía de 240W a 9000W.
 
-![](https://bdinstruments.com/wp-content/uploads/2023/09/1-1-1.png)
+![](../../assets/wp/2023/09/1-1-1.png)
 
 ## Super-Genie Water System, G
 
 La línea de enfriadores de agua LabTech está especialmente diseñada para uso analítico, médico e industrial proporcionando un control preciso de la temperatura. La línea de enfriadores de agua LabTech varía de 240W a 9000W.
 
-![](https://bdinstruments.com/wp-content/uploads/2023/09/Super-Genie-Water-System-G.png)
+![](../../assets/wp/2023/09/super-genie-water-system-g.png)
 
 ## Direct-Pure Water System, adept
 
 La línea de enfriadores de agua LabTech está especialmente diseñada para uso analítico, médico e industrial proporcionando un control preciso de la temperatura. La línea de enfriadores de agua LabTech varía de 240W a 9000W.
 
-![](https://bdinstruments.com/wp-content/uploads/2023/09/1-2-1.png)
+![](../../assets/wp/2023/09/1-2-1.png)
 
 ## Direct-Pure Water System, Genie
 
 La línea de enfriadores de agua LabTech está especialmente diseñada para uso analítico, médico e industrial proporcionando un control preciso de la temperatura. La línea de enfriadores de agua LabTech varía de 240W a 9000W.
 
-![](https://bdinstruments.com/wp-content/uploads/2023/09/1-3-1.png)
+![](../../assets/wp/2023/09/1-3-1.png)
 
 ## Genie Water System, A
 
 La línea de enfriadores de agua LabTech está especialmente diseñada para uso analítico, médico e industrial proporcionando un control preciso de la temperatura. La línea de enfriadores de agua LabTech varía de 240W a 9000W.
 
-![](https://bdinstruments.com/wp-content/uploads/2023/09/1-5.png)
+![](../../assets/wp/2023/09/1-5.png)
 
 ## PURIST Ultrapure Water System
 
 La línea de enfriadores de agua LabTech está especialmente diseñada para uso analítico, médico e industrial proporcionando un control preciso de la temperatura. La línea de enfriadores de agua LabTech varía de 240W a 9000W.
 
-![](https://bdinstruments.com/wp-content/uploads/2023/09/PURIST-Ultrapure-Water-System.png)
+![](../../assets/wp/2023/09/purist-ultrapure-water-system.png)
 
 ## NuZar water system set, U24
 
 La línea de enfriadores de agua LabTech está especialmente diseñada para uso analítico, médico e industrial proporcionando un control preciso de la temperatura. La línea de enfriadores de agua LabTech varía de 240W a 9000W.
 
-![](https://bdinstruments.com/wp-content/uploads/2023/08/3-4.png)
+![](../../assets/wp/2023/08/3-4.png)
 
 ## Genie Water System, PURIST
 
 La línea de enfriadores de agua LabTech está especialmente diseñada para uso analítico, médico e industrial proporcionando un control preciso de la temperatura. La línea de enfriadores de agua LabTech varía de 240W a 9000W.
 
-![](https://bdinstruments.com/wp-content/uploads/2023/08/3-4.png)
+![](../../assets/wp/2023/08/3-4.png)
 
 ## Genie De-ion water purification & dispensing kit
 
 La línea de enfriadores de agua LabTech está especialmente diseñada para uso analítico, médico e industrial proporcionando un control preciso de la temperatura. La línea de enfriadores de agua LabTech varía de 240W a 9000W.
 
-![](https://bdinstruments.com/wp-content/uploads/2023/08/3-4.png)
+![](../../assets/wp/2023/08/3-4.png)

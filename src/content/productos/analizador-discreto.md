@@ -11,9 +11,9 @@ El BluVisionTM está especialmente diseñado para los laboratorios ambientales q
 
 Con el analizador discreto BluVisionTM nosotros complementamos nuestra gama de productos para la automatización del análisis colorimétrico, que ya está conformado por el analizador de flujo continuo San++ y el analizador robótico SP2000 para kits de ensayo.
 
-![Analizador Discreto](https://bdinstruments.com/wp-content/uploads/2023/05/bluvision_large.png)
+![Analizador Discreto](../../assets/wp/2023/05/bluvision_large.png)
 
-![Instrumental analítico](https://bdinstruments.com/wp-content/uploads/2023/05/3-u169827-fr-300x66-1.png)
+![Instrumental analítico](../../assets/wp/2023/05/3-u169827-fr-300x66-1.png)
 
 ## Operación
 
@@ -31,13 +31,13 @@ La cubeta tiene una longitud óptica de 15 mm, lo que permite una detección pre
 
 El BluVision ofrece un analizador automático «de inasistencia» verdadero, el cual crea las calibraciones de soluciones stock, auto-diluye muestras fuera de rango o realiza el re-análisis de muestras, todo en una sola corrida.
 
-![Analizador Discreto Skalar](https://bdinstruments.com/wp-content/uploads/2023/05/69.jpg)
+![Analizador Discreto Skalar](../../assets/wp/2023/05/69.jpg)
 
-![Analizador Discreto Skalar](https://bdinstruments.com/wp-content/uploads/2023/05/77.jpg)
+![Analizador Discreto Skalar](../../assets/wp/2023/05/77.jpg)
 
-![Analizador Discreto Skalar](https://bdinstruments.com/wp-content/uploads/2023/05/513.jpg)
+![Analizador Discreto Skalar](../../assets/wp/2023/05/513.jpg)
 
-![Analizador Discreto Skalar](https://bdinstruments.com/wp-content/uploads/2023/05/411.jpg)
+![Analizador Discreto Skalar](../../assets/wp/2023/05/411.jpg)
 
 ## Software
 
@@ -49,9 +49,9 @@ El analizador automáticamente pre-diluye muestras o si una muestra va fuera de 
 
 Se ofrecen protocolos de control de calidad extensos, tales como CLP y 21 CFR parte 11, que incluye protección de contraseña, integridad de datos, seguridad de datos y auditorías. Los resultados finales se pueden imprimir utilizando un formato de reporte definido por el usuario o exportar a LIMS para la posterior manipulación de datos.
 
-![Software skalar](https://bdinstruments.com/wp-content/uploads/2023/05/95.jpg)
+![Software skalar](../../assets/wp/2023/05/95.jpg)
 
-![Software skalar](https://bdinstruments.com/wp-content/uploads/2023/05/85.jpg)
+![Software skalar](../../assets/wp/2023/05/85.jpg)
 
 ## Aplicaciones
 
@@ -59,6 +59,6 @@ El BluVisionTM es ideal para el análisis de muchos diferentes análisis colorim
 
 ## Los parámetros incluyen
 
-![Parámetros BD Instruemtns](https://bdinstruments.com/wp-content/uploads/2023/05/96.jpg)
+![Parámetros BD Instruemtns](../../assets/wp/2023/05/96.jpg)
 
 Nuestras aplicaciones cumplen con los organismos reguladores tales como la ISO, EPA, Métodos Estándar para Agua y Aguas Residuales.

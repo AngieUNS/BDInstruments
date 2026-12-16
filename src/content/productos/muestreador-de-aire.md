@@ -7,4 +7,4 @@ El monitoreo de la contaminación microbiana del aire es un proceso clave en ins
 
 Los muestreadores de aire de IUL son muy compactos y diseñado para un fácil transporte. Muestra en cualquier lugar, en cualquier momento!
 
-![Muestreador de Aire](https://bdinstruments.com/wp-content/uploads/2023/06/iul1.png)
+![Muestreador de Aire](../../assets/wp/2023/06/iul1.png)

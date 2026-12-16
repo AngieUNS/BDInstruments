@@ -86,8 +86,8 @@ const seoDescription =
 const seoTitle = `${product.name} — ${product.brand}`.length <= 50 ? `${product.name} — ${product.brand}` : product.name;
 
 // Imagen absoluta para los datos estructurados (al compilar, la versión optimizada y alojada en el sitio)
-let schemaImage = product.image;
-if (!import.meta.env.DEV) {
+let schemaImage = new URL(product.image, Astro.site).href;
+if (!import.meta.env.DEV && /^https?:/.test(product.image)) {
   try {
     const optimized = await getImage({ src: product.image, inferSize: true, width: 1200, format: 'jpg' });
     schemaImage = new URL(optimized.src, Astro.site).href;

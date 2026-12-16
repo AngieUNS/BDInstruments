@@ -4,6 +4,8 @@
  * - Al compilar (npm run build): usa <Image> de Astro → WebP en varios tamaños, mucho más liviano.
  * - En desarrollo (npm run dev): usa un <img> normal para que las páginas abran al instante,
  *   sin esperar a que Astro descargue y convierta cada imagen.
+ * - Las imágenes locales de /public (rutas que empiezan con "/") se sirven tal cual:
+ *   <Image> solo puede deducir el tamaño (inferSize) de imágenes remotas y, sin él, el build falla.
  */
 import type { HTMLAttributes } from 'astro/types';
 import { Image } from 'astro:assets';
@@ -17,10 +19,11 @@ interface Props extends Omit<HTMLAttributes<'img'>, 'src' | 'width' | 'height'> 
 }
 
 const { src, alt, widths, sizes, ...attrs } = Astro.props;
+const isRemote = /^https?:\/\//.test(src);
 ---
 
 {
-  import.meta.env.DEV ? (
+  import.meta.env.DEV || !isRemote ? (
     <img src={src} alt={alt} decoding="async" {...attrs} />
   ) : (
     <Image src={src} alt={alt} inferSize widths={widths} sizes={sizes} decoding="async" {...attrs} />

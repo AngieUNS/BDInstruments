@@ -41,3 +41,13 @@ export function quoteHref(subject?: string, kind: 'cotización' | 'asesoría' | 
     : `Hola, deseo solicitar ${kind} de BD Instruments.`;
   return whatsappHref(message);
 }
+
+/** Enlace mailto al correo de ventas con asunto y mensaje listos (cotización, asesoría o información). */
+export function quoteMailHref(subject?: string, kind: 'cotización' | 'asesoría' | 'información' = 'cotización') {
+  const title = subject ? `Solicitud de ${kind}: ${subject}` : `Solicitud de ${kind}`;
+  const what = kind === 'cotización' ? 'una cotización del equipo' : kind === 'asesoría' ? 'asesoría sobre' : 'información sobre';
+  const body = subject
+    ? `Hola, deseo solicitar ${what} ${subject}.\n\nEmpresa:\nNombre:\nTeléfono:\nComentarios:\n`
+    : `Hola, deseo solicitar ${kind} a BD Instruments.\n\nEmpresa:\nNombre:\nTeléfono:\nComentarios:\n`;
+  return `mailto:${site.email}?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+}

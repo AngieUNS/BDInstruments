@@ -383,6 +383,50 @@ const shortcuts = [
     transform: skewX(10deg);
   }
 
+  /* Efecto al pasar el mouse (solo escritorio): la franja se ensancha, sube y su foto se acerca;
+     las demás se atenúan un poco para darle protagonismo */
+  @media (hover: hover) and (min-width: 1041px) {
+    .bd-strip {
+      transition: flex-grow 0.45s ease, opacity 0.3s ease, filter 0.3s ease;
+    }
+
+    .bd-strip-photo {
+      transition: transform 0.45s ease, box-shadow 0.45s ease;
+    }
+
+    .bd-strip-photo img {
+      transition: transform 0.6s ease;
+    }
+
+    .bd-strip-label {
+      transition: color 0.3s ease;
+    }
+
+    .bd-hero-strips:hover .bd-strip {
+      opacity: 0.75;
+      filter: saturate(0.7);
+    }
+
+    .bd-hero-strips .bd-strip:hover {
+      flex-grow: 2.2;
+      opacity: 1;
+      filter: none;
+    }
+
+    .bd-strip:hover .bd-strip-photo {
+      box-shadow: 0 22px 44px rgb(12 30 84 / 30%);
+      transform: skewX(-10deg) translateY(-8px);
+    }
+
+    .bd-strip:hover .bd-strip-photo img {
+      transform: skewX(10deg) scale(1.08);
+    }
+
+    .bd-strip:hover .bd-strip-label {
+      color: var(--brand);
+    }
+  }
+
   /* Accesos rápidos bajo las franjas */
   .bd-hero-shortcuts {
     display: flex;
@@ -502,8 +546,11 @@ const shortcuts = [
 
   @media (prefers-reduced-motion: reduce) {
     .bd-slide,
-    .bd-shortcut-icon {
-      transition: none;
+    .bd-shortcut-icon,
+    .bd-strip,
+    .bd-strip-photo,
+    .bd-strip-photo img {
+      transition: none !important;
     }
   }
 </style>

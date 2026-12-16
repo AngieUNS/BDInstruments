@@ -1,5 +1,5 @@
 ---
-import { quoteHref } from '../../data/site';
+import { quoteHref, quoteMailHref, site } from '../../data/site';
 import { getImage } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import ProductCard from '../../components/ProductCard.astro';
@@ -42,6 +42,7 @@ const hasDetails = Boolean(
   Content || product.description || product.applications?.length || specs?.length || product.sections?.length,
 );
 const contactUrl = quoteHref(product.name);
+const mailUrl = quoteMailHref(product.name);
 const categoryUrl = category ? `/productos?categoria=${category.slug}` : '/productos';
 const brandUrl = `/productos?${category ? `categoria=${category.slug}&` : ''}marca=${brandSlug(product.brand)}`;
 
@@ -155,14 +156,15 @@ const productSchema = {
           <p class="product-brand"><span>Marca</span> {product.brand}</p>
           {summary && <p class="product-summary">{summary}</p>}
           <div class="product-actions">
-            <a class="button" href={contactUrl} target="_blank" rel="noopener noreferrer">Solicitar cotización <span aria-hidden="true">→</span></a>
+            <a class="button" href={contactUrl} target="_blank" rel="noopener noreferrer"><svg class="cta-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.1-.3.3-.1.6.1.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg> Cotizar por WhatsApp</a>
+            <a class="product-download" href={mailUrl}><svg class="cta-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm-1 1 9 7 9-7"/></svg> Cotizar por correo</a>
             {brochureUrl && (
               <a class="product-download" href={brochureUrl} target="_blank" rel="noopener noreferrer">
                 Ver ficha técnica <span aria-hidden="true">↗</span>
               </a>
             )}
           </div>
-          <p class="product-help">¿Necesita más información? Nuestro equipo le ayudará a encontrar la solución adecuada.</p>
+          <p class="product-help">¿Prefiere escribirnos? Nuestro equipo de ventas responde en <a href={mailUrl}>{site.email}</a>.</p>
         </div>
       </section>
 
@@ -180,8 +182,11 @@ const productSchema = {
             </nav>
           )}
           <div class="product-toc-cta">
-            <p>¿Le interesa este equipo?</p>
-            <a class="button" href={contactUrl} target="_blank" rel="noopener noreferrer">Solicitar cotización <span aria-hidden="true">→</span></a>
+            <p>¿Le interesa este equipo? Solicite su cotización:</p>
+            <div class="product-toc-actions">
+              <a class="button" href={contactUrl} target="_blank" rel="noopener noreferrer"><svg class="cta-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.1-.3.3-.1.6.1.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg> WhatsApp</a>
+              <a class="product-download" href={mailUrl}><svg class="cta-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm-1 1 9 7 9-7"/></svg> Correo</a>
+            </div>
             {brochureUrl && (
               <a class="product-info-link" href={brochureUrl} target="_blank" rel="noopener noreferrer">
                 Descargar ficha técnica <span aria-hidden="true">↗</span>

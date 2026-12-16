@@ -23,7 +23,7 @@ Automatizar un proceso significa que las variables críticas —temperatura, pre
 
 Para controlar la calidad del producto mientras se fabrica, integramos el analizador **[Visum NIR In-Line™](/productos/analizador-nir-en-linea)** directamente en la línea de producción. El equipo mide de forma continua la composición química del producto, sin tomar muestras ni detener el proceso, y envía los resultados al sistema de control para que el proceso se ajuste solo.
 
-![Analizador Visum NIR In-Line instalado en línea de proceso](https://bdinstruments.com/wp-content/uploads/2024/12/Mesa-de-trabajo-4-copia.png)
+![Analizador Visum NIR In-Line: equipo de acero inoxidable con conectores laterales](https://bdinstruments.com/wp-content/uploads/2024/12/Mesa-de-trabajo-4-copia.png)
 
 - **Se instala donde está el producto:** cintas transportadoras, tuberías, tanques, mezcladoras o secadores.
 - **Mediciones en tiempo real:** análisis no destructivo y sin preparación de muestras.

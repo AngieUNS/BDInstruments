@@ -136,7 +136,7 @@ export const instrumentationProducts: ProductCardItem[] = [
   {
     slug: 'icp-ms',
     name: 'ICP-MS',
-    brand: 'Young In Chromass',
+    brand: 'Young In ACE',
     category: 'instrumentacion-analitica',
     image: `${UPLOADS}2024/08/1ICP.png`,
     href: `${OLD_SITE}icp-ms/`,
@@ -144,7 +144,7 @@ export const instrumentationProducts: ProductCardItem[] = [
   {
     slug: 'imr-ms',
     name: 'IMR-MS',
-    brand: 'Young In Chromass',
+    brand: 'Young In ACE',
     category: 'instrumentacion-analitica',
     image: `${UPLOADS}2024/08/POR1imr.png`,
     href: `${OLD_SITE}imr-ms/`,
@@ -451,12 +451,26 @@ export const instrumentationProducts: ProductCardItem[] = [
     href: `${OLD_SITE}analizadores-de-viscosidad/`,
   },
   {
+    slug: 'viscosimetro-b-one-plus',
+    name: 'Viscosímetro B-ONE PLUS',
+    brand: 'Lamy Rheology',
+    category: 'instrumentacion-analitica',
+    image: '/images/productos/viscosimetro-b-one-plus.png',
+  },
+  {
     slug: 'reometros',
     name: 'Reómetros',
     brand: 'Lamy Rheology',
     category: 'instrumentacion-analitica',
     image: `${UPLOADS}2023/06/1-8.png`,
     href: `${OLD_SITE}analizadores-reologicos-reometros/`,
+  },
+  {
+    slug: 'reometro-rm-200-cp-4000-plus',
+    name: 'Reómetro RM 200 CP-4000 PLUS',
+    brand: 'Lamy Rheology',
+    category: 'instrumentacion-analitica',
+    image: '/images/productos/reometro-rm-200-cp-4000-plus.png',
   },
   {
     slug: 'contador-de-particulas-portatil',

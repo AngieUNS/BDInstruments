@@ -394,3 +394,32 @@
     padding: 48px 0 56px;
   }
 }
+
+/* Botones de cotización: WhatsApp + correo de ventas */
+.product-actions .button,
+.product-actions .product-download,
+.product-toc-actions .button,
+.product-toc-actions .product-download {
+  gap: 8px;
+}
+
+.cta-icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+}
+
+.product-toc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.product-toc-actions .product-download {
+  background: #fff;
+}
+
+.product-help a {
+  color: var(--brand);
+  font-weight: 600;
+}

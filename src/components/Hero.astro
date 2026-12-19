@@ -1,100 +1,108 @@
 ---
 /**
- * Portada: titular + franjas en forma de flecha con fotos de los sectores que atendemos (nombre dentro de cada foto).
- * Carrusel de 2 vistas: franjas de sectores (solo imagen) y presentación con foto de laboratorio.
+ * Portada: presentación de BD Instruments (lo primero que se ve al entrar).
+ * El texto queda fijo; a la derecha alternan la foto de laboratorio y un collage de los instrumentos principales.
+ * Las franjas de industrias están en IndustryStrips.astro, más abajo en el inicio.
  */
-import { industryGroups } from '../data/industrias-grupos';
 import { Image } from 'astro:assets';
 import ProductImage from './ProductImage.astro';
+import { getProduct } from '../data/products';
 // Foto de Pexels (licencia gratuita para uso comercial): https://www.pexels.com/photo/scientists-in-a-laboratory-8442281/
 import labPhoto from '../assets/fotos/laboratorio-equipo-bata-blanca.jpg';
 
-
-/** Una franja por cada sector de la página de Industrias (mismo orden y mismos nombres). */
-const strips = industryGroups;
-
+/**
+ * Instrumentos principales, repartidos en dos collages (el primero de cada uno va en grande).
+ * Para cambiarlos, usar el slug del producto.
+ */
+const collageSlugs = [
+  ['analizador-de-flujo-continuo', 'analizadores-de-mercurio', 'asx-560-autosampler', 'analizador-nir-portatil-visum-palm'],
+  ['analizador-de-textura', 'viscosimetro-b-one-plus', 'disolutores'],
+];
+const collages = collageSlugs.map((slugs) =>
+  slugs.map((slug) => {
+    const product = getProduct(slug);
+    if (!product) throw new Error(`Hero: no existe el producto "${slug}"`);
+    return product;
+  }),
+);
+const totalSlides = collages.length + 1;
 ---
 
-<section class="bd-hero" aria-labelledby="hero-title" aria-roledescription="carrusel" data-hero>
-  <h1 class="sr-only" id="hero-title">BD Instruments: expertos en instrumentación analítica y equipos de laboratorio</h1>
-
-  <div class="bd-hero-slides">
-    <!-- Vista 1: sectores que atendemos (solo imágenes, sin enlaces) -->
-    <div class="bd-slide is-active" data-slide role="group" aria-roledescription="diapositiva" aria-label="1 de 2: Industrias que atendemos">
-      <div class="bd-hero-inner">
-        <div class="bd-hero-head">
-          <div>
-            <p class="kicker">Sectores</p>
-            <h2 class="bd-hero-title">Industrias que atendemos</h2>
-          </div>
-          <div class="bd-hero-head-side">
-            <p>Equipamos laboratorios de control de calidad, producción e investigación en {strips.length} sectores.</p>
-            <a class="bd-hero-link" href="/industrias">Ver industrias <span aria-hidden="true">→</span></a>
-          </div>
+<section class="bd-hero" aria-labelledby="hero-title">
+  <div class="bd-about">
+    <div class="bd-about-copy">
+      <p class="kicker">BD Instruments</p>
+      <h1 id="hero-title">Expertos en instrumentación analítica y equipos de laboratorio</h1>
+      <p class="bd-about-lead">Calidad en todos nuestros productos y equipos de laboratorio.</p>
+      <a class="button" href="/nosotros">Quiénes somos <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="bd-media" data-hero-media aria-roledescription="carrusel" aria-label="Imágenes de BD Instruments">
+      <div class="bd-media-frame">
+        <div class="bd-media-slide is-active" data-slide role="group" aria-roledescription="diapositiva" aria-label={`1 de ${totalSlides}: Nuestro equipo`}>
+          <Image
+            class="bd-media-photo"
+            src={labPhoto}
+            alt="Profesionales con bata blanca trabajando en un laboratorio"
+            widths={[640, 960, 1280]}
+            sizes="(max-width: 860px) 92vw, 600px"
+            loading="eager"
+            fetchpriority="high"
+          />
         </div>
-        <ul class="bd-hero-strips" aria-label="Industrias que atendemos">
+        {
+          collages.map((items, slideIndex) => (
+            <div class="bd-media-slide" data-slide role="group" aria-roledescription="diapositiva" aria-label={`${slideIndex + 2} de ${totalSlides}: Instrumentos principales`} aria-hidden="true">
+              <ul class="bd-collage" data-count={items.length}>
+                {items.map((product, index) => (
+                  <li class:list={['bd-collage-item', { 'is-main': index === 0 }]} style={`--i: ${index}`}>
+                    <a href={`/productos/${product.slug}`} tabindex="-1" data-slide-focusable>
+                      {index === 0 && <span class="bd-collage-badge">Destacado</span>}
+                      <span class="bd-collage-img">
+                        <ProductImage src={product.image} alt="" widths={index === 0 ? [400, 640] : [240, 400]} sizes={index === 0 ? '320px' : '220px'} loading="lazy" />
+                      </span>
+                      <span class="bd-collage-text">
+                        <span class="bd-collage-name">{product.name}</span>
+                        <span class="bd-collage-brand">{product.brand}</span>
+                      </span>
+                      <span class="bd-collage-go" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+      <div class="bd-hero-controls">
+        <button class="bd-hero-arrow" type="button" aria-label="Imagen anterior" data-hero-prev>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <div class="bd-hero-dots">
+          <button type="button" class="bd-hero-dot is-active" aria-label="Ver foto del equipo" aria-current="true" data-hero-dot></button>
           {
-            strips.map((group, index) => (
-              <li class="bd-strip">
-                <figure class="bd-strip-photo">
-                  <ProductImage
-                    src={group.image}
-                    alt=""
-                    widths={[240, 400]}
-                    sizes="(max-width: 620px) 40vw, 220px"
-                    loading="eager"
-                    fetchpriority={index < 4 ? 'high' : 'auto'}
-                  />
-                  <figcaption class="bd-strip-label"><span>{group.name}</span></figcaption>
-                </figure>
-              </li>
+            collages.map((_, i) => (
+              <button type="button" class="bd-hero-dot" aria-label={`Ver instrumentos principales (${i + 1} de ${collages.length})`} aria-current="false" data-hero-dot />
             ))
           }
-        </ul>
-      </div>
-    </div>
-
-    <!-- Vista 2: texto de presentación con foto de laboratorio -->
-    <div class="bd-slide" data-slide role="group" aria-roledescription="diapositiva" aria-label="2 de 2: Quiénes somos" aria-hidden="true">
-      <div class="bd-about">
-        <div class="bd-about-copy">
-          <p class="kicker">BD Instruments</p>
-          <h2>Expertos en instrumentación analítica y equipos de laboratorio</h2>
-          <p class="bd-about-lead">Calidad en todos nuestros productos y equipos de laboratorio.</p>
-          <a class="button" href="/nosotros" tabindex="-1" data-slide-focusable>
-            Quiénes somos <span aria-hidden="true">→</span>
-          </a>
         </div>
-        <div class="bd-about-photo">
-          <Image src={labPhoto} alt="Profesionales con bata blanca trabajando en un laboratorio" widths={[640, 960, 1280]} sizes="(max-width: 860px) 92vw, 600px" loading="lazy" />
-        </div>
+        <button class="bd-hero-arrow" type="button" aria-label="Imagen siguiente" data-hero-next>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+        </button>
       </div>
     </div>
   </div>
-
-  <div class="bd-hero-controls">
-    <button class="bd-hero-arrow" type="button" aria-label="Vista anterior" data-hero-prev>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
-    </button>
-    <div class="bd-hero-dots">
-      <button type="button" class="bd-hero-dot is-active" aria-label="Ver industrias" aria-current="true" data-hero-dot></button>
-      <button type="button" class="bd-hero-dot" aria-label="Ver quiénes somos" aria-current="false" data-hero-dot></button>
-    </div>
-    <button class="bd-hero-arrow" type="button" aria-label="Vista siguiente" data-hero-next>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
-    </button>
-  </div>
-
 </section>
 
 <script>
-  const AUTOPLAY_MS = 7000;
+  const AUTOPLAY_MS = 6000;
 
-  document.querySelectorAll<HTMLElement>('[data-hero]').forEach((hero) => {
-    const slides = [...hero.querySelectorAll<HTMLElement>('[data-slide]')];
-    const dots = [...hero.querySelectorAll<HTMLButtonElement>('[data-hero-dot]')];
-    const prev = hero.querySelector<HTMLButtonElement>('[data-hero-prev]');
-    const next = hero.querySelector<HTMLButtonElement>('[data-hero-next]');
+  document.querySelectorAll<HTMLElement>('[data-hero-media]').forEach((media) => {
+    const slides = [...media.querySelectorAll<HTMLElement>('[data-slide]')];
+    const dots = [...media.querySelectorAll<HTMLButtonElement>('[data-hero-dot]')];
+    const prev = media.querySelector<HTMLButtonElement>('[data-hero-prev]');
+    const next = media.querySelector<HTMLButtonElement>('[data-hero-next]');
     if (slides.length < 2 || !prev || !next) return;
 
     let active = 0;
@@ -124,11 +132,11 @@ const strips = industryGroups;
     prev.addEventListener('click', () => (show(active - 1), start()));
     next.addEventListener('click', () => (show(active + 1), start()));
     dots.forEach((dot, i) => dot.addEventListener('click', () => (show(i), start())));
-    hero.addEventListener('mouseenter', stop);
-    hero.addEventListener('mouseleave', start);
-    hero.addEventListener('focusin', stop);
-    hero.addEventListener('focusout', (event) => {
-      if (!hero.contains(event.relatedTarget as Node | null)) start();
+    media.addEventListener('mouseenter', stop);
+    media.addEventListener('mouseleave', start);
+    media.addEventListener('focusin', stop);
+    media.addEventListener('focusout', (event) => {
+      if (!media.contains(event.relatedTarget as Node | null)) start();
     });
     start();
   });
@@ -156,82 +164,6 @@ const strips = industryGroups;
     mask-image: linear-gradient(90deg, #000 0%, rgb(0 0 0 / 25%) 38%, rgb(0 0 0 / 25%) 62%, #000 100%);
   }
 
-  .bd-hero-inner {
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
-    width: min(100% - 40px, 1240px);
-    margin: 0 auto;
-    padding: 44px 0 8px;
-  }
-
-  /* Titular del slide de industrias */
-  .bd-hero-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 16px 48px;
-    padding: 0 24px;
-  }
-
-  .bd-hero-head .kicker {
-    margin: 0 0 10px;
-  }
-
-  .bd-hero-title {
-    margin: 0;
-    color: var(--ink);
-    font-size: clamp(1.9rem, 3.4vw, 2.9rem);
-    line-height: 1.08;
-  }
-
-  .bd-hero-head-side {
-    max-width: 420px;
-  }
-
-  .bd-hero-head-side p {
-    margin: 0 0 10px;
-    color: var(--muted);
-    line-height: 1.55;
-  }
-
-  .bd-hero-link {
-    color: var(--brand);
-    font-weight: 700;
-    text-decoration: none;
-  }
-
-  .bd-hero-link:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-
-  /* Carrusel: las vistas se apilan en la misma celda y se cruzan con un fundido */
-  .bd-hero-slides {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .bd-slide {
-    grid-area: 1 / 1;
-    min-width: 0;
-    display: flex;
-    align-items: center;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.6s ease, visibility 0.6s ease;
-  }
-
-  .bd-slide.is-active {
-    opacity: 1;
-    visibility: visible;
-  }
-
-  .bd-slide > * {
-    flex: 0 0 auto;
-  }
-
   /* Vista 2: texto + foto de laboratorio */
   .bd-about {
     display: grid;
@@ -240,14 +172,14 @@ const strips = industryGroups;
     gap: clamp(28px, 5vw, 72px);
     width: min(100% - 40px, 1180px);
     margin: 0 auto;
-    padding: 44px 0 8px;
+    padding: 56px 0 64px;
   }
 
   .bd-about-copy .kicker {
     margin: 0 0 14px;
   }
 
-  .bd-about-copy h2 {
+  .bd-about-copy h1 {
     margin: 0 0 18px;
     color: var(--ink);
     font-size: clamp(2rem, 3.6vw, 3.1rem);
@@ -261,28 +193,288 @@ const strips = industryGroups;
     line-height: 1.6;
   }
 
-  .bd-about-photo {
+  /* Imagen de la derecha: carrusel de foto + collage dentro del mismo marco */
+  .bd-media {
+    min-width: 0;
+  }
+
+  .bd-media-frame {
+    position: relative;
+    display: grid;
     overflow: hidden;
     border: 4px solid #fff;
     border-radius: 18px;
+    background: #fff;
     box-shadow: 0 18px 40px rgb(12 30 84 / 18%);
     aspect-ratio: 16 / 10;
   }
 
-  .bd-about-photo img {
+  .bd-media-slide {
+    grid-area: 1 / 1;
+    min-width: 0;
+    min-height: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+  }
+
+  .bd-media-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* Foto del equipo: acercamiento lento mientras está visible */
+  .bd-media-slide :global(.bd-media-photo) {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
 
-  /* Controles del carrusel */
+  .bd-media-slide.is-active :global(.bd-media-photo) {
+    animation: bd-kenburns 7s ease-out both;
+  }
+
+  /* Collage: fondo azul de la marca con las líneas en flecha, tarjetas blancas que entran una tras otra */
+  .bd-collage {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 10px;
+    height: 100%;
+    margin: 0;
+    padding: 12px;
+    list-style: none;
+    background:
+      radial-gradient(70% 90% at 0% 100%, rgb(56 132 255 / 45%), transparent 70%),
+      linear-gradient(135deg, #0b3d91, #06245a);
+  }
+
+  .bd-collage::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    content: '';
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='120' viewBox='0 0 60 120'%3E%3Cpath d='M8 0 L38 60 L8 120' fill='none' stroke='%23ffffff' stroke-opacity='.12' stroke-width='2'/%3E%3C/svg%3E");
+    background-size: 60px 120px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 20%, #000);
+    mask-image: linear-gradient(90deg, transparent 20%, #000);
+  }
+
+  /* Con 4 instrumentos: el grande a la izquierda, 2 arriba y 1 ancho abajo */
+  .bd-collage[data-count='4'] .bd-collage-item:last-child {
+    grid-column: span 2;
+  }
+
+  /* Con 3 instrumentos: el grande a la izquierda y 2 apilados a la derecha */
+  .bd-collage[data-count='3'] {
+    grid-template-columns: 1.3fr 1fr;
+  }
+
+  .bd-collage-item {
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .bd-media-slide.is-active .bd-collage-item {
+    animation: bd-card-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--i) * 110ms + 120ms);
+  }
+
+  .bd-collage-item.is-main {
+    grid-row: span 2;
+  }
+
+  .bd-collage-item a {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 10px 12px 12px;
+    overflow: hidden;
+    border-radius: 14px;
+    background: radial-gradient(90% 70% at 50% 40%, #fff 40%, #eef3fb);
+    box-shadow: 0 8px 18px rgb(3 18 50 / 28%);
+    color: var(--ink);
+    text-decoration: none;
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+  }
+
+  /* Barra de color que crece en la base de la tarjeta al pasar el mouse */
+  .bd-collage-item a::after {
+    position: absolute;
+    inset: auto 0 0;
+    height: 3px;
+    content: '';
+    background: linear-gradient(90deg, #0b3d91, #3884ff);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+
+  .bd-collage-item a:hover,
+  .bd-collage-item a:focus-visible {
+    box-shadow: 0 16px 30px rgb(3 18 50 / 40%);
+    transform: translateY(-4px);
+  }
+
+  .bd-collage-item a:hover::after,
+  .bd-collage-item a:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  .bd-collage-badge {
+    position: absolute;
+    z-index: 1;
+    top: 10px;
+    left: 10px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--brand);
+    color: #fff;
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* La foto ocupa solo el espacio que deja el texto, así el nombre nunca se monta */
+  .bd-collage-img {
+    position: relative;
+    flex: 1 1 0;
+    min-height: 0;
+    margin-bottom: 8px;
+  }
+
+  .bd-collage-img :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.5s ease;
+  }
+
+  .bd-collage-item a:hover .bd-collage-img :global(img) {
+    transform: scale(1.07);
+  }
+
+  /* El instrumento destacado flota suavemente */
+  .bd-media-slide.is-active .is-main .bd-collage-img :global(img) {
+    animation: bd-float 4s ease-in-out 0.8s infinite alternate;
+  }
+
+  .bd-collage-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding-right: 30px;
+  }
+
+  .bd-collage-name {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.2;
+    transition: color 0.2s ease;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+
+  .bd-collage-item a:hover .bd-collage-name {
+    color: var(--brand);
+  }
+
+  .bd-collage-brand {
+    overflow: hidden;
+    color: var(--muted);
+    font-size: 0.68rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .is-main .bd-collage-name {
+    font-size: 0.95rem;
+  }
+
+  .is-main .bd-collage-brand {
+    font-size: 0.75rem;
+  }
+
+  /* Flecha "ver ficha": aparece al pasar el mouse (siempre visible en el destacado) */
+  .bd-collage-go {
+    position: absolute;
+    right: 10px;
+    bottom: 12px;
+    display: grid;
+    width: 26px;
+    height: 26px;
+    place-items: center;
+    border-radius: 999px;
+    background: var(--brand);
+    color: #fff;
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  .bd-collage-go svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2.4;
+  }
+
+  .is-main .bd-collage-go,
+  .bd-collage-item a:hover .bd-collage-go,
+  .bd-collage-item a:focus-visible .bd-collage-go {
+    opacity: 1;
+    transform: none;
+  }
+
+  @keyframes bd-card-in {
+    from {
+      opacity: 0;
+      transform: translateY(18px) scale(0.94);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes bd-float {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(-6px);
+    }
+  }
+
+  @keyframes bd-kenburns {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(1.06);
+    }
+  }
+
+  /* Controles del carrusel, centrados bajo la imagen */
   .bd-hero-controls {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 14px;
-    padding: 24px 0 40px;
+    margin-top: 18px;
   }
 
   .bd-hero-arrow {
@@ -336,185 +528,73 @@ const strips = industryGroups;
     background: var(--brand);
   }
 
-  /* Franjas en forma de flecha (chevron) que encajan una en la siguiente, con el nombre dentro de la foto */
-  .bd-hero-strips {
-    --tip: 38px; /* profundidad de la punta de cada flecha */
-    --gap: 12px;
-    display: flex;
-    width: 100%;
-    margin: 0;
-    padding: 0 24px;
-    list-style: none;
-  }
-
-  .bd-strip {
-    flex: 1 1 0;
-    min-width: 0;
-    filter: drop-shadow(0 10px 14px rgb(12 30 84 / 18%));
-  }
-
-  .bd-strip + .bd-strip {
-    margin-left: calc(var(--gap) - var(--tip));
-  }
-
-  .bd-strip-photo {
-    position: relative;
-    display: block;
-    width: 100%;
-    height: clamp(280px, 42vh, 380px);
-    margin: 0;
-    overflow: hidden;
-    clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%, var(--tip) 50%);
-  }
-
-  /* La primera flecha no tiene muesca a la izquierda */
-  .bd-strip:first-child .bd-strip-photo {
-    clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%);
-  }
-
-  .bd-strip-photo img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    max-width: none;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  /* Nombre del sector sobre una banda azul de la marca, en la parte baja de la foto */
-  .bd-strip-label {
-    position: absolute;
-    inset: auto 0 0;
-    display: flex;
-    min-height: 40%;
-    align-items: flex-end;
-    padding: 0 calc(var(--tip) + 2px) 14px 12px;
-    background: linear-gradient(180deg, transparent, rgb(8 40 110 / 88%));
-    color: #fff;
-  }
-
-  .bd-strip-label span {
-    display: block;
-    width: 100%;
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.03em;
-    line-height: 1.2;
-    text-align: center;
-    text-transform: uppercase;
-  }
-
-  /* Efecto al pasar el mouse (solo escritorio): la franja se ensancha, sube y su foto se acerca;
-     las demás se atenúan un poco para darle protagonismo */
-  @media (hover: hover) and (min-width: 1041px) {
-    .bd-strip {
-      transition: flex-grow 0.45s ease, opacity 0.3s ease, filter 0.3s ease;
-    }
-
-    .bd-strip-photo {
-      transition: transform 0.45s ease;
-    }
-
-    .bd-strip-photo img {
-      transition: transform 0.6s ease;
-    }
-
-    .bd-strip-label span {
-      transition: font-size 0.3s ease;
-    }
-
-    .bd-hero-strips:hover .bd-strip {
-      opacity: 0.75;
-      filter: saturate(0.7);
-    }
-
-    .bd-hero-strips .bd-strip:hover {
-      flex-grow: 2.2;
-      opacity: 1;
-      filter: none;
-    }
-
-    .bd-strip:hover .bd-strip-photo {
-      transform: translateY(-8px);
-    }
-
-    .bd-strip:hover .bd-strip-photo img {
-      transform: scale(1.08);
-    }
-
-    .bd-strip:hover .bd-strip-label span {
-      font-size: 0.82rem;
-    }
-  }
-
-  /* En pantallas medianas y chicas, la fila se desliza para ver los 10 sectores */
-  @media (max-width: 1040px) {
-    .bd-hero-strips {
-      overflow-x: auto;
-      padding: 0 24px 8px;
-      scroll-snap-type: x proximity;
-      scrollbar-width: none;
-    }
-
-    .bd-hero-strips::-webkit-scrollbar {
-      display: none;
-    }
-
-    .bd-strip {
-      flex: 0 0 150px;
-      scroll-snap-align: center;
-    }
-  }
-
   @media (max-width: 860px) {
     .bd-about {
       grid-template-columns: minmax(0, 1fr);
       gap: 24px;
-      padding-top: 32px;
+      padding: 32px 0 44px;
     }
 
-    .bd-about-photo {
+    .bd-media {
       order: -1;
     }
   }
 
-  @media (max-width: 620px) {
-    .bd-hero-inner {
-      gap: 28px;
-      padding: 32px 0 32px;
+  @media (max-width: 520px) {
+    .bd-media-frame {
+      aspect-ratio: 1 / 1;
     }
 
-    .bd-hero-strips {
-      padding: 0 20px 8px;
+    .bd-collage-brand {
+      display: none;
     }
 
-    .bd-strip {
-      flex-basis: 128px;
+    .bd-collage {
+      gap: 8px;
+      padding: 8px;
     }
 
-    .bd-hero-strips {
-      --tip: 30px;
+    .bd-collage-go {
+      display: none;
     }
 
-    .bd-strip-photo {
-      height: 250px;
+    .bd-collage-text {
+      padding-right: 0;
     }
 
-    .bd-strip-label span {
-      font-size: 0.64rem;
+    .bd-collage-name,
+    .is-main .bd-collage-name {
+      font-size: 0.7rem;
     }
 
-    .bd-hero-head {
-      padding: 0 4px;
+    .bd-collage {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1.3fr 1fr 1fr;
+    }
+
+    .bd-collage[data-count='3'] {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1.3fr 1fr;
+    }
+
+    .bd-collage-item.is-main {
+      grid-column: span 2;
+      grid-row: auto;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .bd-slide,
-    .bd-strip,
-    .bd-strip-photo,
-    .bd-strip-photo img {
-      transition: none !important;
+    .bd-media-slide,
+    .bd-collage-item a,
+    .bd-collage-img :global(img),
+    .bd-collage-go {
+      transition: none;
+    }
+
+    .bd-media-slide.is-active :global(.bd-media-photo),
+    .bd-media-slide.is-active .bd-collage-item,
+    .bd-media-slide.is-active .is-main .bd-collage-img :global(img) {
+      animation: none;
     }
   }
 </style>

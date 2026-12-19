@@ -15,7 +15,7 @@ export interface BrandInfo {
   name: string;
   /** Logo recortado en public/images/marcas/. */
   logo: string;
-  /** Sitio web de la marca. */
+  /** Sitio web de la marca (vacío si no tenemos uno confirmado). */
   url: string;
   description: string;
 }
@@ -35,11 +35,12 @@ export const certificados: Document[] = [
 export const marcas: BrandInfo[] = [
   { name: "Skalar Analytical", logo: "/images/marcas/skalar-analytical.webp", url: "https://www.skalar.com/", description: "Empresa holandesa fundada en 1965 que fabrica analizadores químicos automatizados." },
   { name: "Teledyne CETAC", logo: "/images/marcas/teledyne-cetac.webp", url: "https://www.teledynecetac.com/", description: "Empresa estadounidense fundada en 1974 que desarrolla sistemas de detección y monitoreo para aplicaciones marinas y ambientales." },
-  { name: "IRIS Technologies (Visum Palm)", logo: "/images/marcas/iris-technologies-visum-palm.webp", url: "https://www.iris-eng.com/es/nir-y-espectroscopia-raman/", description: "Empresa española fundada en 2012 que desarrolla y comercializa analizadores NIR portátiles." },
+  { name: "IRIS Technologies", logo: "/images/logos/aliados-iris-technologies.webp", url: "https://www.iris-eng.com/es/nir-y-espectroscopia-raman/", description: "Empresa española fundada en 2012 que desarrolla y comercializa analizadores NIR portátiles." },
   { name: "CONCOA", logo: "/images/marcas/concoa.webp", url: "https://www.concoa.com/", description: "Empresa estadounidense fundada en 1998 que diseña, controles de gas de precisión para una amplia gama de aplicaciones." },
   { name: "Teledyne Tekmar", logo: "/images/marcas/teledyne-tekmar.webp", url: "https://www.teledynetekmar.com/", description: "Empresa estadounidense fundada en 1960 que diseña instrumentos analíticos para el análisis de aguas y suelos." },
   { name: "Bürkle", logo: "/images/marcas/burkle.webp", url: "https://www.buerkle.de/es", description: "Empresa de capital privado estadounidense fundada en 1980 por Henry Burkle." },
   { name: "Young In Chromass", logo: "/images/marcas/young-in-chromass.webp", url: "https://eng.youngincm.com/", description: "Durante más de 30 años dedicando la investigación y desarrollo a tecnologías cromatográficas en Corea." },
+  { name: "Young In ACE", logo: "/images/logos/aliados-young-in-ace.webp", url: "", description: "Fabricante coreano especializado en espectrometría de masas, con equipos como el ICP-MS y el IMR-MS." },
   { name: "HySpex NEO", logo: "/images/marcas/hyspex-neo.webp", url: "https://www.hyspex.com/", description: "Empresa noruega que diseña, fabrica y distribuye cámaras hiperespectrales para una amplia gama de aplicaciones," },
   { name: "Teledyne Leeman Labs", logo: "/images/marcas/teledyne-leeman-labs.webp", url: "https://www.teledyneleemanlabs.com/", description: "Empresa estadounidense que diseña y fabrica instrumentos analíticos para la medición de elementos" },
   { name: "Lamy Rheology", logo: "/images/marcas/lamy-rheology.webp", url: "https://www.lamyrheology.com/EN/", description: "Empresa francesa que diseña, fabrica y distribuye instrumentos de reología para una amplia gama de aplicaciones" },

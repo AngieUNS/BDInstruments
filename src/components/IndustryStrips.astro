@@ -1,0 +1,263 @@
+---
+/**
+ * Franjas en forma de flecha con una foto por sector de la página de Industrias (mismo orden y nombres).
+ * Las fotos no llevan a ningún lugar; solo "Ver industrias" enlaza a la página.
+ */
+import { industryGroups } from '../data/industrias-grupos';
+import ProductImage from './ProductImage.astro';
+
+const strips = industryGroups;
+---
+
+<section class="bd-ind" aria-labelledby="industries-title">
+  <div class="bd-ind-inner">
+    <div class="bd-hero-head">
+      <div>
+        <p class="kicker">Sectores</p>
+        <h2 class="bd-hero-title" id="industries-title">Industrias que atendemos</h2>
+      </div>
+      <div class="bd-hero-head-side">
+        <p>Equipamos laboratorios de análisis, control de calidad, producción, procesos e investigación en todos los sectores de la industria.</p>
+        <a class="bd-hero-link" href="/industrias">Ver industrias <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <ul class="bd-hero-strips" aria-label="Industrias que atendemos">
+      {
+        strips.map((group) => (
+          <li class="bd-strip">
+            <figure class="bd-strip-photo">
+              <ProductImage src={group.image} alt="" widths={[240, 400]} sizes="(max-width: 620px) 40vw, 220px" loading="lazy" />
+              <figcaption class="bd-strip-label"><span>{group.name}</span></figcaption>
+            </figure>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .bd-ind {
+    padding: 72px 0;
+    background: #fff;
+  }
+
+  .bd-ind-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    width: min(100% - 40px, 1240px);
+    margin: 0 auto;
+  }
+
+  /* Titular del slide de industrias */
+  .bd-hero-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 48px;
+    padding: 0 24px;
+  }
+
+  .bd-hero-head .kicker {
+    margin: 0 0 10px;
+  }
+
+  .bd-hero-title {
+    margin: 0;
+    color: var(--ink);
+    font-size: clamp(1.9rem, 3.4vw, 2.9rem);
+    line-height: 1.08;
+  }
+
+  .bd-hero-head-side {
+    max-width: 420px;
+  }
+
+  .bd-hero-head-side p {
+    margin: 0 0 10px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  .bd-hero-link {
+    color: var(--brand);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .bd-hero-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  /* Franjas en forma de flecha (chevron) que encajan una en la siguiente, con el nombre dentro de la foto */
+  .bd-hero-strips {
+    --tip: 38px; /* profundidad de la punta de cada flecha */
+    --gap: 12px;
+    display: flex;
+    width: 100%;
+    margin: 0;
+    padding: 0 24px;
+    list-style: none;
+  }
+
+  .bd-strip {
+    flex: 1 1 0;
+    min-width: 0;
+    filter: drop-shadow(0 10px 14px rgb(12 30 84 / 18%));
+  }
+
+  .bd-strip + .bd-strip {
+    margin-left: calc(var(--gap) - var(--tip));
+  }
+
+  .bd-strip-photo {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: clamp(280px, 42vh, 380px);
+    margin: 0;
+    overflow: hidden;
+    clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%, var(--tip) 50%);
+  }
+
+  /* La primera flecha no tiene muesca a la izquierda */
+  .bd-strip:first-child .bd-strip-photo {
+    clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%);
+  }
+
+  .bd-strip-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Nombre del sector sobre una banda azul de la marca, en la parte baja de la foto */
+  .bd-strip-label {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    min-height: 40%;
+    align-items: flex-end;
+    padding: 0 calc(var(--tip) + 2px) 14px 12px;
+    background: linear-gradient(180deg, transparent, rgb(8 40 110 / 88%));
+    color: #fff;
+  }
+
+  .bd-strip-label span {
+    display: block;
+    width: 100%;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    line-height: 1.2;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  /* Efecto al pasar el mouse (solo escritorio): la franja se ensancha, sube y su foto se acerca;
+     las demás se atenúan un poco para darle protagonismo */
+  @media (hover: hover) and (min-width: 1041px) {
+    .bd-strip {
+      transition: flex-grow 0.45s ease, opacity 0.3s ease, filter 0.3s ease;
+    }
+
+    .bd-strip-photo {
+      transition: transform 0.45s ease;
+    }
+
+    .bd-strip-photo img {
+      transition: transform 0.6s ease;
+    }
+
+    .bd-strip-label span {
+      transition: font-size 0.3s ease;
+    }
+
+    .bd-hero-strips:hover .bd-strip {
+      opacity: 0.75;
+      filter: saturate(0.7);
+    }
+
+    .bd-hero-strips .bd-strip:hover {
+      flex-grow: 2.2;
+      opacity: 1;
+      filter: none;
+    }
+
+    .bd-strip:hover .bd-strip-photo {
+      transform: translateY(-8px);
+    }
+
+    .bd-strip:hover .bd-strip-photo img {
+      transform: scale(1.08);
+    }
+
+    .bd-strip:hover .bd-strip-label span {
+      font-size: 0.82rem;
+    }
+  }
+
+  /* En pantallas medianas y chicas, la fila se desliza para ver los 10 sectores */
+  @media (max-width: 1040px) {
+    .bd-hero-strips {
+      overflow-x: auto;
+      padding: 0 24px 8px;
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+    }
+
+    .bd-hero-strips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .bd-strip {
+      flex: 0 0 150px;
+      scroll-snap-align: center;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .bd-ind-inner {
+      gap: 28px;
+      padding: 32px 0 32px;
+    }
+
+    .bd-hero-strips {
+      padding: 0 20px 8px;
+    }
+
+    .bd-strip {
+      flex-basis: 128px;
+    }
+
+    .bd-hero-strips {
+      --tip: 30px;
+    }
+
+    .bd-strip-photo {
+      height: 250px;
+    }
+
+    .bd-strip-label span {
+      font-size: 0.64rem;
+    }
+
+    .bd-hero-head {
+      padding: 0 4px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bd-strip,
+    .bd-strip-photo,
+    .bd-strip-photo img {
+      transition: none !important;
+    }
+  }
+</style>

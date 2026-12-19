@@ -6,7 +6,7 @@ import MainLayout from '../../layouts/MainLayout.astro';
 // Cada bloque enseña lo que contiene: portadas reales, el certificado y logos de marcas
 const covers = manuales.slice(0, 3);
 const certificate = certificados[0];
-const logoPreview = ['Skalar Analytical', 'Teledyne Leeman Labs', 'IRIS Technologies (Visum Palm)', 'Lamy Rheology', 'Kern & Sohn', 'Nabertherm', 'Radwag', 'Bürkle', 'Kinematica']
+const logoPreview = ['Skalar Analytical', 'Teledyne Leeman Labs', 'IRIS Technologies', 'Lamy Rheology', 'Kern & Sohn', 'Nabertherm', 'Radwag', 'Bürkle', 'Kinematica']
   .map((name) => marcas.find((brand) => brand.name === name))
   .filter((brand) => brand !== undefined);
 ---

@@ -90,9 +90,13 @@ const href = `/productos/${product.slug}`;
       linear-gradient(160deg, #eaeff9, #cfdaef);
   }
 
-  .product-card-media img {
+  /* La foto ocupa exactamente el recuadro y se ve completa (sin recortes) */
+  .product-card-media :global(img) {
+    position: absolute;
+    inset: 0;
     display: block;
     width: 100%;
+    max-width: none;
     height: 100%;
     box-sizing: border-box;
     object-fit: contain;
@@ -101,7 +105,7 @@ const href = `/productos/${product.slug}`;
     transition: transform 0.35s ease;
   }
 
-  .product-card:hover .product-card-media img {
+  .product-card:hover .product-card-media :global(img) {
     transform: scale(1.04);
   }
 
@@ -198,7 +202,7 @@ const href = `/productos/${product.slug}`;
 
   @media (prefers-reduced-motion: reduce) {
     .product-card,
-    .product-card-media img,
+    .product-card-media :global(img),
     .product-card-arrow {
       transition: none;
     }

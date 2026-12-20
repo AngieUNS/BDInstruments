@@ -1,8 +1,8 @@
 ---
 /**
  * Fila deslizable de logos con el estilo del sitio: título pequeño con flechas a la derecha,
- * logos en tarjetas blancas con borde y una barra de avance debajo.
- * Avanza sola cada pocos segundos (en pausa al pasar el mouse o con "reducir movimiento").
+ * logos en tarjetas blancas con borde y puntos de avance debajo (uno por cada grupo de logos).
+ * Avanza sola cada pocos segundos y gira sin fin (en pausa al pasar el mouse o con "reducir movimiento").
  */
 import type { Brand } from '../data/marcas';
 
@@ -40,7 +40,7 @@ const { id, title, brands } = Astro.props;
     }
   </ul>
 
-  <div class="lc-progress" aria-hidden="true"><span data-bar></span></div>
+  <div class="lc-dots" data-dots role="group" aria-label={`Páginas: ${title}`}></div>
 </div>
 
 <style>
@@ -152,25 +152,38 @@ const { id, title, brands } = Astro.props;
     object-fit: contain;
   }
 
-  /* Barra de avance: muestra qué parte de la fila se está viendo */
-  .lc-progress {
-    position: relative;
-    height: 3px;
-    margin-top: 16px;
-    overflow: hidden;
-    border-radius: 3px;
-    background: var(--line);
+  /* Puntos de avance: el activo se alarga, como en el carrusel de la portada */
+  .lc-dots {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 18px;
   }
 
-  .lc-progress span {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    width: 0;
-    border-radius: 3px;
+  .lc-dots :global(button) {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: #b9c9e8;
+    cursor: pointer;
+    transition: width 0.25s ease, background 0.25s ease;
+  }
+
+  .lc-dots :global(button:hover) {
+    background: #8aa5d6;
+  }
+
+  .lc-dots :global(button.is-active) {
+    width: 26px;
     background: var(--brand);
-    transition: transform 0.3s ease;
+  }
+
+  .lc-dots :global(button:focus-visible) {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
   }
 
   @media (max-width: 1040px) {
@@ -202,7 +215,7 @@ const { id, title, brands } = Astro.props;
       scroll-behavior: auto;
     }
 
-    .lc-progress span {
+    .lc-dots :global(button) {
       transition: none;
     }
   }
@@ -212,43 +225,120 @@ const { id, title, brands } = Astro.props;
   const AUTOPLAY_MS = 3500;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /*
+   * Fila sin fin: siempre descansa en el inicio. Al avanzar se desliza una tarjeta y luego
+   * esa tarjeta pasa al final (al retroceder, la última pasa al inicio), así nunca "regresa" de golpe.
+   * `steps` cuenta los pasos dados (sin límite): cada paso mueve el punto activo, en ciclo.
+   */
   document.querySelectorAll<HTMLElement>('[data-logo-carousel]').forEach((carousel) => {
     const track = carousel.querySelector<HTMLElement>('[data-track]');
-    const bar = carousel.querySelector<HTMLElement>('[data-bar]');
+    const dotsBox = carousel.querySelector<HTMLElement>('[data-dots]');
     const prev = carousel.querySelector<HTMLButtonElement>('[data-prev]');
     const next = carousel.querySelector<HTMLButtonElement>('[data-next]');
-    const first = track?.firstElementChild as HTMLElement | null;
-    if (!track || !bar || !prev || !next || !first) return;
+    if (!track || !dotsBox || !prev || !next || track.children.length < 2) return;
+
+    let steps = 0;
+    let busy = false;
 
     // Paso = una tarjeta + el espacio entre tarjetas
-    const step = () => first.offsetWidth + parseFloat(getComputedStyle(track).columnGap || '0');
-    const maxScroll = () => track.scrollWidth - track.clientWidth;
+    const step = () =>
+      (track.firstElementChild as HTMLElement).offsetWidth + parseFloat(getComputedStyle(track).columnGap || '0');
+    const overflows = () => track.scrollWidth - track.clientWidth > 4;
 
-    const move = (direction: 1 | -1) => {
-      const max = maxScroll();
-      if (direction === 1 && track.scrollLeft >= max - 4) return track.scrollTo({ left: 0 });
-      if (direction === -1 && track.scrollLeft <= 4) return track.scrollTo({ left: max });
-      track.scrollBy({ left: direction * step() });
+    // Cambia la posición sin animación ni imán, para que el salto no se note
+    const jump = (left: number) => {
+      track.style.scrollBehavior = 'auto';
+      track.style.scrollSnapType = 'none';
+      track.scrollLeft = left;
+      requestAnimationFrame(() => {
+        track.style.scrollBehavior = '';
+        track.style.scrollSnapType = '';
+      });
     };
 
-    // La barra mide lo visible y se desplaza según el avance
-    const updateBar = () => {
-      const visible = Math.min(1, track.clientWidth / track.scrollWidth);
-      const progress = maxScroll() > 0 ? track.scrollLeft / maxScroll() : 0;
-      bar.style.width = `${visible * 100}%`;
-      bar.style.transform = `translateX(${((progress * (1 - visible)) / visible) * 100}%)`;
+    // Pasa al final las tarjetas que ya salieron por la izquierda y vuelve al inicio
+    let pending = 0; // tarjetas que se pidió avanzar (positivo) o retroceder (negativo)
+    const settle = () => {
+      // Si el navegador no llegó a animar, se completa el movimiento pedido de golpe
+      let passed = Math.round(track.scrollLeft / step());
+      if (pending > 0 && passed === 0) passed = pending;
+      if (pending < 0) passed = 0;
+      pending = 0;
+      if (passed > 0) {
+        track.style.scrollSnapType = 'none';
+        for (let i = 0; i < passed; i++) track.append(track.firstElementChild as Element);
+        steps += passed;
+      }
+      jump(0);
+      busy = false;
+      updateDots();
     };
 
-    prev.addEventListener('click', () => move(-1));
-    next.addEventListener('click', () => move(1));
+    let idle = 0;
+    const settleSoon = (ms: number) => {
+      window.clearTimeout(idle);
+      idle = window.setTimeout(settle, ms);
+    };
+    track.addEventListener('scroll', () => settleSoon(140));
 
-    let frame = 0;
-    track.addEventListener('scroll', () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(updateBar);
+    const forward = (count: number) => {
+      if (!overflows() || busy || count <= 0) return;
+      busy = true;
+      pending = count;
+      track.scrollBy({ left: count * step(), behavior: reduceMotion ? 'auto' : 'smooth' });
+      settleSoon(900); // respaldo: si el navegador no anima, igual se acomoda
+    };
+
+    const backward = (count: number) => {
+      if (!overflows() || busy || count <= 0) return;
+      busy = true;
+      pending = -count;
+      track.style.scrollSnapType = 'none';
+      for (let i = 0; i < count; i++) track.prepend(track.lastElementChild as Element);
+      steps -= count;
+      jump(count * step());
+      requestAnimationFrame(() => track.scrollTo({ left: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
+      settleSoon(900);
+    };
+
+    // Pocos puntos fijos que avanzan uno por cada logo, en ciclo sin fin
+    const DOTS = 4;
+    const mod = (n: number, m: number) => ((n % m) + m) % m;
+    const dots = Array.from({ length: DOTS }, (_, i) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.setAttribute('aria-label', `Avanzar el carrusel (punto ${i + 1} de ${DOTS})`);
+      dot.addEventListener('click', () => goToDot(i));
+      dotsBox.append(dot);
+      return dot;
     });
-    new ResizeObserver(updateBar).observe(track);
-    updateBar();
+    const updateDots = () => {
+      const current = mod(steps, DOTS);
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('is-active', i === current);
+        dot.setAttribute('aria-current', String(i === current));
+      });
+    };
+    // Avanza hasta ese punto: reacomoda de golpe los logos intermedios y desliza el último
+    const goToDot = (i: number) => {
+      const delta = mod(i - steps, DOTS);
+      if (delta === 0 || busy || !overflows()) return;
+      // Sin el imán, el navegador no persigue al logo que pasa al final
+      track.style.scrollSnapType = 'none';
+      for (let k = 0; k < delta - 1; k++) track.append(track.firstElementChild as Element);
+      steps += delta - 1;
+      jump(0);
+      forward(1);
+    };
+    const refresh = () => {
+      dotsBox.hidden = !overflows();
+      updateDots();
+    };
+
+    prev.addEventListener('click', () => backward(1));
+    next.addEventListener('click', () => forward(1));
+    new ResizeObserver(refresh).observe(track);
+    refresh();
 
     if (reduceMotion) return;
     let paused = false;
@@ -259,7 +349,7 @@ const { id, title, brands } = Astro.props;
     carousel.addEventListener('focusout', () => (paused = false));
     new IntersectionObserver(([entry]) => (visible = entry.isIntersecting)).observe(carousel);
     window.setInterval(() => {
-      if (!paused && visible && !document.hidden) move(1);
+      if (!paused && visible && !document.hidden) forward(1);
     }, AUTOPLAY_MS);
   });
 </script>

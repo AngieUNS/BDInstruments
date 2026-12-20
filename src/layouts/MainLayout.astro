@@ -58,7 +58,8 @@ const cleanDescription = (() => {
  * para que la vista previa no dependa del sitio antiguo; en desarrollo se usa la original.
  */
 const DEFAULT_IMAGE = '/images/og-bd-instruments.jpg';
-let shareImage = new URL(image ?? DEFAULT_IMAGE, Astro.site).href;
+// Las fotos "@fotos/…" no son una dirección: hasta optimizarlas se usa la imagen por defecto.
+let shareImage = new URL(image && !image.startsWith('@fotos/') ? image : DEFAULT_IMAGE, Astro.site).href;
 const localShare = await resolveWpImage(image);
 if (image && (localShare || /^https?:/.test(image)) && !import.meta.env.DEV) {
   try {

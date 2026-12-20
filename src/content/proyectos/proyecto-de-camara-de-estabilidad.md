@@ -2,7 +2,7 @@
 # Importado de https://bdinstruments.com/proyecto-de-camara-de-estabilidad/ — BORRADOR: revisar redacción
 title: "Proyecto de Cámara de Estabilidad"
 summary: "Nuestras cámaras ambientales pueden proporcionar las condiciones de almacenamiento a largo plazo, intermedio, acelerado, en frío y en congelador necesarias para que pueda probar la vida útil de sus productos."
-image: "https://bdinstruments.com/wp-content/uploads/2024/07/2-1-1024x765.png"
+image: "@fotos/camara-de-estabilidad-interior.webp"
 order: 5
 ---
 
@@ -16,7 +16,7 @@ Parameter Generation and Control ha estado fabricando equipos de almacenamiento 
 
 La personalización es un gran atractivo de estas cámaras, ya que pueden ser adaptadas a las necesidades específicas de cada cliente. Además, Parameter Generation & Control brinda un servicio postventa excepcional, con asistencia 24/7 y programas de mantenimiento preventivo para maximizar la vida útil del equipo.
 
-![Proyecto de Cámara de Estabilidad](../../assets/wp/2024/07/3-1-1024x576.png)
+![Cámaras de estabilidad tipo walk-in instaladas en una nave industrial](../../assets/fotos/camara-de-estabilidad.webp)
 
 ## Principales ventajas
 

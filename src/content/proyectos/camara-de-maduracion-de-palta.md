@@ -2,13 +2,13 @@
 # Importado de https://bdinstruments.com/camara-de-maduracion-de-palta/ — BORRADOR: revisar redacción
 title: "Cámara de maduración de palta"
 summary: "Son recintos construidos mediante panel poliestireno o poliuretano como aislante y en los cuáles se regula la temperatura, la inyección de etileno y la renovación de aire para la maduración de la fruta."
-image: "https://bdinstruments.com/wp-content/uploads/2023/07/Mesa-de-trabajo-1.png"
+image: "@fotos/camara-maduracion-pantalla.webp"
 order: 2
 ---
 
 Son recintos construidos mediante panel poliestireno o poliuretano como aislante y en los cuáles se regula la temperatura, la inyección de etileno y la renovación de aire para la maduración de la palta.
 
-Las cámaras de maduración, tienen como objetivo**acelerar los procesos metabólicos de la palta** , aquellos relacionados con la acción del etileno, añadiendo este gas en condiciones controladas de temperatura, composición atmosférica y humedad relativa. De esta forma se consigue **reducir la duración del proceso de maduración** de la fruta, y homogeneizar su apariencia y estado de madurez.
+Las cámaras de maduración, tienen como objetivo **acelerar los procesos metabólicos de la palta**, aquellos relacionados con la acción del etileno, añadiendo este gas en condiciones controladas de temperatura, composición atmosférica y humedad relativa. De esta forma se consigue **reducir la duración del proceso de maduración** de la fruta, y homogeneizar su apariencia y estado de madurez.
 
 ## Especificaciones de la cámara
 

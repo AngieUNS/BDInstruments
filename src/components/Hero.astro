@@ -1,7 +1,7 @@
 ---
 /**
  * Portada: presentación de BD Instruments (lo primero que se ve al entrar).
- * El texto queda fijo; a la derecha alternan la foto de laboratorio y una imagen de los instrumentos principales.
+ * El texto queda fijo; a la derecha alternan la foto de laboratorio y dos imágenes de nuestros equipos.
  * Las franjas de industrias están en IndustryStrips.astro, más abajo en el inicio.
  */
 import { Image } from 'astro:assets';
@@ -9,6 +9,7 @@ import { Image } from 'astro:assets';
 import labPhoto from '../assets/fotos/laboratorio-equipo-bata-blanca.jpg';
 
 import instrumentsPhoto from '../assets/fotos/instrumentos-principales.webp';
+import labEquipmentPhoto from '../assets/fotos/equipos-de-laboratorio.webp';
 ---
 
 <section class="bd-hero" aria-labelledby="hero-title">
@@ -21,7 +22,7 @@ import instrumentsPhoto from '../assets/fotos/instrumentos-principales.webp';
     </div>
     <div class="bd-media" data-hero-media aria-roledescription="carrusel" aria-label="Imágenes de BD Instruments">
       <div class="bd-media-frame">
-        <div class="bd-media-slide is-active" data-slide role="group" aria-roledescription="diapositiva" aria-label="1 de 2: Nuestro equipo">
+        <div class="bd-media-slide is-active" data-slide role="group" aria-roledescription="diapositiva" aria-label="1 de 3: Nuestro equipo">
           <Image
             class="bd-media-photo"
             src={labPhoto}
@@ -32,12 +33,22 @@ import instrumentsPhoto from '../assets/fotos/instrumentos-principales.webp';
             fetchpriority="high"
           />
         </div>
-        <div class="bd-media-slide" data-slide role="group" aria-roledescription="diapositiva" aria-label="2 de 2: Instrumentos principales" aria-hidden="true">
+        <div class="bd-media-slide" data-slide role="group" aria-roledescription="diapositiva" aria-label="2 de 3: Instrumentos principales" aria-hidden="true">
           <Image
             class="bd-media-photo"
             src={instrumentsPhoto}
             alt="Instrumentos principales de BD Instruments: analizadores Skalar, analizador NIR portátil y automuestreadores Teledyne"
-            widths={[640, 960, 1300]}
+            widths={[640, 960, 1344]}
+            sizes="(max-width: 860px) 92vw, 600px"
+            loading="lazy"
+          />
+        </div>
+        <div class="bd-media-slide" data-slide role="group" aria-roledescription="diapositiva" aria-label="3 de 3: Equipos de laboratorio" aria-hidden="true">
+          <Image
+            class="bd-media-photo"
+            src={labEquipmentPhoto}
+            alt="Equipos de laboratorio de BD Instruments: estufas, cámaras climáticas, liofilizador, centrífuga y rotavapor"
+            widths={[640, 960, 1344]}
             sizes="(max-width: 860px) 92vw, 600px"
             loading="lazy"
           />
@@ -50,6 +61,7 @@ import instrumentsPhoto from '../assets/fotos/instrumentos-principales.webp';
         <div class="bd-hero-dots">
           <button type="button" class="bd-hero-dot is-active" aria-label="Ver foto del equipo" aria-current="true" data-hero-dot></button>
           <button type="button" class="bd-hero-dot" aria-label="Ver instrumentos principales" aria-current="false" data-hero-dot></button>
+          <button type="button" class="bd-hero-dot" aria-label="Ver equipos de laboratorio" aria-current="false" data-hero-dot></button>
         </div>
         <button class="bd-hero-arrow" type="button" aria-label="Imagen siguiente" data-hero-next>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
@@ -157,7 +169,7 @@ import instrumentsPhoto from '../assets/fotos/instrumentos-principales.webp';
     line-height: 1.6;
   }
 
-  /* Imagen de la derecha: carrusel de dos fotos dentro del mismo marco */
+  /* Imagen de la derecha: carrusel de fotos dentro del mismo marco */
   .bd-media {
     min-width: 0;
   }

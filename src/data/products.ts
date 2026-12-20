@@ -63,4 +63,15 @@ export const brandSlug = (brand: string) =>
 export const brands = [...new Set(products.map((product) => product.brand))].sort((a, b) =>
   a.localeCompare(b, 'es', { sensitivity: 'base' }),
 );
-export const featuredProducts = products.slice(0, 3);
+/** Productos destacados del inicio, en este orden. Para cambiarlos, usar el slug del producto. */
+const featuredSlugs = [
+  'analizador-de-flujo-continuo',
+  'analizador-nir-portatil-visum-palm',
+  'analizadores-de-mercurio',
+  'disolutores',
+];
+export const featuredProducts = featuredSlugs.map((slug) => {
+  const product = products.find((p) => p.slug === slug);
+  if (!product) throw new Error(`Productos destacados: no existe "${slug}"`);
+  return product;
+});

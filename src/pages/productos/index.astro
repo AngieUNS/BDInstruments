@@ -28,7 +28,7 @@ const brandOptions = brands.map((name) => ({
   <header class="page-hero">
     <div class="wrap">
       <p class="kicker">Productos</p>
-      <h1>Catálogo de instrumentos</h1>
+      <h1 data-catalog-title>Catálogo de instrumentos</h1>
       <p class="lead">
         Filtre por categoría o marca y abra la ficha para ver aplicaciones, especificaciones y cómo pedir una cotización.
       </p>
@@ -103,6 +103,8 @@ const brandOptions = brands.map((name) => ({
     .filter((option) => option.value)
     .map((option) => ({ slug: option.value, name: option.text.replace(/\s*\(\d+\)$/, '') }));
 
+  const defaultDocTitle = document.title;
+
   function applyCatalogFilter() {
     const catalog = document.querySelector('#catalogo');
     if (!catalog) return;
@@ -144,6 +146,19 @@ const brandOptions = brands.map((name) => ({
       .find((option) => option.value === category)
       ?.text.replace(/\s*\(\d+\)$/, '');
     if (categorySelect) categorySelect.value = category === 'all' ? '' : category;
+
+    // El título cambia con la categoría elegida (Instrumentación y Equipos tienen título propio)
+    const title = document.querySelector<HTMLElement>('[data-catalog-title]');
+    if (title) {
+      const titles: Record<string, string> = {
+        all: 'Catálogo de instrumentos',
+        'instrumentacion-analitica': 'Catálogo de Instrumentos',
+        'equipos-laboratorio': 'Catálogo de Equipos',
+      };
+      const text = titles[category] ?? categoryName ?? titles.all;
+      title.textContent = text;
+      document.title = category === 'all' ? defaultDocTitle : `${text} · BD Instruments`;
+    }
     const activeFilters = document.querySelector<HTMLElement>('[data-active-filters]');
     const activeSummary = document.querySelector<HTMLElement>('[data-active-summary]');
     if (activeFilters) activeFilters.hidden = category === 'all' && !brand;

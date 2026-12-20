@@ -42,6 +42,8 @@ const pageSchema = z.object({
   /** Texto corto de la tarjeta del listado y de la cabecera. */
   summary: z.string().optional(),
   image: z.string(),
+  /** Parte de la foto que se prioriza en el listado cuando se recorta (CSS object-position, p. ej. "15% center"). */
+  imagePosition: z.string().optional(),
   /** Posición en el listado (menor = primero). */
   order: z.number().default(99),
   /** Etiqueta sobre el título (p. ej. "Agroindustria"); si falta, se usa el nombre de la sección. */

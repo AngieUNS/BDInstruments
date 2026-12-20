@@ -49,13 +49,13 @@ function highlights(body = '', max = 4) {
       <ol class="service-list">
         {
           services.map((service, index) => {
-            const { title, summary, image } = service.data;
+            const { title, summary, image, imagePosition } = service.data;
             const { items, more } = highlights(service.body);
             const href = `/servicios/${service.id}`;
             return (
               <li class="service-row">
                 <a class="service-row-media" href={href} tabindex="-1" aria-hidden="true">
-                  <ProductImage src={image} alt="" widths={[480, 720, 960]} sizes="(max-width: 860px) 92vw, 520px" loading="lazy" />
+                  <ProductImage src={image} alt="" widths={[480, 720, 960]} sizes="(max-width: 860px) 92vw, 520px" loading="lazy" style={imagePosition ? `object-position: ${imagePosition}` : undefined} />
                 </a>
                 <div class="service-row-copy">
                   <span class="service-row-number" aria-hidden="true">

@@ -69,6 +69,7 @@ const featuredSlugs = [
   'analizador-nir-portatil-visum-palm',
   'analizadores-de-mercurio',
   'disolutores',
+  'icp-ms',
 ];
 export const featuredProducts = featuredSlugs.map((slug) => {
   const product = products.find((p) => p.slug === slug);
